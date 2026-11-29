@@ -20,6 +20,7 @@ function ContenidoLogin() {
 
   const { iniciarSesionUsuario } = useApp();
   const [cargando, setCargando] = useState(false);
+  const [errorServidor, setErrorServidor] = useState<string | null>(null);
 
   const {
     register,
@@ -35,12 +36,14 @@ function ContenidoLogin() {
 
   const onSubmit = async (data: LoginFormData) => {
     setCargando(true);
+    setErrorServidor(null);
     try {
       await iniciarSesionUsuario(data.correo, data.contrasena);
       toast.success("¡Bienvenido de vuelta a Lethics!");
       router.push("/dashboard");
     } catch (err: unknown) {
       const mensaje = err instanceof Error ? err.message : "Error al iniciar sesión.";
+      setErrorServidor(mensaje);
       toast.error(mensaje);
     } finally {
       setCargando(false);
@@ -104,6 +107,14 @@ function ContenidoLogin() {
         </div>
 
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
+          {errorServidor && (
+            <div
+              role="alert"
+              className="type-small rounded-2xl border border-[#C83E00] bg-red-50 px-4 py-3 font-medium text-[#C83E00]"
+            >
+              {errorServidor}
+            </div>
+          )}
           <div className="space-y-1.5">
             <label htmlFor="login-correo" className="type-label block text-[#1E1E1E]">
               Correo electrónico

@@ -7,7 +7,7 @@ import { useApp } from "@/context/AppContext";
 import { modulosService } from "@/services";
 import { Flashcard } from "@/types";
 import { CursoShell } from "@/components/layout/CursoShell";
-import { Shuffle, ChevronLeft, ChevronRight, RotateCcw, Layers } from "lucide-react";
+import { Shuffle, ChevronLeft, ChevronRight, RotateCcw, Layers, AlertTriangle } from "lucide-react";
 import { toast } from "sonner";
 
 const COLORES_TARJETA = ["#F4F8FD", "#FEF5F8", "#E2F1F1"];
@@ -24,6 +24,7 @@ export default function FlashcardsPage({
   const modulo = modulos.find((m) => m.id === moduloId) || null;
   const [tarjetas, setTarjetas] = useState<Flashcard[]>(modulo?.flashcards || []);
   const [cargandoMazo, setCargandoMazo] = useState(!modulo || modulo.flashcards.length === 0);
+  const [errorMazo, setErrorMazo] = useState<string | null>(null);
   const [ordenIndices, setOrdenIndices] = useState<number[]>([]);
   const [indiceActual, setIndiceActual] = useState(0);
   const [estaVolteada, setEstaVolteada] = useState(false);
@@ -33,16 +34,20 @@ export default function FlashcardsPage({
     async function cargarMazo() {
       if (modulo && modulo.flashcards.length > 0) {
         setTarjetas(modulo.flashcards);
+        setErrorMazo(null);
         setCargandoMazo(false);
         return;
       }
       setCargandoMazo(true);
+      setErrorMazo(null);
       try {
         const mazo = await modulosService.obtenerFlashcardsModulo(moduloId);
         if (activo) setTarjetas(mazo);
       } catch (err: unknown) {
         if (activo) {
-          toast.error(err instanceof Error ? err.message : "No se pudieron cargar las flashcards.");
+          const msg = err instanceof Error ? err.message : "No se pudieron cargar las flashcards.";
+          setErrorMazo(msg);
+          toast.error(msg);
         }
       } finally {
         if (activo) setCargandoMazo(false);
@@ -63,6 +68,24 @@ export default function FlashcardsPage({
           className="h-8 w-8 animate-spin rounded-full border-4 border-[#3E4B8F] border-t-transparent"
         />
       </div>
+    );
+  }
+
+  if (errorMazo) {
+    return (
+      <CursoShell moduloId={moduloId} pasoActivo={2}>
+        <div className="flex-1 flex flex-col items-center justify-center gap-4 text-center p-6">
+          <AlertTriangle className="h-10 w-10 text-[#C83E00]" aria-hidden="true" />
+          <h1 className="type-h2 text-[#1E1E1E]">Mazo no disponible</h1>
+          <p className="type-body text-[#3D3D3D] max-w-md">{errorMazo}</p>
+          <Link
+            href="/dashboard"
+            className="type-btn inline-flex min-h-[48px] items-center justify-center rounded-full bg-[#3E4B8F] px-8 text-white hover:bg-[#323D75]"
+          >
+            Volver al curso
+          </Link>
+        </div>
+      </CursoShell>
     );
   }
 

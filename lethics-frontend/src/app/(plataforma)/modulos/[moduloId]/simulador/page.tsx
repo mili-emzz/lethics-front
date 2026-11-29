@@ -7,6 +7,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { SimuladorRespuestaSchema, SimuladorRespuestaFormData } from "@/lib/validations";
 import { useApp } from "@/context/AppContext";
 import { modulosService } from "@/services";
+import { ApiError } from "@/services/api/httpClient";
 import { SimuladorCaso, SimuladorRetroalimentacion } from "@/types";
 import { CursoShell } from "@/components/layout/CursoShell";
 import { Pending } from "@/components/ui/pending";
@@ -117,9 +118,20 @@ export default function SimuladorPage({
         toast.warning("Tu decisión quedó registrada, pero el análisis de IA requiere reintento.");
       }
     } catch (err: unknown) {
-      const mensaje = err instanceof Error ? err.message : "Error al enviar tu postura ética.";
-      setIncidenteIA(mensaje);
-      toast.error(mensaje);
+      if (err instanceof ApiError && err.status === 409) {
+        const actualizado = await modulosService.obtenerSimuladorModulo(moduloId).catch(() => null);
+        if (actualizado?.caso) {
+          setCaso(actualizado.caso);
+        }
+        const avisoVersion =
+          "El caso ético se actualizó a una nueva versión mientras escribías. Conservamos tu texto intacto para que lo revises y vuelvas a enviarlo.";
+        setIncidenteIA(avisoVersion);
+        toast.warning(avisoVersion);
+      } else {
+        const mensaje = err instanceof Error ? err.message : "Error al enviar tu postura ética.";
+        setIncidenteIA(mensaje);
+        toast.error(mensaje);
+      }
     } finally {
       setAnalizando(false);
     }

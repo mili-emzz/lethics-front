@@ -4,7 +4,7 @@ import React, { use } from "react";
 import Link from "next/link";
 import { useApp } from "@/context/AppContext";
 import { CursoShell } from "@/components/layout/CursoShell";
-import { BookOpen, Layers, Cpu, HelpCircle, CheckCircle2, ArrowRight } from "lucide-react";
+import { BookOpen, Layers, Cpu, HelpCircle, CheckCircle2, ArrowRight, Lock, AlertTriangle } from "lucide-react";
 
 export default function ModuloInfoPage({
   params
@@ -16,7 +16,7 @@ export default function ModuloInfoPage({
 
   const modulo = modulos.find((m) => m.id === moduloId) || null;
 
-  if (cargando || !modulo) {
+  if (cargando) {
     return (
       <div className="flex min-h-[60vh] items-center justify-center">
         <div
@@ -24,6 +24,43 @@ export default function ModuloInfoPage({
           aria-label="Cargando módulo"
           className="h-8 w-8 animate-spin rounded-full border-4 border-[#3E4B8F] border-t-transparent"
         />
+      </div>
+    );
+  }
+
+  if (!modulo) {
+    return (
+      <div className="mx-auto max-w-3xl px-4 py-12 text-center space-y-4">
+        <AlertTriangle className="h-12 w-12 text-[#C83E00] mx-auto" aria-hidden="true" />
+        <h1 className="type-h1 text-[#1E1E1E]">Módulo no encontrado</h1>
+        <p className="type-body text-[#3D3D3D]">
+          El enlace del módulo no es válido o el recurso no está disponible.
+        </p>
+        <Link
+          href="/dashboard"
+          className="type-btn inline-flex min-h-[48px] items-center justify-center rounded-full bg-[#3E4B8F] px-8 text-white hover:bg-[#323D75]"
+        >
+          Volver al curso
+        </Link>
+      </div>
+    );
+  }
+
+  if (modulo.estado === "bloqueado") {
+    return (
+      <div className="mx-auto max-w-3xl px-4 py-12 text-center space-y-4">
+        <Lock className="h-12 w-12 text-[#8A5300] mx-auto" aria-hidden="true" />
+        <h1 className="type-h1 text-[#1E1E1E]">Módulo {modulo.numero} bloqueado</h1>
+        <p className="type-body text-[#3D3D3D]">
+          Completa el módulo anterior y aprueba su cuestionario con al menos 70% para desbloquear
+          este contenido (RN-02).
+        </p>
+        <Link
+          href="/dashboard"
+          className="type-btn inline-flex min-h-[48px] items-center justify-center rounded-full bg-[#3E4B8F] px-8 text-white hover:bg-[#323D75]"
+        >
+          Volver al curso
+        </Link>
       </div>
     );
   }

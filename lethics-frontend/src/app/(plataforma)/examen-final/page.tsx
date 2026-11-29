@@ -118,6 +118,30 @@ export default function ExamenFinalPage() {
               {mejorIntento.aciertos}/{mejorIntento.totalPreguntas} aciertos).
             </p>
           )}
+          {historialExamen.length > 0 && (
+            <div className="mx-auto max-w-md rounded-2xl border border-[#D8D8D8] bg-white p-4 text-left space-y-2">
+              <p className="type-small font-bold uppercase tracking-wider text-[#3E4B8F]">
+                Tus intentos registrados ({historialExamen.length}/{MAX_INTENTOS_EXAMEN_FINAL})
+              </p>
+              <ul className="divide-y divide-[#D8D8D8]/60">
+                {historialExamen.map((item, idx) => (
+                  <li key={item.id} className="py-2 flex items-center justify-between type-small">
+                    <span className="text-[#595959]">
+                      Intento #{historialExamen.length - idx} ·{" "}
+                      {new Date(item.fecha).toLocaleDateString("es-MX")}
+                    </span>
+                    <span
+                      className={`font-bold ${
+                        item.aprobado ? "text-emerald-700" : "text-[#C83E00]"
+                      }`}
+                    >
+                      {item.calificacion}% ({item.aciertos}/{item.totalPreguntas})
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
           <div className="pt-2">
             <Link href="/historial">
               <Boton variant="primary" className="type-btn min-h-[48px]">

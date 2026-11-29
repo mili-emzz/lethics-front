@@ -38,6 +38,7 @@ export default function ProyectoFinalPage() {
   const [archivoSeleccionado, setArchivoSeleccionado] = useState<File | null>(null);
   const [errorArchivo, setErrorArchivo] = useState<string | null>(null);
   const [solicitudId, setSolicitudId] = useState<string>(() => generarSolicitudId());
+  const [ultimaHuellaEnvio, setUltimaHuellaEnvio] = useState<string>("");
 
   const [cargandoDatos, setCargandoDatos] = useState(true);
   const [enviando, setEnviando] = useState(false);
@@ -119,11 +120,22 @@ export default function ProyectoFinalPage() {
       .map((e) => (e || "").trim())
       .filter((e) => e.length > 0);
 
+    const huellaActual = `${archivoSeleccionado.name}:${archivoSeleccionado.size}:${enlaces.join("|")}`;
+    const solicitudActual =
+      ultimaHuellaEnvio && ultimaHuellaEnvio !== huellaActual
+        ? generarSolicitudId()
+        : solicitudId;
+
+    if (solicitudActual !== solicitudId) {
+      setSolicitudId(solicitudActual);
+    }
+    setUltimaHuellaEnvio(huellaActual);
+
     setEnviando(true);
     try {
       const nueva = await cierreService.entregarProyecto({
         usuarioId: usuario.id,
-        solicitudId,
+        solicitudId: solicitudActual,
         documento: archivoSeleccionado,
         enlaces
       });
@@ -131,6 +143,7 @@ export default function ProyectoFinalPage() {
       setHistorialEntregas((prev) => [nueva, ...prev.filter((item) => item.id !== nueva.id)]);
       setMostrarFormularioNueva(false);
       setArchivoSeleccionado(null);
+      setUltimaHuellaEnvio("");
       reset();
       setSolicitudId(generarSolicitudId());
       await recargarProgreso();

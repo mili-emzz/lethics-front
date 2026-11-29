@@ -15,6 +15,7 @@ import { ArrowLeft } from "lucide-react";
 export default function RegistroPage() {
   const router = useRouter();
   const [cargando, setCargando] = useState(false);
+  const [errorServidor, setErrorServidor] = useState<string | null>(null);
   const [fechaNacimiento, setFechaNacimiento] = useState("");
 
   const {
@@ -34,6 +35,7 @@ export default function RegistroPage() {
 
   const onSubmit = async (data: RegistroCompletoFormData) => {
     setCargando(true);
+    setErrorServidor(null);
     try {
       await authService.registrarse({
         nombreCompleto: data.nombreCompleto,
@@ -42,9 +44,10 @@ export default function RegistroPage() {
         rol: data.rol
       });
       toast.success("Solicitud recibida. Revisa tu correo e ingresa tu código de 6 dígitos.");
-      router.push(`/verificar-correo?correo=${encodeURIComponent(data.correo)}`);
+      router.push(`/verificar-correo?correo=${encodeURIComponent(data.correo.trim())}`);
     } catch (err: unknown) {
       const mensaje = err instanceof Error ? err.message : "Error al procesar el registro.";
+      setErrorServidor(mensaje);
       toast.error(mensaje);
     } finally {
       setCargando(false);
@@ -109,6 +112,14 @@ export default function RegistroPage() {
           </div>
 
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+            {errorServidor && (
+              <div
+                role="alert"
+                className="type-small rounded-2xl border border-[#C83E00] bg-red-50 px-4 py-3 font-medium text-[#C83E00]"
+              >
+                {errorServidor}
+              </div>
+            )}
             <div className="space-y-1">
               <label htmlFor="reg-nombre" className="type-label block text-[#1E1E1E]">
                 Nombre

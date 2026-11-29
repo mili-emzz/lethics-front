@@ -3,6 +3,7 @@ import { z } from "zod";
 export const LoginSchema = z.object({
   correo: z
     .string()
+    .trim()
     .min(1, "El correo electrónico es requerido.")
     .max(254, "El correo no puede exceder 254 caracteres.")
     .email("Ingresa un correo electrónico válido."),
@@ -49,10 +50,12 @@ export const RegistroCompletoSchema = z
   .object({
     nombreCompleto: z
       .string()
+      .trim()
       .min(3, "El nombre debe tener al menos 3 caracteres.")
       .max(200, "El nombre no puede exceder 200 caracteres."),
     correo: z
       .string()
+      .trim()
       .min(1, "El correo electrónico es requerido.")
       .max(254, "El correo no puede exceder 254 caracteres.")
       .email("Ingresa un correo electrónico válido."),
@@ -75,6 +78,7 @@ export type RegistroCompletoFormData = z.infer<typeof RegistroCompletoSchema>;
 export const RecuperarContrasenaSchema = z.object({
   correo: z
     .string()
+    .trim()
     .min(1, "El correo electrónico es requerido.")
     .max(254, "El correo no puede exceder 254 caracteres.")
     .email("Ingresa un correo electrónico válido.")

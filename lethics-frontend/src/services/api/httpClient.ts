@@ -49,6 +49,7 @@ function extraerMensajeSeguro(status: number, payload: unknown): string {
       limpio.includes("ECONN") ||
       limpio.includes("stack") ||
       limpio.toLowerCase() === "internal server error" ||
+      limpio.toLowerCase() === "error interno del servidor" ||
       limpio.toLowerCase() === "bad request" ||
       limpio.toLowerCase() === "unauthorized" ||
       limpio.toLowerCase() === "forbidden";
