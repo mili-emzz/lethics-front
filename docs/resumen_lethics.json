@@ -18,7 +18,8 @@
       ],
       "animaciones_e_iconos": [
         "framer-motion 14.9.1",
-        "lucide-react 1.68.0"
+        "lucide-react 1.68.0",
+        "morphicons 2.0.2"
       ],
       "graficas_y_notificaciones": [
         "recharts 3.10.1",
@@ -71,91 +72,34 @@
     }
   },
   "decisiones_tomadas": {
-    "metodologia_verificacion": "Arquitectura validada aplicando Self-Consistency (comparando capas técnicas, colocación total y enfoque modular por dominio) y Chain-of-Verification (CoVe) contra requerimientosLethics.md y las convenciones de Next.js 16.",
-    "alcance_actual": "Trabajar inicialmente solo la arquitectura modular de carpetas dentro de src/ y mantener docs/resumen_lethics.json como archivo de guardado de progreso en cada avance.",
-    "desacoplamiento_backend": "No existe backend todavía. Se separa src/services/ en contracts/, mocks/ y api/ (patrón Adaptador) para operar hoy con datos locales/simulados y conectar después la API REST y la IA sin modificar la interfaz.",
-    "aislamiento_reglas": "Las reglas de negocio puras (RN-01 a RN-07, mínimo 70%, candados secuenciales, vigencia de 5 min y cálculo de racha) vivirán en src/lib/rules/, separadas del estado en React (src/context/).",
-    "convenciones_nextjs_16": "Uso de Route Groups (auth) y (plataforma) dentro de src/app/, inclusión explícita de la ruta manual/ para usabilidad y uso futuro de proxy.ts en lugar de middleware.ts.",
-    "restricciones": [
-      "No agregar ni modificar archivos en public/ sin autorización explícita de la usuaria.",
-      "No implementar código ni crear aún las carpetas hasta confirmar el cierre de la planeación.",
-      "Regla obligatoria de desarrollo: Después de cada implementación o avance en el proyecto, se debe actualizar obligatoriamente este archivo (docs/resumen_lethics.json) con las decisiones tomadas, el estado actual, las tareas completadas y el siguiente paso pendiente.",
-      "Protección estricta de variables de entorno: Nunca commitear archivos .env ni exponer secretos en el cliente.",
-      "Flujo de GitHub: Commits atómicos por cada bloque funcional terminado citando RF/RN y push a la rama de trabajo."
-    ],
-    "reglas_modulares_implementadas": [
-      ".agents/rules/01-reglas-negocio-backend.md",
-      ".agents/rules/02-ia-simuladores.md",
-      ".agents/rules/03-progreso-resiliencia.md",
-      ".agents/rules/04-seguridad-privacidad-env.md",
-      ".agents/rules/05-ui-accesibilidad-rendimiento.md",
-      ".agents/rules/06-flujo-git-trazabilidad-limites.md"
-    ],
-    "arbol_carpetas_aprobado": {
-      "raiz": "lethics-frontend/src",
-      "carpetas": {
-        "app": {
-          "(auth)": [
-            "login",
-            "registro",
-            "verificar-correo"
-          ],
-          "(plataforma)": [
-            "dashboard",
-            "modulos/[moduloId]/leccion",
-            "modulos/[moduloId]/flashcards",
-            "modulos/[moduloId]/cuestionario",
-            "modulos/[moduloId]/simulador",
-            "proyecto-final",
-            "examen-final",
-            "historial",
-            "manual"
-          ]
-        },
-        "components": {
-          "ui": "Componentes base reutilizables (botones, modales, banners, inputs, barras de progreso)",
-          "layout": "Encabezado fijo, navegación, indicador de racha y porcentaje de avance global",
-          "auth": "Formularios de login, registro en 3 pasos y verificación de 5 min",
-          "dashboard": "Mapa de los 5 módulos, estados y candados",
-          "modulos": [
-            "leccion",
-            "flashcards",
-            "cuestionario",
-            "simulador"
-          ],
-          "cierre": "Entrega de proyecto final y examen final",
-          "historial": "Tabla filtrable y gráfica de curva de mejora"
-        },
-        "context": "Estado global en React (sesión activa, progreso del curso y racha)",
-        "hooks": "Hooks reutilizables (autoguardado, temporizador 5 min, conectividad)",
-        "services": {
-          "contracts": "Interfaces de los servicios (contratos de entrada/salida)",
-          "mocks": "Datos semilla y persistencia local temporal sin backend",
-          "api": "Cliente HTTP REST futuro para backend e IA"
-        },
-        "lib": {
-          "rules": "Reglas de negocio puras (RN-01 a RN-07, cálculo de 70% y candados)",
-          "validations": "Esquemas de validación con Zod",
-          "utils": "Funciones auxiliares de formato, fechas y clases CSS"
-        },
-        "types": "Definiciones de tipos de dominio en TypeScript"
-      }
+    "metodologia_verificacion": "Arquitectura validada aplicando Self-Consistency y CoVe contra requerimientosLethics.md y Next.js 16.",
+    "desacoplamiento_backend": "Arquitectura por contratos en src/services/contracts/ con implementación real API REST en src/services/api/, punto único en src/services/index.ts y respaldo mock seleccionable por NEXT_PUBLIC_API_MODE.",
+    "topologia_desarrollo": "Frontend en puerto 3001 con rewrites de Next.js 16 (/api/v1/:path* hacia BACKEND_URL en puerto 3000) para preservar mismo origen, cookie HttpOnly lethics_refresh (SameSite=Strict) y accessToken exclusivamente en memoria con rotación single-flight entre pestañas.",
+    "aislamiento_reglas": "Reglas de negocio puras (RN-01 a RN-07) implementadas en src/lib/rules/.",
+    "diseno_figma": {
+      "fileKey": "bu0YqNIbyAIZb3OY7jbAYY",
+      "url": "https://www.figma.com/design/bu0YqNIbyAIZb3OY7jbAYY/Lethics"
     }
   },
   "ultima_implementacion": {
-    "fecha_actualizacion": "2026-11-16",
-    "estado_actual": "Estructura modular de 31 carpetas creada exitosamente en lethics-frontend/src/ y verificada con linter y build de Next.js 16 (0 errores).",
+    "fecha_actualizacion": "2026-11-29",
+    "estado_actual": "Conexión integral al backend real implementada en rama feature/conexion-backend sobre /api/v1 con rewrites en puerto 3001, JWT en memoria single-flight, 50 lecciones estructuradas, simuladores con IA sanitizada, evaluaciones y entregas PDF/DOCX.",
     "implementado_hasta_ahora": [
-      "Inicialización del proyecto Next.js 16.4.5 con TypeScript y Tailwind CSS v4 en lethics-frontend/",
-      "Instalación de dependencias base en package.json (react-hook-form, zod, framer-motion, lucide-react, recharts, sonner, date-fns, clsx, tailwind-merge)",
-      "Definición y verificación de la arquitectura modular de carpetas con Self-Consistency y CoVe",
-      "Creación del archivo de guardado de progreso docs/resumen_lethics.json",
-      "Estructuración de AGENTS.md con comandos rápidos, reglas de arquitectura, límites de 3 niveles y definición de terminado",
-      "Creación de los 6 módulos de reglas en .agents/rules/ cubriendo negocio, IA, progreso, seguridad/.env, UI/accesibilidad y flujo de GitHub/trazabilidad",
-      "Enlace y sincronización de las reglas modulares dentro de AGENTS.md",
-      "Creación física del árbol modular de 31 carpetas dentro de lethics-frontend/src/ (rutas, componentes por dominio, servicios desacoplados, reglas puras y tipos)",
-      "Verificación de compilación (npm run build) y linter (npm run lint) en Next.js 16 pasando al 100% sin errores"
+      "Creación de la rama de trabajo implementacion-vistas y posteriormente feature/conexion-backend",
+      "Tipos de dominio completos en TypeScript estricto en src/types/ (sin 'any')",
+      "Contratos desacoplados de servicios en src/services/contracts/ alineados con OpenAPI v1 del backend",
+      "Reglas de negocio puras en src/lib/rules/ (RN-01 a RN-07, cooldown de reenvío de 60s y límites de 3 intentos/entregas)",
+      "Esquemas de validación Zod en src/lib/validations/ (política oficial de PDF/DOCX hasta 10 MB y lista blanca de dominios HTTPS)",
+      "Cliente HTTP y servicios reales en src/services/api/ con accessToken solo en memoria, coordinación single-flight entre pestañas (Web Locks + BroadcastChannel), reintentos idempotentes con solicitudId y sanitización XSS de salidas de IA",
+      "Configuración de puerto 3001 y rewrites /api/v1/:path* en next.config.ts hacia http://localhost:3000, además de .env.example sin secretos",
+      "Adaptación de AppContext, PlataformaGuard (RN-01) y todas las vistas (auth con reset por token, 50 lecciones por bloques estructurados con autoguardado y respaldo local, flashcards, simuladores con resiliencia ante fallas de IA, cuestionarios, proyecto final multipart y examen final)",
+      "Inspección directa con Figma MCP (get_metadata y get_design_context) de todas las vistas de escritorio y móviles",
+      "Plantilla única de Navbar reutilizable (src/components/layout/Navbar.tsx) con variantes publica y plataforma, altura uniforme (64px móvil / 84px escritorio), enlaces y botones en 16px (.type-nav), menú móvil accesible y enlace de salto al contenido (WCAG 2.4.1)",
+      "Escala tipográfica predeterminada oficial documentada en DESIGN.md y materializada como clases utilitarias en src/app/globals.css (.type-hero, .type-h1, .type-h2, .type-h3, .type-body-lectura, .type-body, .type-small, .type-label, .type-btn, .type-nav, .type-logo)",
+      "Cumplimiento WCAG 2.1 AA en todas las vistas y respeto global a prefers-reduced-motion",
+      "Integración de componentes shadcn/Radix en src/components/ui/ (pending.tsx, button.tsx, label.tsx, switch.tsx e Input.tsx)",
+      "Espacios en blanco limpios reservados para todas las ilustraciones e imágenes sin modificar public/"
     ],
-    "siguiente_paso_pendiente": "Definir tipos de dominio en src/types/ y contratos de servicios en src/services/contracts/."
+    "siguiente_paso_pendiente": "Cargar el contenido semilla de cursos/módulos/lecciones/evaluaciones en MongoDB del backend para completar las Fases 2 a 5 del plan de pruebas (lecciones, flashcards, simuladores IA, cuestionarios, proyecto y examen final) e integrar imágenes finales."
   }
 }
