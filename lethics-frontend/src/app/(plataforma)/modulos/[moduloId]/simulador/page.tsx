@@ -9,6 +9,7 @@ import { useApp } from "@/context/AppContext";
 import { modulosService } from "@/services/mocks";
 import { SimuladorRetroalimentacion } from "@/types";
 import { CursoShell } from "@/components/layout/CursoShell";
+import { Pending } from "@/components/ui/pending";
 import { Sparkles, ArrowRight, RotateCcw } from "lucide-react";
 import { toast } from "sonner";
 
@@ -102,14 +103,15 @@ export default function SimuladorPage({
                   )}
                 </div>
 
-                <button
-                  type="submit"
-                  disabled={analizando}
-                  className="type-btn inline-flex min-h-[52px] w-full sm:w-[300px] items-center justify-center gap-2.5 rounded-full bg-[#3E4B8F] px-8 text-white hover:bg-[#323D75] transition-colors disabled:opacity-50 cursor-pointer"
-                >
-                  <span>{analizando ? "Analizando..." : "Analizar respuesta"}</span>
-                  <Sparkles className="h-5 w-5" aria-hidden="true" />
-                </button>
+                <Pending isPending={analizando}>
+                  <button
+                    type="submit"
+                    className="type-btn inline-flex min-h-[52px] w-full sm:w-[300px] items-center justify-center gap-2.5 rounded-full bg-[#3E4B8F] px-8 text-white hover:bg-[#323D75] transition-colors data-[pending]:opacity-65 data-[pending]:cursor-wait cursor-pointer"
+                  >
+                    <span>{analizando ? "Analizando..." : "Analizar respuesta"}</span>
+                    <Sparkles className="h-5 w-5" aria-hidden="true" />
+                  </button>
+                </Pending>
               </form>
             </>
           ) : (

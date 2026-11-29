@@ -95,6 +95,7 @@
       "Escala tipográfica predeterminada oficial documentada en DESIGN.md y materializada como clases utilitarias en src/app/globals.css (.type-hero, .type-h1, .type-h2, .type-h3, .type-body-lectura, .type-body, .type-small, .type-label, .type-btn, .type-nav, .type-logo)",
       "Cumplimiento WCAG 2.1 AA en todas las vistas: contraste accesible (#8A5300 para textos dorados, #595959 para secundarios/placeholders, #C83E00 para errores, #3E4B8F/#1E1E1E sobre #FFDE97), foco visible global (:focus-visible), áreas táctiles >= 44px, semántica ARIA (aria-current, aria-expanded, role='radiogroup', aria-live), eliminación de text-justify y respeto global a prefers-reduced-motion",
       "Eliminación del componente legacy Header.tsx para evitar conflictos de navegación",
+      "Integración de componentes shadcn/Radix en src/components/ui/ (pending.tsx con Pending/usePending, button.tsx, label.tsx, switch.tsx e Input.tsx fusionado con soporte WCAG AA) y conexión en Boton y formularios asíncronos (login, registro, simulador, perfil)",
       "Espacios en blanco limpios reservados para todas las ilustraciones e imágenes sin modificar public/"
     ],
     "siguiente_paso_pendiente": "Integrar imágenes finales provistas por la usuaria y conectar servicios API REST/IA reales."

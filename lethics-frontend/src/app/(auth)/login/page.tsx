@@ -8,6 +8,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { LoginSchema, LoginFormData } from "@/lib/validations";
 import { useApp } from "@/context/AppContext";
 import { LethicsLogo } from "@/components/layout/LethicsLogo";
+import { Pending } from "@/components/ui/pending";
 import { toast } from "sonner";
 import { ArrowLeft } from "lucide-react";
 
@@ -146,13 +147,14 @@ export default function LoginPage() {
               </div>
             </div>
 
-            <button
-              type="submit"
-              disabled={cargando}
-              className="type-btn flex min-h-[52px] w-full items-center justify-center rounded-full bg-[#3E4B8F] text-white hover:bg-[#323D75] transition-colors disabled:opacity-50 cursor-pointer"
-            >
-              {cargando ? "Cargando..." : "Comenzar"}
-            </button>
+            <Pending isPending={cargando}>
+              <button
+                type="submit"
+                className="type-btn flex min-h-[52px] w-full items-center justify-center rounded-full bg-[#3E4B8F] text-white hover:bg-[#323D75] transition-colors data-[pending]:opacity-65 data-[pending]:cursor-wait cursor-pointer"
+              >
+                {cargando ? "Cargando..." : "Comenzar"}
+              </button>
+            </Pending>
 
             <div className="text-center space-y-1 pt-2">
               <p className="type-body text-[#1E1E1E]">¿Aún no tienes cuenta?</p>

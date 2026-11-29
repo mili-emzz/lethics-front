@@ -8,6 +8,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { RegistroCompletoSchema, RegistroCompletoFormData } from "@/lib/validations";
 import { authService } from "@/services/mocks";
 import { LethicsLogo } from "@/components/layout/LethicsLogo";
+import { Pending } from "@/components/ui/pending";
 import { toast } from "sonner";
 import { ArrowLeft } from "lucide-react";
 
@@ -185,13 +186,14 @@ export default function RegistroPage() {
             </div>
 
             <div className="pt-2">
-              <button
-                type="submit"
-                disabled={cargando}
-                className="type-btn flex min-h-[52px] w-full items-center justify-center rounded-full bg-[#3E4B8F] text-white hover:bg-[#323D75] transition-colors disabled:opacity-50 cursor-pointer"
-              >
-                {cargando ? "Creando cuenta..." : "Comenzar"}
-              </button>
+              <Pending isPending={cargando}>
+                <button
+                  type="submit"
+                  className="type-btn flex min-h-[52px] w-full items-center justify-center rounded-full bg-[#3E4B8F] text-white hover:bg-[#323D75] transition-colors data-[pending]:opacity-65 data-[pending]:cursor-wait cursor-pointer"
+                >
+                  {cargando ? "Creando cuenta..." : "Comenzar"}
+                </button>
+              </Pending>
             </div>
 
             <div className="text-center space-y-1 pt-1">

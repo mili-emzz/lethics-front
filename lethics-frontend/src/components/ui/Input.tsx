@@ -1,4 +1,4 @@
-import React from "react";
+import * as React from "react";
 import { cn } from "@/lib/utils";
 
 export interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
@@ -7,34 +7,49 @@ export interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> 
   ayuda?: string;
 }
 
-export const Input = React.forwardRef<HTMLInputElement, InputProps>(
-  ({ className, etiqueta, error, ayuda, id, ...props }, ref) => {
-    const inputId = id || (etiqueta ? etiqueta.toLowerCase().replace(/\s+/g, "-") : undefined);
+const Input = React.forwardRef<HTMLInputElement, InputProps>(
+  ({ className, type, etiqueta, error, ayuda, id, ...props }, ref) => {
+    const generatedId = React.useId();
+    const inputId =
+      id ||
+      (etiqueta
+        ? `${etiqueta.toLowerCase().replace(/\s+/g, "-")}-${generatedId}`
+        : undefined);
+
+    const inputEl = (
+      <input
+        ref={ref}
+        id={inputId}
+        type={type}
+        aria-invalid={error ? "true" : undefined}
+        className={cn(
+          "type-body flex min-h-[48px] w-full rounded-xl border bg-white px-4 py-2.5 text-[#1E1E1E] transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-[#1E1E1E] placeholder:text-[#595959] disabled:cursor-not-allowed disabled:opacity-50",
+          error ? "border-[#C83E00]" : "border-[#767676] focus:border-[#3E4B8F]",
+          className,
+        )}
+        {...props}
+      />
+    );
+
+    if (!etiqueta && !error && !ayuda) {
+      return inputEl;
+    }
 
     return (
       <div className="w-full space-y-1.5 text-left">
         {etiqueta && (
-          <label htmlFor={inputId} className="block text-sm font-semibold text-[#1E1E1E]">
+          <label htmlFor={inputId} className="type-label block text-[#1E1E1E]">
             {etiqueta}
           </label>
         )}
-        <input
-          ref={ref}
-          id={inputId}
-          className={cn(
-            "w-full rounded-xl border bg-white px-4 py-2.5 text-sm md:text-base text-[#1E1E1E] transition-colors placeholder:text-[#959595] focus:outline-none focus:ring-2 focus:ring-[#3E4B8F] min-h-[44px]",
-            error
-              ? "border-[#FF5E19] focus:ring-[#FF5E19]"
-              : "border-[#D8D8D8] focus:border-[#3E4B8F]",
-            className
-          )}
-          {...props}
-        />
-        {error && <p className="text-xs font-medium text-[#FF5E19]">{error}</p>}
-        {ayuda && !error && <p className="text-xs text-[#6C6C63]">{ayuda}</p>}
+        {inputEl}
+        {error && <p className="type-small font-medium text-[#C83E00]">{error}</p>}
+        {ayuda && !error && <p className="type-small text-[#595959]">{ayuda}</p>}
       </div>
     );
-  }
+  },
 );
 
 Input.displayName = "Input";
+
+export { Input };

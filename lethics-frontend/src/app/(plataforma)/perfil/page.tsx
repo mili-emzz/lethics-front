@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useApp } from "@/context/AppContext";
+import { Pending } from "@/components/ui/pending";
 import { ArrowRight, LogOut } from "lucide-react";
 import { toast } from "sonner";
 
@@ -76,14 +77,15 @@ export default function PerfilPage() {
             </div>
 
             <div className="pt-2 space-y-4">
-              <button
-                type="submit"
-                disabled={guardando}
-                className="type-btn flex min-h-[52px] w-full items-center justify-center gap-3 rounded-full bg-[#3E4B8F] text-white hover:bg-[#323D75] transition-colors disabled:opacity-50 cursor-pointer"
-              >
-                <span>{guardando ? "Guardando..." : "Guardar cambios"}</span>
-                <ArrowRight className="h-5 w-5" aria-hidden="true" />
-              </button>
+              <Pending isPending={guardando}>
+                <button
+                  type="submit"
+                  className="type-btn flex min-h-[52px] w-full items-center justify-center gap-3 rounded-full bg-[#3E4B8F] text-white hover:bg-[#323D75] transition-colors data-[pending]:opacity-65 data-[pending]:cursor-wait cursor-pointer"
+                >
+                  <span>{guardando ? "Guardando..." : "Guardar cambios"}</span>
+                  <ArrowRight className="h-5 w-5" aria-hidden="true" />
+                </button>
+              </Pending>
 
               <button
                 type="button"
