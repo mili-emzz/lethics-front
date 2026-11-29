@@ -16,7 +16,9 @@ import {
 export default function DashboardPage() {
   const { modulos, progreso, cargando } = useApp();
   const [tabActiva, setTabActiva] = useState<"descripcion" | "plan">("descripcion");
-  const [moduloAbierto, setModuloAbierto] = useState<string | null>("modulo-1");
+  const [moduloSeleccionadoManual, setModuloSeleccionadoManual] = useState<string | undefined>(
+    undefined
+  );
 
   if (cargando) {
     return (
@@ -33,6 +35,9 @@ export default function DashboardPage() {
   const moduloActivo =
     modulos.find((m) => m.estado === "en_progreso" || m.estado === "pendiente") || modulos[0];
 
+  const moduloAbierto =
+    moduloSeleccionadoManual === undefined ? moduloActivo?.id ?? null : moduloSeleccionadoManual;
+
   const porcentaje = progreso.porcentajeCompletado;
   const radio = 104;
   const circunferencia = 2 * Math.PI * radio;
@@ -40,12 +45,13 @@ export default function DashboardPage() {
 
   return (
     <div className="mx-auto max-w-[1601px] px-4 py-6 md:px-8 md:py-8 space-y-7">
-      {/* TARJETA SUPERIOR: COMPLETECOVER (Figma 96:464) */}
+      {/* TARJETA SUPERIOR: COMPLETECOVER */}
       <section className="rounded-[40px] border border-[#D8D8D8] bg-white p-6 md:p-10 shadow-[4px_4px_2px_#FFEBC2] space-y-6">
-        <h1 className="type-h1 text-[#1E1E1E]">Introducción a la Ética de Software</h1>
+        <h1 className="type-h1 text-[#1E1E1E]">
+          {progreso.cursoTitulo || "Introducción a la Ética de Software"}
+        </h1>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 items-center gap-10 px-2 md:px-8 py-2">
-          {/* Izquierda: Espacio en blanco para ilustración + botón Iniciar curso */}
           <div className="flex flex-col items-center justify-center gap-6">
             <div
               aria-hidden="true"
@@ -65,7 +71,6 @@ export default function DashboardPage() {
             )}
           </div>
 
-          {/* Derecha: Anillo circular de progreso + 2 pills crema (Figma 96:474) */}
           <div className="flex flex-col items-center justify-center gap-7">
             <div className="relative flex h-[220px] w-[220px] md:h-[250px] md:w-[250px] items-center justify-center">
               <svg
@@ -101,11 +106,11 @@ export default function DashboardPage() {
             <div className="flex flex-wrap items-center justify-center gap-4">
               <div className="type-btn inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-[#FFEBC2] px-6 text-[#8A5300]">
                 <Layers className="h-5 w-5" aria-hidden="true" />
-                <span>5 Módulos</span>
+                <span>{progreso.totalModulos || 5} Módulos</span>
               </div>
               <div className="type-btn inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-[#FFEBC2] px-6 text-[#8A5300]">
                 <BookOpen className="h-5 w-5" aria-hidden="true" />
-                <span>50 lecciones</span>
+                <span>{progreso.totalLecciones || 50} lecciones</span>
               </div>
             </div>
           </div>
@@ -114,8 +119,11 @@ export default function DashboardPage() {
 
       {/* TARJETA INFERIOR: TABS + DESCRIPCIÓN + DROPDOWNS DE MÓDULOS */}
       <section className="rounded-[40px] border border-[#D8D8D8] bg-white p-5 md:p-9 shadow-[4px_4px_2px_#FFEBC2] space-y-7">
-        {/* Pestañas con sombra azul claro */}
-        <div role="tablist" aria-label="Información del curso" className="flex flex-wrap items-center gap-4 md:gap-8">
+        <div
+          role="tablist"
+          aria-label="Información del curso"
+          className="flex flex-wrap items-center gap-4 md:gap-8"
+        >
           <button
             type="button"
             role="tab"
@@ -140,7 +148,6 @@ export default function DashboardPage() {
           </button>
         </div>
 
-        {/* Caja de descripción o plan */}
         <div role="tabpanel" className="rounded-[32px] border border-[#D8D8D8] bg-white p-5 md:p-7">
           {tabActiva === "descripcion" ? (
             <p className="type-body-lectura text-[#3D3D3D] text-left">
@@ -163,13 +170,16 @@ export default function DashboardPage() {
           )}
         </div>
 
-        {/* Lista de Dropdowns de los 5 módulos */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-6 space-y-4">
             {modulos.map((modulo) => {
               const bloqueado = modulo.estado === "bloqueado";
               const completado = modulo.estado === "completado";
               const abierto = moduloAbierto === modulo.id;
+              const leccionesMod = modulo.leccionesResumen || [];
+              const lecCompletadas =
+                modulo.leccionesCompletadasCount ?? (modulo.leccion.completada ? 1 : 0);
+              const lecTotales = modulo.totalLeccionesCount ?? (leccionesMod.length || 1);
 
               return (
                 <div key={modulo.id} className="space-y-2">
@@ -177,7 +187,7 @@ export default function DashboardPage() {
                     type="button"
                     disabled={bloqueado}
                     aria-expanded={abierto && !bloqueado}
-                    onClick={() => setModuloAbierto(abierto ? null : modulo.id)}
+                    onClick={() => setModuloSeleccionadoManual(abierto ? "" : modulo.id)}
                     className={`flex min-h-[64px] w-full items-center justify-between rounded-[28px] border border-[#D8D8D8] bg-white px-6 py-4 shadow-[0_4px_2px_#AFD6F6] transition-colors ${
                       bloqueado
                         ? "opacity-55 cursor-not-allowed"
@@ -185,20 +195,25 @@ export default function DashboardPage() {
                     }`}
                   >
                     <div className="flex items-center gap-3 text-left">
-                      <span className="type-h3 text-[#3E4B8F]">Módulo {modulo.numero}</span>
+                      <span className="type-h3 text-[#3E4B8F]">
+                        Módulo {modulo.numero}: {modulo.titulo}
+                      </span>
                       {completado && (
                         <CheckCircle2
-                          className="h-5 w-5 text-emerald-700"
+                          className="h-5 w-5 text-emerald-700 shrink-0"
                           aria-label="Módulo completado"
                         />
                       )}
                       {bloqueado && (
-                        <Lock className="h-5 w-5 text-[#595959]" aria-label="Módulo bloqueado" />
+                        <Lock
+                          className="h-5 w-5 text-[#595959] shrink-0"
+                          aria-label="Módulo bloqueado"
+                        />
                       )}
                     </div>
                     <ChevronDown
                       aria-hidden="true"
-                      className={`h-6 w-6 text-[#3E4B8F] transition-transform duration-200 ${
+                      className={`h-6 w-6 text-[#3E4B8F] shrink-0 transition-transform duration-200 ${
                         abierto ? "rotate-180" : ""
                       }`}
                     />
@@ -211,16 +226,42 @@ export default function DashboardPage() {
                         className="flex min-h-[64px] items-center justify-between border-b border-[#3E4B8F]/30 px-6 py-4 hover:bg-[#F4F8FD] transition-colors"
                       >
                         <div>
-                          <p className="type-h3 text-[#3E4B8F]">Lección {modulo.numero}</p>
+                          <p className="type-h3 text-[#3E4B8F]">
+                            Lecciones ({lecCompletadas}/{lecTotales})
+                          </p>
                           <p className="type-small text-[#3D3D3D]">{modulo.leccion.titulo}</p>
                         </div>
                         {modulo.leccion.completada && (
                           <CheckCircle2
                             className="h-5 w-5 text-emerald-700 shrink-0"
-                            aria-label="Completada"
+                            aria-label="Lecciones completadas"
                           />
                         )}
                       </Link>
+
+                      {leccionesMod.length > 1 && (
+                        <div className="border-b border-[#3E4B8F]/30 bg-[#FFF5EC]/40 px-6 py-3 flex flex-wrap gap-2">
+                          {leccionesMod.map((lec) => (
+                            <Link
+                              key={lec.id}
+                              href={`/modulos/${modulo.id}/leccion?leccionId=${encodeURIComponent(lec.id)}`}
+                              title={lec.titulo}
+                              className={`type-small inline-flex min-h-[36px] items-center gap-1.5 rounded-full px-3 py-1 font-semibold transition-colors ${
+                                lec.estado === "completada"
+                                  ? "bg-emerald-100 text-emerald-900 hover:bg-emerald-200"
+                                  : lec.estado === "en_progreso"
+                                  ? "bg-[#FFECC2] text-[#8A5300] hover:bg-[#FFDE97]"
+                                  : "bg-white border border-[#D8D8D8] text-[#3E4B8F] hover:bg-[#F4F8FD]"
+                              }`}
+                            >
+                              <span>L{lec.orden}</span>
+                              {lec.estado === "completada" && (
+                                <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+                              )}
+                            </Link>
+                          ))}
+                        </div>
+                      )}
 
                       <Link
                         href={`/modulos/${modulo.id}/flashcards`}
@@ -229,7 +270,10 @@ export default function DashboardPage() {
                         <div>
                           <p className="type-h3 text-[#3E4B8F]">Flashcards</p>
                           <p className="type-small text-[#3D3D3D]">
-                            Repaso interactivo ({modulo.flashcards.length} tarjetas)
+                            Repaso interactivo
+                            {modulo.flashcards.length > 0
+                              ? ` (${modulo.flashcards.length} tarjetas)`
+                              : ""}
                           </p>
                         </div>
                       </Link>
@@ -262,7 +306,9 @@ export default function DashboardPage() {
                         </div>
                         {modulo.cuestionarioAprobado && (
                           <span className="type-small rounded-full bg-emerald-100 px-3 py-1 font-bold text-emerald-800">
-                            {modulo.mejorCalificacionCuestionario}%
+                            {modulo.mejorCalificacionCuestionario !== undefined
+                              ? `${modulo.mejorCalificacionCuestionario}%`
+                              : "Aprobado"}
                           </span>
                         )}
                       </Link>
@@ -273,7 +319,7 @@ export default function DashboardPage() {
             })}
           </div>
 
-          {/* Bloque lateral limpio de cierre (Proyecto Final y Examen Final - RN-05) */}
+          {/* Bloque lateral de cierre (Proyecto Final y Examen Final - RN-05) */}
           <div className="lg:col-span-6 space-y-5">
             <div className="rounded-[32px] border border-[#D8D8D8] bg-[#FFF5EC]/60 p-6 md:p-8 space-y-4">
               <div className="flex items-center justify-between">

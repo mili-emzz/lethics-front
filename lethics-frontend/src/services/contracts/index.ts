@@ -1,14 +1,38 @@
 import {
   Usuario,
   Modulo,
+  LeccionResumen,
+  LeccionDetalle,
+  Flashcard,
+  SimuladorCaso,
   IntentoCuestionario,
+  Cuestionario,
   SimuladorRespuesta,
   SimuladorRetroalimentacion,
+  InstruccionesProyecto,
+  ProyectoEntregaInput,
   ProyectoEntrega,
   IntentoExamenFinal,
   ExamenFinal,
   ProgresoGlobal
 } from "@/types";
+
+export type OrdenHistorialEvaluaciones =
+  | "fecha_desc"
+  | "fecha_asc"
+  | "porcentaje_desc"
+  | "porcentaje_asc";
+
+export interface FiltrosHistorialEvaluaciones {
+  moduloId?: string;
+  orden?: OrdenHistorialEvaluaciones;
+}
+
+export interface ResultadoCompletarLeccion {
+  completada: boolean;
+  requiereActividad?: "simulador" | "cuestionario";
+  mensaje?: string;
+}
 
 export interface IAuthService {
   iniciarSesion(correo: string, contrasena: string): Promise<Usuario>;
@@ -16,11 +40,12 @@ export interface IAuthService {
     nombreCompleto: string;
     correo: string;
     contrasena: string;
-    rol: string;
-  }): Promise<{ usuario: Usuario; tiempoExpiracionMs: number }>;
+    rol?: string;
+  }): Promise<{ mensaje: string; tiempoExpiracionSegundos: number }>;
   verificarCodigoCorreo(correo: string, codigo: string): Promise<boolean>;
-  reenviarCodigoCorreo(correo: string): Promise<number>; // retorna nuevo tiempo expiracion
+  reenviarCodigoCorreo(correo: string): Promise<number>; // retorna segundos de vigencia (300)
   recuperarContrasena(correo: string): Promise<boolean>;
+  restablecerContrasena(token: string, nuevaContrasena: string): Promise<boolean>;
   obtenerUsuarioActual(): Promise<Usuario | null>;
   cerrarSesion(): Promise<void>;
 }
@@ -28,28 +53,59 @@ export interface IAuthService {
 export interface IModulosService {
   obtenerTodos(): Promise<Modulo[]>;
   obtenerPorId(moduloId: string): Promise<Modulo | null>;
-  guardarProgresoLeccion(moduloId: string, seccionIndice: number): Promise<void>;
-  marcarLeccionCompletada(moduloId: string): Promise<void>;
+  obtenerLeccionesModulo(moduloId: string): Promise<LeccionResumen[]>;
+  obtenerLeccionDetalle(moduloId: string, leccionId: string): Promise<LeccionDetalle>;
+  guardarProgresoLeccion(leccionOModuloId: string, puntoActual: number): Promise<void>;
+  marcarLeccionCompletada(leccionOModuloId: string): Promise<ResultadoCompletarLeccion>;
+  obtenerFlashcardsModulo(moduloId: string): Promise<Flashcard[]>;
+  obtenerSimuladorModulo(moduloId: string): Promise<{
+    caso: SimuladorCaso | null;
+    ultimaRespuesta: SimuladorRespuesta | null;
+  }>;
   enviarRespuestaSimulador(
     moduloId: string,
     casoId: string,
-    textoRespuesta: string
+    textoRespuesta: string,
+    versionCaso?: number
   ): Promise<SimuladorRespuesta>;
-  registrarIntentoCuestionario(
-    intento: Omit<IntentoCuestionario, "id" | "fecha">
-  ): Promise<IntentoCuestionario>;
-  obtenerHistorialIntentos(usuarioId: string): Promise<IntentoCuestionario[]>;
+  solicitarRetroalimentacionSimulador(respuestaId: string): Promise<SimuladorRetroalimentacion>;
+  obtenerCuestionarioModulo(moduloId: string): Promise<Cuestionario | null>;
+  registrarIntentoCuestionario(datos: {
+    cuestionarioId: string;
+    moduloId: string;
+    version?: number;
+    solicitudId?: string;
+    usuarioId: string;
+    respuestasUsuario: Record<string, string>;
+    calificacion?: number;
+    aprobado?: boolean;
+    totalPreguntas?: number;
+    aciertos?: number;
+  }): Promise<IntentoCuestionario>;
+  obtenerHistorialIntentos(
+    usuarioId: string,
+    filtros?: FiltrosHistorialEvaluaciones
+  ): Promise<IntentoCuestionario[]>;
 }
 
 export interface ICierreService {
-  entregarProyecto(
-    datos: Omit<ProyectoEntrega, "id" | "fechaEntrega" | "aprobado">
-  ): Promise<ProyectoEntrega>;
+  obtenerInstruccionesProyecto(): Promise<InstruccionesProyecto>;
+  entregarProyecto(datos: ProyectoEntregaInput): Promise<ProyectoEntrega>;
   obtenerEntregaProyecto(usuarioId: string): Promise<ProyectoEntrega | null>;
-  obtenerExamenFinal(): Promise<ExamenFinal>;
-  registrarIntentoExamenFinal(
-    intento: Omit<IntentoExamenFinal, "id" | "fecha">
-  ): Promise<IntentoExamenFinal>;
+  obtenerHistorialEntregasProyecto(usuarioId: string): Promise<ProyectoEntrega[]>;
+  descargarDocumentoProyecto(entregaId: string): Promise<{ blob: Blob; nombreSugerido: string }>;
+  obtenerExamenFinal(): Promise<ExamenFinal | null>;
+  registrarIntentoExamenFinal(datos: {
+    evaluacionId?: string;
+    version?: number;
+    solicitudId?: string;
+    usuarioId: string;
+    respuestasUsuario: Record<string, string>;
+    calificacion?: number;
+    aprobado?: boolean;
+    totalPreguntas?: number;
+    aciertos?: number;
+  }): Promise<IntentoExamenFinal>;
   obtenerHistorialExamenFinal(usuarioId: string): Promise<IntentoExamenFinal[]>;
 }
 

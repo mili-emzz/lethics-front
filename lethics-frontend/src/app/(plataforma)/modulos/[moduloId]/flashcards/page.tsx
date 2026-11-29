@@ -1,10 +1,13 @@
 "use client";
 
-import React, { useState, use } from "react";
+import React, { useState, useEffect, use } from "react";
+import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { useApp } from "@/context/AppContext";
+import { modulosService } from "@/services";
+import { Flashcard } from "@/types";
 import { CursoShell } from "@/components/layout/CursoShell";
-import { Shuffle, ChevronLeft, ChevronRight, RotateCcw } from "lucide-react";
+import { Shuffle, ChevronLeft, ChevronRight, RotateCcw, Layers } from "lucide-react";
 import { toast } from "sonner";
 
 const COLORES_TARJETA = ["#F4F8FD", "#FEF5F8", "#E2F1F1"];
@@ -19,11 +22,39 @@ export default function FlashcardsPage({
   const prefersReducedMotion = useReducedMotion();
 
   const modulo = modulos.find((m) => m.id === moduloId) || null;
+  const [tarjetas, setTarjetas] = useState<Flashcard[]>(modulo?.flashcards || []);
+  const [cargandoMazo, setCargandoMazo] = useState(!modulo || modulo.flashcards.length === 0);
   const [ordenIndices, setOrdenIndices] = useState<number[]>([]);
   const [indiceActual, setIndiceActual] = useState(0);
   const [estaVolteada, setEstaVolteada] = useState(false);
 
-  if (!modulo || modulo.flashcards.length === 0) {
+  useEffect(() => {
+    let activo = true;
+    async function cargarMazo() {
+      if (modulo && modulo.flashcards.length > 0) {
+        setTarjetas(modulo.flashcards);
+        setCargandoMazo(false);
+        return;
+      }
+      setCargandoMazo(true);
+      try {
+        const mazo = await modulosService.obtenerFlashcardsModulo(moduloId);
+        if (activo) setTarjetas(mazo);
+      } catch (err: unknown) {
+        if (activo) {
+          toast.error(err instanceof Error ? err.message : "No se pudieron cargar las flashcards.");
+        }
+      } finally {
+        if (activo) setCargandoMazo(false);
+      }
+    }
+    cargarMazo();
+    return () => {
+      activo = false;
+    };
+  }, [moduloId, modulo]);
+
+  if (cargandoMazo) {
     return (
       <div className="flex min-h-[60vh] items-center justify-center">
         <div
@@ -35,13 +66,26 @@ export default function FlashcardsPage({
     );
   }
 
-  const flashcardsOriginales = modulo.flashcards;
-  const total = flashcardsOriginales.length;
+  if (tarjetas.length === 0) {
+    return (
+      <CursoShell moduloId={moduloId} pasoActivo={2}>
+        <div className="flex-1 flex flex-col items-center justify-center gap-4 text-center p-6">
+          <Layers className="h-10 w-10 text-[#8A5300]" aria-hidden="true" />
+          <h1 className="type-h2 text-[#1E1E1E]">Este módulo aún no tiene tarjetas publicadas</h1>
+          <Link
+            href={`/modulos/${moduloId}/simulador`}
+            className="type-btn inline-flex min-h-[48px] items-center justify-center rounded-full bg-[#3E4B8F] px-8 text-white hover:bg-[#323D75]"
+          >
+            Continuar al Simulador Ético
+          </Link>
+        </div>
+      </CursoShell>
+    );
+  }
 
+  const total = tarjetas.length;
   const mazoActual =
-    ordenIndices.length === total
-      ? ordenIndices.map((i) => flashcardsOriginales[i])
-      : flashcardsOriginales;
+    ordenIndices.length === total ? ordenIndices.map((i) => tarjetas[i]) : tarjetas;
 
   const tarjetaActual = mazoActual[indiceActual] || mazoActual[0];
   const colorReverso = COLORES_TARJETA[indiceActual % COLORES_TARJETA.length];
@@ -67,10 +111,10 @@ export default function FlashcardsPage({
   };
 
   return (
-    <CursoShell moduloId={modulo.id} pasoActivo={2}>
+    <CursoShell moduloId={moduloId} pasoActivo={2}>
       <div className="flex-1 flex flex-col items-center justify-between gap-6 px-1 md:px-6">
         <div className="w-full flex flex-wrap items-center justify-between gap-4">
-          <h1 className="type-h1 text-[#1E1E1E]">{modulo.titulo}</h1>
+          <h1 className="type-h1 text-[#1E1E1E]">{modulo?.titulo || "Flashcards de repaso"}</h1>
           <div className="flex items-center gap-3">
             <button
               type="button"
@@ -103,7 +147,9 @@ export default function FlashcardsPage({
           <motion.button
             type="button"
             onClick={() => setEstaVolteada(!estaVolteada)}
-            aria-label={estaVolteada ? "Mostrar pregunta de la tarjeta" : "Voltear flashcard para ver respuesta"}
+            aria-label={
+              estaVolteada ? "Mostrar concepto de la tarjeta" : "Voltear flashcard para ver definición"
+            }
             aria-pressed={estaVolteada}
             className="relative h-[390px] w-[272px] sm:h-[410px] sm:w-[290px] cursor-pointer rounded-[18px] text-left"
             animate={{
@@ -121,9 +167,9 @@ export default function FlashcardsPage({
               <span className="type-small font-bold uppercase tracking-wider text-[#3E4B8F]">
                 {tarjetaActual.categoria}
               </span>
-              <div className="my-auto text-center space-y-4">
+              <div className="my-auto text-center space-y-4 overflow-y-auto max-h-[260px]">
                 <span aria-hidden="true" className="block text-5xl font-black text-[#1E1E1E]">
-                  {tarjetaActual.categoria.charAt(0).toUpperCase()}
+                  {tarjetaActual.pregunta.charAt(0).toUpperCase()}
                 </span>
                 <p className="type-h3 text-[#1E1E1E]">{tarjetaActual.pregunta}</p>
               </div>
@@ -144,9 +190,9 @@ export default function FlashcardsPage({
                 className="flex flex-1 flex-col justify-between rounded-[14px] p-5"
               >
                 <span className="type-small font-bold uppercase tracking-wider text-[#3E4B8F]">
-                  Respuesta
+                  Definición
                 </span>
-                <p className="type-body my-auto font-medium text-[#1E1E1E]">
+                <p className="type-body my-auto font-medium text-[#1E1E1E] overflow-y-auto max-h-[270px]">
                   {tarjetaActual.respuesta}
                 </p>
                 <span className="type-small text-[#595959]">Toca para regresar</span>

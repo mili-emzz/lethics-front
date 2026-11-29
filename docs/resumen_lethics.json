@@ -73,7 +73,8 @@
   },
   "decisiones_tomadas": {
     "metodologia_verificacion": "Arquitectura validada aplicando Self-Consistency y CoVe contra requerimientosLethics.md y Next.js 16.",
-    "desacoplamiento_backend": "Implementación 100% frontend basada en contratos en src/services/contracts/ y persistencia simulada en src/services/mocks/ con LocalStorage y datos semilla realistas.",
+    "desacoplamiento_backend": "Arquitectura por contratos en src/services/contracts/ con implementación real API REST en src/services/api/, punto único en src/services/index.ts y respaldo mock seleccionable por NEXT_PUBLIC_API_MODE.",
+    "topologia_desarrollo": "Frontend en puerto 3001 con rewrites de Next.js 16 (/api/v1/:path* hacia BACKEND_URL en puerto 3000) para preservar mismo origen, cookie HttpOnly lethics_refresh (SameSite=Strict) y accessToken exclusivamente en memoria con rotación single-flight entre pestañas.",
     "aislamiento_reglas": "Reglas de negocio puras (RN-01 a RN-07) implementadas en src/lib/rules/.",
     "diseno_figma": {
       "fileKey": "bu0YqNIbyAIZb3OY7jbAYY",
@@ -81,23 +82,24 @@
     }
   },
   "ultima_implementacion": {
-    "fecha_actualizacion": "2026-11-28",
-    "estado_actual": "Plantilla única de Navbar estilo pill con tamaño tipográfico uniforme (16px), escala tipográfica oficial en DESIGN.md y cumplimiento WCAG 2.1 AA aplicado en todas las vistas.",
+    "fecha_actualizacion": "2026-11-29",
+    "estado_actual": "Conexión integral al backend real implementada en rama feature/conexion-backend sobre /api/v1 con rewrites en puerto 3001, JWT en memoria single-flight, 50 lecciones estructuradas, simuladores con IA sanitizada, evaluaciones y entregas PDF/DOCX.",
     "implementado_hasta_ahora": [
-      "Creación de la rama de trabajo implementacion-vistas",
+      "Creación de la rama de trabajo implementacion-vistas y posteriormente feature/conexion-backend",
       "Tipos de dominio completos en TypeScript estricto en src/types/ (sin 'any')",
-      "Contratos desacoplados de servicios en src/services/contracts/",
-      "Reglas de negocio puras en src/lib/rules/ (RN-01 a RN-07)",
-      "Esquemas de validación Zod en src/lib/validations/",
-      "Capa mock con datos semilla pedagógicos realistas para los 5 módulos, lecciones, flashcards, simuladores y cuestionarios",
+      "Contratos desacoplados de servicios en src/services/contracts/ alineados con OpenAPI v1 del backend",
+      "Reglas de negocio puras en src/lib/rules/ (RN-01 a RN-07, cooldown de reenvío de 60s y límites de 3 intentos/entregas)",
+      "Esquemas de validación Zod en src/lib/validations/ (política oficial de PDF/DOCX hasta 10 MB y lista blanca de dominios HTTPS)",
+      "Cliente HTTP y servicios reales en src/services/api/ con accessToken solo en memoria, coordinación single-flight entre pestañas (Web Locks + BroadcastChannel), reintentos idempotentes con solicitudId y sanitización XSS de salidas de IA",
+      "Configuración de puerto 3001 y rewrites /api/v1/:path* en next.config.ts hacia http://localhost:3000, además de .env.example sin secretos",
+      "Adaptación de AppContext, PlataformaGuard (RN-01) y todas las vistas (auth con reset por token, 50 lecciones por bloques estructurados con autoguardado y respaldo local, flashcards, simuladores con resiliencia ante fallas de IA, cuestionarios, proyecto final multipart y examen final)",
       "Inspección directa con Figma MCP (get_metadata y get_design_context) de todas las vistas de escritorio y móviles",
       "Plantilla única de Navbar reutilizable (src/components/layout/Navbar.tsx) con variantes publica y plataforma, altura uniforme (64px móvil / 84px escritorio), enlaces y botones en 16px (.type-nav), menú móvil accesible y enlace de salto al contenido (WCAG 2.4.1)",
       "Escala tipográfica predeterminada oficial documentada en DESIGN.md y materializada como clases utilitarias en src/app/globals.css (.type-hero, .type-h1, .type-h2, .type-h3, .type-body-lectura, .type-body, .type-small, .type-label, .type-btn, .type-nav, .type-logo)",
-      "Cumplimiento WCAG 2.1 AA en todas las vistas: contraste accesible (#8A5300 para textos dorados, #595959 para secundarios/placeholders, #C83E00 para errores, #3E4B8F/#1E1E1E sobre #FFDE97), foco visible global (:focus-visible), áreas táctiles >= 44px, semántica ARIA (aria-current, aria-expanded, role='radiogroup', aria-live), eliminación de text-justify y respeto global a prefers-reduced-motion",
-      "Eliminación del componente legacy Header.tsx para evitar conflictos de navegación",
-      "Integración de componentes shadcn/Radix en src/components/ui/ (pending.tsx con Pending/usePending, button.tsx, label.tsx, switch.tsx e Input.tsx fusionado con soporte WCAG AA) y conexión en Boton y formularios asíncronos (login, registro, simulador, perfil)",
+      "Cumplimiento WCAG 2.1 AA en todas las vistas y respeto global a prefers-reduced-motion",
+      "Integración de componentes shadcn/Radix en src/components/ui/ (pending.tsx, button.tsx, label.tsx, switch.tsx e Input.tsx)",
       "Espacios en blanco limpios reservados para todas las ilustraciones e imágenes sin modificar public/"
     ],
-    "siguiente_paso_pendiente": "Integrar imágenes finales provistas por la usuaria y conectar servicios API REST/IA reales."
+    "siguiente_paso_pendiente": "Ejecutar recorrido end-to-end en navegador contra la instancia local del backend (puerto 3000 + Mailpit) e integrar imágenes finales provistas por la usuaria."
   }
 }

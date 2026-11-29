@@ -1,11 +1,11 @@
 import { Modulo, EstadoModulo, SimuladorRetroalimentacion } from "@/types";
 
 /**
- * RN-01: Verificación de correo en 5 minutos (300,000 ms).
- * Valida si el token o enlace de verificación aún se encuentra en su ventana válida.
+ * RN-01: Verificación de correo en 5 minutos (300,000 ms) y espera de 60s para reenvío.
  */
 export const MINUTOS_EXPIRACION_VERIFICACION = 5;
 export const MILISEGUNDOS_EXPIRACION_VERIFICACION = MINUTOS_EXPIRACION_VERIFICACION * 60 * 1000;
+export const SEGUNDOS_COOLDOWN_REENVIO = 60;
 
 export function esTokenVerificacionValido(fechaCreacion: Date, ahora: Date = new Date()): boolean {
   const diferenciaMs = ahora.getTime() - fechaCreacion.getTime();
@@ -19,9 +19,11 @@ export function calcularSegundosRestantes(fechaCreacion: Date, ahora: Date = new
 }
 
 /**
- * RN-03: Umbral mínimo aprobatorio del 70%.
+ * RN-03: Umbral mínimo aprobatorio del 70% y límites de intentos/entregas del backend.
  */
 export const UMBRAL_CALIFICACION_APROBATORIA = 70;
+export const MAX_INTENTOS_EXAMEN_FINAL = 3;
+export const MAX_ENTREGAS_PROYECTO = 3;
 
 export function esCalificacionAprobatoria(calificacion: number): boolean {
   return calificacion >= UMBRAL_CALIFICACION_APROBATORIA;
@@ -41,8 +43,17 @@ export function validarAccesoModulo(
   moduloActual: Modulo,
   moduloAnterior?: Modulo | null
 ): { puedeAcceder: boolean; motivoBloqueo?: string } {
-  if (moduloActual.numero === 1) {
+  if (moduloActual.disponible === true || moduloActual.numero === 1) {
     return { puedeAcceder: true };
+  }
+
+  if (moduloActual.disponible === false) {
+    return {
+      puedeAcceder: false,
+      motivoBloqueo: moduloAnterior
+        ? `Debes completar el Módulo ${moduloAnterior.numero} y aprobar su cuestionario con mínimo ${UMBRAL_CALIFICACION_APROBATORIA}%.`
+        : "Este módulo aún no se encuentra disponible."
+    };
   }
 
   if (!moduloAnterior) {
@@ -123,12 +134,14 @@ export function validarDesbloqueoCierre(
   motivoBloqueoExamen?: string;
 } {
   const todosModulosAprobados =
-    modulos.length === 5 &&
-    modulos.every((m) => m.cuestionarioAprobado && m.simuladorCompletado);
+    modulos.length >= 5 &&
+    modulos.every(
+      (m) => m.estado === "completado" || (m.cuestionarioAprobado && m.simuladorCompletado)
+    );
 
   if (!todosModulosAprobados) {
     const incompletos = modulos.filter(
-      (m) => !m.cuestionarioAprobado || !m.simuladorCompletado
+      (m) => m.estado !== "completado" && (!m.cuestionarioAprobado || !m.simuladorCompletado)
     );
     const mensaje = `Debes completar los 5 módulos (quedan ${incompletos.length} pendientes).`;
     return {
@@ -161,11 +174,13 @@ export function validarDesbloqueoCierre(
 export function validarEstructuraRetroalimentacionIA(
   retro: SimuladorRetroalimentacion
 ): boolean {
+  if (typeof retro.analisisTexto === "string" && retro.analisisTexto.trim().length > 0) {
+    return true;
+  }
   return (
     typeof retro.perspectivaEtica === "string" &&
     retro.perspectivaEtica.trim().length > 0 &&
     Array.isArray(retro.puntosFuertes) &&
-    retro.puntosFuertes.length > 0 &&
     Array.isArray(retro.areasMejora) &&
     typeof retro.reflexionFinal === "string" &&
     typeof retro.cumpleCriterios === "boolean"
@@ -173,8 +188,7 @@ export function validarEstructuraRetroalimentacionIA(
 }
 
 /**
- * Cálculo del porcentaje de progreso global del curso.
- * 5 módulos equivalen al 80% (16% cada uno), el proyecto final 10% y el examen 10%.
+ * Cálculo del porcentaje de progreso global del curso para modo mock.
  */
 export function calcularProgresoGlobalTotal(
   modulos: Modulo[],

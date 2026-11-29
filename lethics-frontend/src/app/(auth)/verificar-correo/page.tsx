@@ -6,7 +6,11 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { VerificarCorreoSchema, VerificarCorreoFormData } from "@/lib/validations";
-import { authService } from "@/services/mocks";
+import { authService, esModoMock } from "@/services";
+import {
+  MINUTOS_EXPIRACION_VERIFICACION,
+  SEGUNDOS_COOLDOWN_REENVIO
+} from "@/lib/rules";
 import { formatearTiempoRestante } from "@/lib/utils";
 import { LethicsLogo } from "@/components/layout/LethicsLogo";
 import { toast } from "sonner";
@@ -15,19 +19,22 @@ import { ArrowLeft, Clock, RefreshCw } from "lucide-react";
 function ContenidoVerificarCorreo() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const correoParam = searchParams.get("correo") || "tu correo";
+  const correoParam = searchParams.get("correo") || "";
 
-  const [segundosRestantes, setSegundosRestantes] = useState(300);
+  const [segundosRestantes, setSegundosRestantes] = useState(
+    MINUTOS_EXPIRACION_VERIFICACION * 60
+  );
+  const [cooldownReenvio, setCooldownReenvio] = useState(0);
   const [cargando, setCargando] = useState(false);
   const [reenviando, setReenviando] = useState(false);
 
   useEffect(() => {
-    if (segundosRestantes <= 0) return;
     const interval = setInterval(() => {
       setSegundosRestantes((prev) => (prev > 0 ? prev - 1 : 0));
+      setCooldownReenvio((prev) => (prev > 0 ? prev - 1 : 0));
     }, 1000);
     return () => clearInterval(interval);
-  }, [segundosRestantes]);
+  }, []);
 
   const {
     register,
@@ -35,10 +42,14 @@ function ContenidoVerificarCorreo() {
     formState: { errors }
   } = useForm<VerificarCorreoFormData>({
     resolver: zodResolver(VerificarCorreoSchema),
-    defaultValues: { codigo: "123456" }
+    defaultValues: { codigo: esModoMock ? "123456" : "" }
   });
 
   const onSubmit = async (data: VerificarCorreoFormData) => {
+    if (!correoParam) {
+      toast.error("Falta el correo electrónico a verificar. Regresa al formulario de registro.");
+      return;
+    }
     if (segundosRestantes <= 0) {
       toast.error("El tiempo límite de 5 minutos ha expirado. Solicita un nuevo código.");
       return;
@@ -46,8 +57,13 @@ function ContenidoVerificarCorreo() {
     setCargando(true);
     try {
       await authService.verificarCodigoCorreo(correoParam, data.codigo);
-      toast.success("¡Correo verificado con éxito! Bienvenido a Lethics.");
-      router.push("/dashboard");
+      if (esModoMock) {
+        toast.success("¡Correo verificado con éxito! Bienvenido a Lethics.");
+        router.push("/dashboard");
+      } else {
+        toast.success("¡Correo verificado con éxito! Inicia sesión para ingresar a la plataforma.");
+        router.push(`/login?correo=${encodeURIComponent(correoParam)}`);
+      }
     } catch (err: unknown) {
       const mensaje = err instanceof Error ? err.message : "Error al verificar código.";
       toast.error(mensaje);
@@ -57,13 +73,19 @@ function ContenidoVerificarCorreo() {
   };
 
   const handleReenviar = async () => {
+    if (!correoParam) {
+      toast.error("No se encontró el correo electrónico para reenviar el código.");
+      return;
+    }
     setReenviando(true);
     try {
       const nuevosSegundos = await authService.reenviarCodigoCorreo(correoParam);
       setSegundosRestantes(nuevosSegundos);
-      toast.info("Hemos enviado un nuevo código de 6 dígitos.");
-    } catch {
-      toast.error("No se pudo reenviar el código.");
+      setCooldownReenvio(SEGUNDOS_COOLDOWN_REENVIO);
+      toast.info("Hemos enviado un nuevo código de 6 dígitos a tu correo.");
+    } catch (err: unknown) {
+      const mensaje = err instanceof Error ? err.message : "No se pudo reenviar el código.";
+      toast.error(mensaje);
     } finally {
       setReenviando(false);
     }
@@ -84,7 +106,7 @@ function ContenidoVerificarCorreo() {
 
         <p className="type-body-lectura text-[#3D3D3D] text-center">
           Ingresa el código de 6 dígitos enviado a{" "}
-          <strong className="text-[#1E1E1E]">{correoParam}</strong>
+          <strong className="text-[#1E1E1E]">{correoParam || "tu correo"}</strong>
         </p>
 
         <div
@@ -115,9 +137,11 @@ function ContenidoVerificarCorreo() {
             <input
               id="ver-codigo"
               type="text"
+              inputMode="numeric"
+              autoComplete="one-time-code"
               maxLength={6}
               disabled={segundosRestantes <= 0}
-              placeholder="123456"
+              placeholder="000000"
               className="min-h-[56px] w-full rounded-full border border-[#767676] bg-white px-6 text-center text-2xl font-mono font-bold tracking-[0.4em] text-[#1E1E1E] disabled:opacity-50"
               {...register("codigo")}
             />
@@ -141,11 +165,15 @@ function ContenidoVerificarCorreo() {
           <button
             type="button"
             onClick={handleReenviar}
-            disabled={reenviando}
-            className="type-btn inline-flex min-h-[44px] items-center gap-2 text-[#3E4B8F] underline underline-offset-4 hover:opacity-80 cursor-pointer"
+            disabled={reenviando || cooldownReenvio > 0}
+            className="type-btn inline-flex min-h-[44px] items-center gap-2 text-[#3E4B8F] underline underline-offset-4 hover:opacity-80 disabled:opacity-50 disabled:no-underline cursor-pointer"
           >
             <RefreshCw className={`h-4 w-4 ${reenviando ? "animate-spin" : ""}`} aria-hidden="true" />
-            <span>Reenviar código</span>
+            <span>
+              {cooldownReenvio > 0
+                ? `Reenviar disponible en ${cooldownReenvio}s`
+                : "Reenviar código"}
+            </span>
           </button>
           <Link
             href="/login"

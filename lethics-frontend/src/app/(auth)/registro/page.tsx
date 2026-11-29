@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { RegistroCompletoSchema, RegistroCompletoFormData } from "@/lib/validations";
-import { authService } from "@/services/mocks";
+import { authService, esModoMock } from "@/services";
 import { LethicsLogo } from "@/components/layout/LethicsLogo";
 import { Pending } from "@/components/ui/pending";
 import { toast } from "sonner";
@@ -41,7 +41,7 @@ export default function RegistroPage() {
         contrasena: data.contrasena,
         rol: data.rol
       });
-      toast.success("Cuenta creada con éxito. Te enviamos tu código de verificación.");
+      toast.success("Solicitud recibida. Revisa tu correo e ingresa tu código de 6 dígitos.");
       router.push(`/verificar-correo?correo=${encodeURIComponent(data.correo)}`);
     } catch (err: unknown) {
       const mensaje = err instanceof Error ? err.message : "Error al procesar el registro.";
@@ -49,6 +49,16 @@ export default function RegistroPage() {
     } finally {
       setCargando(false);
     }
+  };
+
+  const handleGoogleRegistro = () => {
+    if (!esModoMock) {
+      toast.info(
+        "El registro con Google aún no está habilitado. Completa el formulario con tu correo electrónico."
+      );
+      return;
+    }
+    router.push("/dashboard");
   };
 
   return (
@@ -79,7 +89,7 @@ export default function RegistroPage() {
           <div className="space-y-3">
             <button
               type="button"
-              onClick={() => router.push("/dashboard")}
+              onClick={handleGoogleRegistro}
               className="type-btn flex min-h-[52px] w-full items-center justify-center gap-3 rounded-full border border-[#767676] bg-white px-6 text-[#3D3D3D] hover:bg-gray-50 transition-colors cursor-pointer"
             >
               <span
@@ -106,6 +116,7 @@ export default function RegistroPage() {
               <input
                 id="reg-nombre"
                 type="text"
+                autoComplete="name"
                 placeholder="Ingrese su nombre completo"
                 className="type-body min-h-[50px] w-full rounded-full border border-[#767676] bg-white px-6 text-[#1E1E1E] placeholder:text-[#595959]"
                 {...register("nombreCompleto")}
@@ -124,6 +135,7 @@ export default function RegistroPage() {
               <input
                 id="reg-correo"
                 type="email"
+                autoComplete="email"
                 placeholder="Inserte su correo electrónico"
                 className="type-body min-h-[50px] w-full rounded-full border border-[#767676] bg-white px-6 text-[#1E1E1E] placeholder:text-[#595959]"
                 {...register("correo")}
@@ -156,6 +168,7 @@ export default function RegistroPage() {
               <input
                 id="reg-pass"
                 type="password"
+                autoComplete="new-password"
                 placeholder="Ingrese su contraseña"
                 className="type-body min-h-[50px] w-full rounded-full border border-[#767676] bg-white px-6 text-[#1E1E1E] placeholder:text-[#595959]"
                 {...register("contrasena")}
@@ -174,6 +187,7 @@ export default function RegistroPage() {
               <input
                 id="reg-confirm"
                 type="password"
+                autoComplete="new-password"
                 placeholder="Ingrese su contraseña"
                 className="type-body min-h-[50px] w-full rounded-full border border-[#767676] bg-white px-6 text-[#1E1E1E] placeholder:text-[#595959]"
                 {...register("confirmarContrasena")}

@@ -2,7 +2,7 @@
 
 import React, { createContext, useContext, useState, useEffect, useCallback } from "react";
 import { Usuario, Modulo, ProgresoGlobal } from "@/types";
-import { authService, modulosService, progresoService } from "@/services/mocks";
+import { authService, modulosService, progresoService } from "@/services";
 
 interface AppContextType {
   usuario: Usuario | null;
@@ -19,12 +19,14 @@ const AppContext = createContext<AppContextType | undefined>(undefined);
 
 const PROGRESO_DEFECTO: ProgresoGlobal = {
   porcentajeCompletado: 0,
+  leccionesCompletadas: 0,
+  totalLecciones: 50,
   modulosCompletados: 0,
   totalModulos: 5,
   todosModulosCompletados: false,
   proyectoEntregado: false,
   examenFinalAprobado: false,
-  rachaDias: 4
+  rachaDias: 0
 };
 
 export function AppProvider({ children }: { children: React.ReactNode }) {
@@ -33,24 +35,38 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [progreso, setProgreso] = useState<ProgresoGlobal>(PROGRESO_DEFECTO);
   const [cargando, setCargando] = useState(true);
 
+  const cargarDatosAutenticados = useCallback(async (u: Usuario | null) => {
+    if (!u) {
+      setUsuario(null);
+      setModulos([]);
+      setProgreso(PROGRESO_DEFECTO);
+      return;
+    }
+
+    const [m, p] = await Promise.all([
+      modulosService.obtenerTodos(),
+      progresoService.obtenerProgresoGlobal(u.id)
+    ]);
+
+    setUsuario({
+      ...u,
+      rachaDias: p.rachaDias,
+      mejorRacha: p.mejorRacha
+    });
+    setModulos(m);
+    setProgreso(p);
+  }, []);
+
   const recargarProgreso = useCallback(async () => {
     try {
       const u = await authService.obtenerUsuarioActual();
-      setUsuario(u);
-
-      const m = await modulosService.obtenerTodos();
-      setModulos(m);
-
-      if (u) {
-        const p = await progresoService.obtenerProgresoGlobal(u.id);
-        setProgreso(p);
-      }
+      await cargarDatosAutenticados(u);
     } catch {
-      // Manejo silencioso en carga
+      // Manejo silencioso si la sesión aún no está activa
     } finally {
       setCargando(false);
     }
-  }, []);
+  }, [cargarDatosAutenticados]);
 
   useEffect(() => {
     let activo = true;
@@ -58,19 +74,32 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       try {
         const u = await authService.obtenerUsuarioActual();
         if (!activo) return;
-        setUsuario(u);
-
-        const m = await modulosService.obtenerTodos();
-        if (!activo) return;
-        setModulos(m);
-
-        if (u) {
-          const p = await progresoService.obtenerProgresoGlobal(u.id);
-          if (!activo) return;
-          setProgreso(p);
+        if (!u) {
+          setUsuario(null);
+          setModulos([]);
+          setProgreso(PROGRESO_DEFECTO);
+          return;
         }
+
+        const [m, p] = await Promise.all([
+          modulosService.obtenerTodos(),
+          progresoService.obtenerProgresoGlobal(u.id)
+        ]);
+        if (!activo) return;
+
+        setUsuario({
+          ...u,
+          rachaDias: p.rachaDias,
+          mejorRacha: p.mejorRacha
+        });
+        setModulos(m);
+        setProgreso(p);
       } catch {
-        // Ignorar
+        if (activo) {
+          setUsuario(null);
+          setModulos([]);
+          setProgreso(PROGRESO_DEFECTO);
+        }
       } finally {
         if (activo) setCargando(false);
       }
@@ -83,15 +112,15 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   const iniciarSesionUsuario = async (correo: string, contrasena: string) => {
     const u = await authService.iniciarSesion(correo, contrasena);
-    setUsuario(u);
-    await recargarProgreso();
+    await cargarDatosAutenticados(u);
     return u;
   };
 
   const cerrarSesionUsuario = async () => {
     await authService.cerrarSesion();
     setUsuario(null);
-    await recargarProgreso();
+    setModulos([]);
+    setProgreso(PROGRESO_DEFECTO);
   };
 
   const incrementarRacha = async () => {
