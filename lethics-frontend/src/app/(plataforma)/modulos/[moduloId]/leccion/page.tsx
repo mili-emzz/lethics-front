@@ -24,7 +24,11 @@ export default function LeccionPage({
   if (!modulo) {
     return (
       <div className="flex min-h-[60vh] items-center justify-center">
-        <div className="h-8 w-8 animate-spin rounded-full border-4 border-[#3E4B8F] border-t-transparent" />
+        <div
+          role="status"
+          aria-label="Cargando lección"
+          className="h-8 w-8 animate-spin rounded-full border-4 border-[#3E4B8F] border-t-transparent"
+        />
       </div>
     );
   }
@@ -75,18 +79,18 @@ export default function LeccionPage({
       onAnterior={retrocederOAnterior}
       onSiguiente={avanzarOSiguiente}
     >
-      {/* Contenido de 2 columnas fiel a Figma CursoInfo (120:2293) */}
       <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 items-center gap-8 lg:gap-10 px-1 md:px-6">
         <div className="lg:col-span-7 flex flex-col gap-6">
           {/* Indicador discreto de sección y autoguardado */}
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               {secciones.map((sec, idx) => (
                 <button
                   key={sec.id}
                   type="button"
+                  aria-current={idx === seccionActual ? "step" : undefined}
                   onClick={() => cambiarSeccion(idx)}
-                  className={`rounded-full px-3.5 py-1 text-xs font-bold transition-colors cursor-pointer ${
+                  className={`type-small min-h-[44px] rounded-full px-4 py-1.5 font-bold transition-colors cursor-pointer ${
                     idx === seccionActual
                       ? "bg-[#3E4B8F] text-white"
                       : "bg-[#FFF5EC] text-[#3E4B8F] hover:bg-[#FFECC2]"
@@ -96,17 +100,21 @@ export default function LeccionPage({
                 </button>
               ))}
             </div>
-            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#6C6C63]">
-              <Save className={`h-3.5 w-3.5 ${guardando ? "animate-pulse text-[#3E4B8F]" : "text-emerald-600"}`} />
+            <span
+              aria-live="polite"
+              className="type-small inline-flex items-center gap-1.5 text-[#595959]"
+            >
+              <Save
+                aria-hidden="true"
+                className={`h-4 w-4 ${guardando ? "animate-pulse text-[#3E4B8F]" : "text-emerald-700"}`}
+              />
               {guardando ? "Autoguardando..." : "Autoguardado"}
             </span>
           </div>
 
-          <h1 className="text-2xl sm:text-3xl md:text-[42px] font-extrabold text-[#444] leading-tight">
-            {actual.titulo}
-          </h1>
+          <h1 className="type-h1 text-[#1E1E1E]">{actual.titulo}</h1>
 
-          <div className="text-base sm:text-lg md:text-[24px] text-black text-justify leading-relaxed space-y-4">
+          <div className="type-body-lectura text-[#1E1E1E] text-left space-y-4">
             <p className="whitespace-pre-line">{actual.contenido}</p>
           </div>
 
@@ -115,11 +123,11 @@ export default function LeccionPage({
               type="button"
               onClick={avanzarOSiguiente}
               disabled={guardando}
-              className="inline-flex h-12 md:h-14 items-center justify-center gap-2 rounded-[48px] bg-[#3E4B8F] px-8 text-base md:text-xl font-bold text-white hover:bg-[#323D75] transition-colors cursor-pointer"
+              className="type-btn inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-[#3E4B8F] px-8 text-white hover:bg-[#323D75] transition-colors cursor-pointer disabled:opacity-50"
             >
               {esUltima ? (
                 <>
-                  <CheckCircle2 className="h-5 w-5" />
+                  <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
                   <span>Completar y pasar a Flashcards</span>
                 </>
               ) : (
@@ -129,7 +137,7 @@ export default function LeccionPage({
           </div>
         </div>
 
-        {/* Espacio en blanco reservado para ilustración (Figma 118:2221) */}
+        {/* Espacio en blanco reservado para ilustración */}
         <div className="lg:col-span-5 flex items-center justify-center">
           <div
             aria-hidden="true"

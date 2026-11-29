@@ -10,12 +10,7 @@ import {
   esCalificacionAprobatoria,
   calcularPorcentajeAciertos
 } from "@/lib/rules";
-import {
-  Award,
-  Lock,
-  XCircle,
-  RotateCcw
-} from "lucide-react";
+import { Award, Lock, XCircle, RotateCcw } from "lucide-react";
 import { toast } from "sonner";
 
 export default function ExamenFinalPage() {
@@ -40,7 +35,11 @@ export default function ExamenFinalPage() {
   if (!examen) {
     return (
       <div className="flex min-h-[60vh] items-center justify-center">
-        <div className="h-8 w-8 animate-spin rounded-full border-4 border-[#3E4B8F] border-t-transparent" />
+        <div
+          role="status"
+          aria-label="Cargando examen final"
+          className="h-8 w-8 animate-spin rounded-full border-4 border-[#3E4B8F] border-t-transparent"
+        />
       </div>
     );
   }
@@ -49,18 +48,20 @@ export default function ExamenFinalPage() {
   if (!puedePresentar) {
     return (
       <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:px-8">
-        <Tarjeta fondoSuave="rosa" className="p-8 sm:p-12 text-center space-y-4 border-2 border-[#FF5E19]/30">
-          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-white text-[#FF5E19] shadow-sm">
-            <Lock className="h-8 w-8" />
+        <Tarjeta fondoSuave="rosa" className="p-8 sm:p-12 text-center space-y-4 border-2 border-[#FF5E19]/40">
+          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-white text-[#C83E00] shadow-sm">
+            <Lock className="h-8 w-8" aria-hidden="true" />
           </div>
-          <h1 className="text-2xl font-black text-[#1E1E1E]">Examen Final Bloqueado</h1>
-          <p className="text-sm text-[#474747] max-w-md mx-auto">
+          <h1 className="type-h1 text-[#1E1E1E]">Examen Final Bloqueado</h1>
+          <p className="type-body text-[#3D3D3D] max-w-md mx-auto">
             Para presentar la evaluación integradora final, debes haber completado los 5 módulos
             formativos y entregado el Proyecto Final (Regla RN-05).
           </p>
           <div className="pt-2">
             <Link href="/proyecto-final">
-              <Boton variant="primary">Ir al Proyecto Final</Boton>
+              <Boton variant="primary" className="type-btn min-h-[48px]">
+                Ir al Proyecto Final
+              </Boton>
             </Link>
           </div>
         </Tarjeta>
@@ -128,7 +129,7 @@ export default function ExamenFinalPage() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8 space-y-8">
       {/* CABECERA */}
-      <div className="space-y-2">
+      <div className="space-y-3">
         <div className="flex items-center gap-2">
           <Badge variant="indigo" size="md">
             Acreditación General
@@ -137,12 +138,8 @@ export default function ExamenFinalPage() {
             Mínimo 70% (RN-03)
           </Badge>
         </div>
-        <h1 className="text-3xl sm:text-4xl font-black text-[#1E1E1E]">
-          {examen.titulo}
-        </h1>
-        <p className="text-sm sm:text-base text-[#474747] leading-relaxed">
-          {examen.descripcion}
-        </p>
+        <h1 className="type-h1 text-[#1E1E1E]">{examen.titulo}</h1>
+        <p className="type-body text-[#3D3D3D]">{examen.descripcion}</p>
       </div>
 
       {/* RESULTADO FINAL */}
@@ -153,19 +150,19 @@ export default function ExamenFinalPage() {
         >
           <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-3xl bg-white shadow-md">
             {resultado.aprobado ? (
-              <Award className="h-10 w-10 text-emerald-600" />
+              <Award className="h-10 w-10 text-emerald-700" aria-hidden="true" />
             ) : (
-              <XCircle className="h-10 w-10 text-[#FF5E19]" />
+              <XCircle className="h-10 w-10 text-[#C83E00]" aria-hidden="true" />
             )}
           </div>
 
           <div className="space-y-2">
-            <h2 className="text-3xl font-black text-[#1E1E1E]">
+            <h2 className="type-h2 text-[#1E1E1E]">
               {resultado.aprobado
                 ? "¡Has Culminado el Curso de Ética en Software!"
                 : "No se alcanzó el umbral del 70%"}
             </h2>
-            <p className="text-sm text-[#474747] max-w-md mx-auto">
+            <p className="type-body text-[#3D3D3D] max-w-md mx-auto">
               {resultado.aprobado
                 ? "Tu constancia de acreditación y perfil han sido actualizados satisfactoriamente."
                 : "Repasa los conceptos clave en las flashcards e inténtalo nuevamente."}
@@ -174,13 +171,13 @@ export default function ExamenFinalPage() {
 
           <div className="inline-flex flex-col items-center justify-center p-6 bg-white rounded-3xl border border-[#D8D8D8] min-w-[200px]">
             <span
-              className={`text-5xl font-black ${
-                resultado.aprobado ? "text-emerald-600" : "text-[#FF5E19]"
+              className={`type-hero ${
+                resultado.aprobado ? "text-emerald-700" : "text-[#C83E00]"
               }`}
             >
               {resultado.calificacion}%
             </span>
-            <span className="text-xs font-semibold text-[#6C6C63] mt-1">
+            <span className="type-small font-semibold text-[#595959] mt-1">
               {resultado.aciertos} de {resultado.totalPreguntas} aciertos
             </span>
           </div>
@@ -189,20 +186,19 @@ export default function ExamenFinalPage() {
             <Boton
               variant="secondary"
               onClick={reiniciarExamen}
-              className="gap-2 w-full sm:w-auto"
+              className="type-btn min-h-[48px] gap-2 w-full sm:w-auto"
             >
-              <RotateCcw className="h-4 w-4" />
+              <RotateCcw className="h-4 w-4" aria-hidden="true" />
               <span>Reintentar Examen</span>
             </Boton>
             <Link href="/historial" className="w-full sm:w-auto">
-              <Boton variant="primary" className="w-full">
+              <Boton variant="primary" className="type-btn min-h-[48px] w-full">
                 Ver Historial de Intentos
               </Boton>
             </Link>
           </div>
         </Tarjeta>
       ) : (
-        /* PREGUNTAS DEL EXAMEN */
         <div className="space-y-6">
           {examen.preguntas.map((pregunta, idx) => {
             const seleccionadaId = respuestas[pregunta.id];
@@ -212,7 +208,7 @@ export default function ExamenFinalPage() {
                 className="p-6 sm:p-8 bg-white border border-[#D8D8D8] space-y-4 shadow-sm"
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold uppercase tracking-wider text-[#3E4B8F]">
+                  <span className="type-small font-bold uppercase tracking-wider text-[#3E4B8F]">
                     Reactivo {idx + 1} de {totalPreguntas}
                   </span>
                   <Badge variant="crema" size="sm">
@@ -220,27 +216,31 @@ export default function ExamenFinalPage() {
                   </Badge>
                 </div>
 
-                <h3 className="text-base sm:text-lg font-bold text-[#1E1E1E] leading-snug">
-                  {pregunta.enunciado}
-                </h3>
+                <h2 className="type-h3 text-[#1E1E1E]">{pregunta.enunciado}</h2>
 
-                <div className="space-y-2.5 pt-2">
+                <div className="space-y-2.5 pt-2" role="radiogroup" aria-label={`Pregunta ${idx + 1}`}>
                   {pregunta.opciones.map((opcion) => {
                     const esSeleccionada = seleccionadaId === opcion.id;
                     return (
                       <button
                         key={opcion.id}
+                        type="button"
+                        role="radio"
+                        aria-checked={esSeleccionada}
                         onClick={() => seleccionarOpcion(pregunta.id, opcion.id)}
-                        className={`w-full text-left p-4 rounded-xl border text-sm transition-all flex items-start gap-3 min-h-[48px] cursor-pointer ${
+                        className={`type-body w-full text-left p-4 rounded-xl border transition-colors flex items-start gap-3 min-h-[48px] cursor-pointer ${
                           esSeleccionada
                             ? "border-2 border-[#3E4B8F] bg-[#F4F8FD] text-[#3E4B8F] font-bold"
                             : "border-[#D8D8D8] bg-white text-[#1E1E1E] hover:bg-[#F4F8FD]"
                         }`}
                       >
-                        <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-current text-xs mt-0.5">
+                        <span
+                          aria-hidden="true"
+                          className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-current text-xs mt-1"
+                        >
                           {esSeleccionada ? "●" : ""}
                         </span>
-                        <span className="leading-relaxed">{opcion.texto}</span>
+                        <span>{opcion.texto}</span>
                       </button>
                     );
                   })}
@@ -250,7 +250,7 @@ export default function ExamenFinalPage() {
           })}
 
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-[#D8D8D8]/60">
-            <span className="text-xs font-semibold text-[#6C6C63]">
+            <span className="type-small font-semibold text-[#595959]">
               Respondidas: {respondidasCount} de {totalPreguntas}
             </span>
 
@@ -259,10 +259,10 @@ export default function ExamenFinalPage() {
               onClick={enviarExamen}
               cargando={cargandoEnvio}
               disabled={!todasRespondidas}
-              className="w-full sm:w-auto gap-2 bg-[#3B3485] hover:bg-[#302a70]"
+              className="type-btn min-h-[48px] w-full sm:w-auto gap-2 bg-[#3B3485] hover:bg-[#302a70]"
             >
               <span>Finalizar y Calificar Examen</span>
-              <Award className="h-4 w-4" />
+              <Award className="h-4 w-4" aria-hidden="true" />
             </Boton>
           </div>
         </div>

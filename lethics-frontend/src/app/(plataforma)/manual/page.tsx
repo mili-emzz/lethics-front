@@ -46,14 +46,12 @@ export default function ManualPage() {
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8 space-y-8">
-      <div className="space-y-2">
+      <div className="space-y-3">
         <Badge variant="indigo" size="md">
           Guía de Uso de la Plataforma
         </Badge>
-        <h1 className="text-3xl sm:text-4xl font-black text-[#1E1E1E]">
-          Manual de Usuario de Lethics
-        </h1>
-        <p className="text-sm sm:text-base text-[#474747]">
+        <h1 className="type-h1 text-[#1E1E1E]">Manual de Usuario de Lethics</h1>
+        <p className="type-body text-[#3D3D3D]">
           Conoce el flujo pedagógico, las reglas de negocio y los componentes interactivos
           diseñados para tu formación ética.
         </p>
@@ -66,13 +64,11 @@ export default function ManualPage() {
             <Tarjeta key={i} className="p-6 bg-white border border-[#D8D8D8] space-y-3">
               <div className="flex items-center gap-3">
                 <div className="h-10 w-10 rounded-xl bg-[#FFECC2] text-[#3E4B8F] flex items-center justify-center shrink-0">
-                  <Icono className="h-5 w-5" />
+                  <Icono className="h-5 w-5" aria-hidden="true" />
                 </div>
-                <h2 className="text-lg font-bold text-[#1E1E1E]">{sec.titulo}</h2>
+                <h2 className="type-h3 text-[#1E1E1E]">{sec.titulo}</h2>
               </div>
-              <p className="text-sm text-[#474747] leading-relaxed pl-13">
-                {sec.contenido}
-              </p>
+              <p className="type-body text-[#3D3D3D] sm:pl-13">{sec.contenido}</p>
             </Tarjeta>
           );
         })}
@@ -80,9 +76,9 @@ export default function ManualPage() {
 
       <div className="pt-4 flex justify-center">
         <Link href="/dashboard">
-          <Boton size="lg" className="gap-2">
+          <Boton size="lg" className="type-btn gap-2 min-h-[48px]">
             <span>Ir al Panel de Estudio</span>
-            <ArrowRight className="h-4 w-4" />
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Boton>
         </Link>
       </div>

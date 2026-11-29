@@ -38,7 +38,11 @@ export default function SimuladorPage({
   if (!modulo) {
     return (
       <div className="flex min-h-[60vh] items-center justify-center">
-        <div className="h-8 w-8 animate-spin rounded-full border-4 border-[#3E4B8F] border-t-transparent" />
+        <div
+          role="status"
+          aria-label="Cargando simulador"
+          className="h-8 w-8 animate-spin rounded-full border-4 border-[#3E4B8F] border-t-transparent"
+        />
       </div>
     );
   }
@@ -68,31 +72,31 @@ export default function SimuladorPage({
   return (
     <CursoShell moduloId={modulo.id} pasoActivo={3}>
       <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 items-center gap-8 lg:gap-10 px-1 md:px-6">
-        {/* Columna izquierda */}
         <div className="lg:col-span-7 flex flex-col gap-6">
           {!retroalimentacion ? (
-            /* ESTADO 1: SIMULADOR ÉTICO (Figma 121:2751) */
             <>
-              <h1 className="text-2xl sm:text-3xl md:text-[42px] font-extrabold text-[#444]">
-                Simulador ético
-              </h1>
+              <h1 className="type-h1 text-[#1E1E1E]">Simulador ético</h1>
 
-              <p className="text-base sm:text-lg md:text-[23px] text-black text-justify leading-relaxed">
+              <p className="type-body-lectura text-[#1E1E1E] text-left">
                 {caso.contexto} {caso.dilema}
                 <br />
                 ¿Qué harías en esa situación?
               </p>
 
               <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
-                <div className="space-y-1.5">
+                <div className="space-y-2">
+                  <label htmlFor="simulador-respuesta" className="type-label block text-[#1E1E1E]">
+                    Tu respuesta fundamentada
+                  </label>
                   <textarea
+                    id="simulador-respuesta"
                     rows={5}
                     placeholder="Ingresa tu respuesta"
-                    className="w-full rounded-[24px] border border-[#B2B2B2] bg-white px-6 py-4 text-base md:text-xl text-[#1E1E1E] placeholder:text-[#959595] focus:border-[#3E4B8F] focus:outline-none focus:ring-2 focus:ring-[#3E4B8F]/30"
+                    className="type-body w-full rounded-[24px] border border-[#767676] bg-white px-5 py-4 text-[#1E1E1E] placeholder:text-[#595959]"
                     {...register("textoRespuesta")}
                   />
                   {errors.textoRespuesta && (
-                    <p className="text-xs font-medium text-[#FF5E19]">
+                    <p className="type-small font-medium text-[#C83E00]">
                       {errors.textoRespuesta.message}
                     </p>
                   )}
@@ -101,37 +105,28 @@ export default function SimuladorPage({
                 <button
                   type="submit"
                   disabled={analizando}
-                  className="inline-flex h-14 md:h-[68px] w-full sm:w-[340px] items-center justify-center gap-3 rounded-[48px] bg-[#3E4B8F] px-8 text-xl md:text-2xl font-bold text-white hover:bg-[#323D75] transition-colors disabled:opacity-50 cursor-pointer"
+                  className="type-btn inline-flex min-h-[52px] w-full sm:w-[300px] items-center justify-center gap-2.5 rounded-full bg-[#3E4B8F] px-8 text-white hover:bg-[#323D75] transition-colors disabled:opacity-50 cursor-pointer"
                 >
                   <span>{analizando ? "Analizando..." : "Analizar respuesta"}</span>
-                  <Sparkles className="h-6 w-6" />
+                  <Sparkles className="h-5 w-5" aria-hidden="true" />
                 </button>
               </form>
             </>
           ) : (
-            /* ESTADO 2: RETROALIMENTACIÓN DE IA (Figma 185:1786) */
             <>
-              <h1 className="text-2xl sm:text-3xl md:text-[42px] font-extrabold text-[#444]">
-                Retroalimentación de IA
-              </h1>
+              <h1 className="type-h1 text-[#1E1E1E]">Retroalimentación de IA</h1>
 
-              {/* Caja "Tu respuesta" (Figma 219:1321) */}
-              <div className="rounded-[24px] border border-[#808080] bg-white p-6 md:p-7 space-y-3">
-                <h2 className="text-xl md:text-2xl font-bold text-[#444]">Tu respuesta</h2>
-                <p className="text-base md:text-lg text-[#444] leading-relaxed">
-                  {respuestaEnviada}
-                </p>
+              <div className="rounded-[24px] border border-[#808080] bg-white p-6 space-y-3">
+                <h2 className="type-h3 text-[#1E1E1E]">Tu respuesta</h2>
+                <p className="type-body text-[#3D3D3D]">{respuestaEnviada}</p>
               </div>
 
-              {/* Caja azul "Retroalimentación Y Sugerencias" (Figma 185:1834) */}
-              <div className="rounded-[24px] border-2 border-[#3E4B8F] bg-[#F0F9FF] p-6 md:p-7 space-y-3">
-                <h2 className="text-xl md:text-2xl font-bold text-[#3E4B8F]">
-                  Retroalimentación Y Sugerencias
-                </h2>
-                <p className="text-base md:text-lg text-[#444] leading-relaxed">
+              <div className="rounded-[24px] border-2 border-[#3E4B8F] bg-[#F0F9FF] p-6 space-y-3">
+                <h2 className="type-h3 text-[#3E4B8F]">Retroalimentación y Sugerencias</h2>
+                <p className="type-body text-[#1E1E1E]">
                   {retroalimentacion.perspectivaEtica} {retroalimentacion.reflexionFinal}
                 </p>
-                <ul className="list-disc pl-5 text-sm md:text-base text-[#444] space-y-1 pt-1">
+                <ul className="list-disc pl-5 type-body text-[#3D3D3D] space-y-1.5 pt-1">
                   {retroalimentacion.puntosFuertes.map((p, idx) => (
                     <li key={idx}>{p}</li>
                   ))}
@@ -144,17 +139,17 @@ export default function SimuladorPage({
               <div className="flex flex-wrap items-center gap-4 pt-2">
                 <Link
                   href={`/modulos/${modulo.id}/cuestionario`}
-                  className="inline-flex h-13 items-center justify-center gap-2 rounded-[48px] bg-[#3E4B8F] px-8 text-lg font-bold text-white hover:bg-[#323D75] transition-colors"
+                  className="type-btn inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#3E4B8F] px-8 text-white hover:bg-[#323D75] transition-colors"
                 >
                   <span>Ir al Cuestionario</span>
-                  <ArrowRight className="h-5 w-5" />
+                  <ArrowRight className="h-5 w-5" aria-hidden="true" />
                 </Link>
                 <button
                   type="button"
                   onClick={() => setRetroalimentacion(null)}
-                  className="inline-flex h-13 items-center justify-center gap-2 rounded-[48px] border-2 border-[#3E4B8F] bg-white px-6 text-base font-bold text-[#3E4B8F] hover:bg-[#EAEAF1] transition-colors cursor-pointer"
+                  className="type-btn inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border-2 border-[#3E4B8F] bg-white px-6 text-[#3E4B8F] hover:bg-[#EAEAF1] transition-colors cursor-pointer"
                 >
-                  <RotateCcw className="h-4 w-4" />
+                  <RotateCcw className="h-4 w-4" aria-hidden="true" />
                   <span>Editar respuesta</span>
                 </button>
               </div>
@@ -162,7 +157,7 @@ export default function SimuladorPage({
           )}
         </div>
 
-        {/* Espacio en blanco reservado para ilustración de Lumi (Figma 121:2798 / 185:1839) */}
+        {/* Espacio en blanco reservado para ilustración */}
         <div className="lg:col-span-5 flex items-center justify-center">
           <div
             aria-hidden="true"

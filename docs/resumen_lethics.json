@@ -81,8 +81,8 @@
     }
   },
   "ultima_implementacion": {
-    "fecha_actualizacion": "2026-11-19",
-    "estado_actual": "Rediseño integral apegado fielmente al archivo de Figma (fileKey: bu0YqNIbyAIZb3OY7jbAYY) en todas las vistas HTML/CSS con contenedores en blanco reservados para imágenes.",
+    "fecha_actualizacion": "2026-11-28",
+    "estado_actual": "Plantilla única de Navbar estilo pill con tamaño tipográfico uniforme (16px), escala tipográfica oficial en DESIGN.md y cumplimiento WCAG 2.1 AA aplicado en todas las vistas.",
     "implementado_hasta_ahora": [
       "Creación de la rama de trabajo implementacion-vistas",
       "Tipos de dominio completos en TypeScript estricto en src/types/ (sin 'any')",
@@ -91,12 +91,10 @@
       "Esquemas de validación Zod en src/lib/validations/",
       "Capa mock con datos semilla pedagógicos realistas para los 5 módulos, lecciones, flashcards, simuladores y cuestionarios",
       "Inspección directa con Figma MCP (get_metadata y get_design_context) de todas las vistas de escritorio y móviles",
-      "Reconstrucción fiel a Figma del Navbar flotante tipo pill (rounded-[56px], borde negro/50, logo Lethics #FFDE97, racha #FFB006 y perfil)",
-      "LandingPage fiel a Figma: hero ILUMINA TU CÓDIGO CON ÉTICA, 3 tarjetas altas con sombras #FFEBC2/#AED5F6, cuadrícula 2x2 #3A4A88/#FFDE97 y footer oficial",
-      "Vistas (auth) fieles a Figma sin navbar/footer, botón circular flotante de regreso, inputs pill rounded-[48px] directos sobre canvas #FFF5EC y botón Google",
-      "Home/Curso (Dashboard) fiel a Figma: tarjeta superior con anillo SVG circular de progreso y pills 5 Módulos / 50 lecciones, pestañas con sombra azul y 5 dropdowns expandibles de módulos",
-      "Nueva vista Perfil Estudiante (/perfil) fiel a Figma (159:1422)",
-      "CursoShell fiel a Figma con barra lateral izquierda de 110px y tarjeta principal blanca con stepper dorado para Lección, Flashcards apiladas en mazo vertical, Simulador (entrada y feedback IA azul #F0F9FF), Cuestionario pregunta por pregunta y Resultado con círculo #3B3485",
+      "Plantilla única de Navbar reutilizable (src/components/layout/Navbar.tsx) con variantes publica y plataforma, altura uniforme (64px móvil / 84px escritorio), enlaces y botones en 16px (.type-nav), menú móvil accesible y enlace de salto al contenido (WCAG 2.4.1)",
+      "Escala tipográfica predeterminada oficial documentada en DESIGN.md y materializada como clases utilitarias en src/app/globals.css (.type-hero, .type-h1, .type-h2, .type-h3, .type-body-lectura, .type-body, .type-small, .type-label, .type-btn, .type-nav, .type-logo)",
+      "Cumplimiento WCAG 2.1 AA en todas las vistas: contraste accesible (#8A5300 para textos dorados, #595959 para secundarios/placeholders, #C83E00 para errores, #3E4B8F/#1E1E1E sobre #FFDE97), foco visible global (:focus-visible), áreas táctiles >= 44px, semántica ARIA (aria-current, aria-expanded, role='radiogroup', aria-live), eliminación de text-justify y respeto global a prefers-reduced-motion",
+      "Eliminación del componente legacy Header.tsx para evitar conflictos de navegación",
       "Espacios en blanco limpios reservados para todas las ilustraciones e imágenes sin modificar public/"
     ],
     "siguiente_paso_pendiente": "Integrar imágenes finales provistas por la usuaria y conectar servicios API REST/IA reales."

@@ -85,7 +85,7 @@ export default function ProyectoFinalPage() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8 space-y-8">
       {/* CABECERA */}
-      <div className="space-y-2">
+      <div className="space-y-3">
         <div className="flex items-center gap-2">
           <Badge variant="indigo" size="md">
             Cierre Práctico
@@ -94,10 +94,8 @@ export default function ProyectoFinalPage() {
             Regla RN-05
           </Badge>
         </div>
-        <h1 className="text-3xl sm:text-4xl font-black text-[#1E1E1E]">
-          Proyecto Final Integrador
-        </h1>
-        <p className="text-sm sm:text-base text-[#474747] leading-relaxed">
+        <h1 className="type-h1 text-[#1E1E1E]">Proyecto Final Integrador</h1>
+        <p className="type-body text-[#3D3D3D]">
           Diseña una auditoría ética y plan de remediación técnica para un sistema de software
           crítico aplicando los principios estudiados en los 5 módulos.
         </p>
@@ -105,62 +103,60 @@ export default function ProyectoFinalPage() {
 
       {/* BLOQUEO SI NO ESTÁN LOS 5 MÓDULOS (RN-05) */}
       {!puedeAcceder ? (
-        <Tarjeta fondoSuave="rosa" className="p-8 text-center space-y-4 border-2 border-[#FF5E19]/30">
-          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-white text-[#FF5E19] shadow-sm">
-            <Lock className="h-8 w-8" />
+        <Tarjeta fondoSuave="rosa" className="p-8 text-center space-y-4 border-2 border-[#FF5E19]/40">
+          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-white text-[#C83E00] shadow-sm">
+            <Lock className="h-8 w-8" aria-hidden="true" />
           </div>
           <div className="space-y-2">
-            <h2 className="text-xl font-bold text-[#1E1E1E]">
+            <h2 className="type-h2 text-[#1E1E1E]">
               Proyecto Bloqueado por Requisitos Previos
             </h2>
-            <p className="text-sm text-[#474747] max-w-md mx-auto">
+            <p className="type-body text-[#3D3D3D] max-w-md mx-auto">
               Por regla de acreditación (RN-05), debes haber aprobado el cuestionario y resuelto el
               simulador de los 5 módulos formativos.
             </p>
           </div>
           <div className="pt-2">
             <Link href="/dashboard">
-              <Boton variant="primary">Continuar con los módulos pendientes</Boton>
+              <Boton variant="primary" className="type-btn min-h-[48px]">
+                Continuar con los módulos pendientes
+              </Boton>
             </Link>
           </div>
         </Tarjeta>
       ) : entrega ? (
-        <Tarjeta fondoSuave="menta" className="p-8 sm:p-10 border-2 border-emerald-300 space-y-6">
+        <Tarjeta fondoSuave="menta" className="p-8 sm:p-10 border-2 border-emerald-400 space-y-6">
           <div className="flex items-start justify-between gap-4">
             <div className="flex items-center gap-3">
-              <div className="h-12 w-12 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shadow-sm">
-                <FileCheck2 className="h-6 w-6" />
+              <div className="h-12 w-12 rounded-2xl bg-emerald-700 text-white flex items-center justify-center shadow-sm">
+                <FileCheck2 className="h-6 w-6" aria-hidden="true" />
               </div>
               <div>
                 <Badge variant="verde" size="sm">
                   Entrega Acreditada
                 </Badge>
-                <h2 className="text-2xl font-black text-[#1E1E1E] mt-1">
-                  {entrega.titulo}
-                </h2>
+                <h2 className="type-h2 text-[#1E1E1E] mt-1">{entrega.titulo}</h2>
               </div>
             </div>
-            <span className="text-xs text-[#6C6C63]">
+            <span className="type-small text-[#595959]">
               {new Date(entrega.fechaEntrega).toLocaleDateString("es-MX")}
             </span>
           </div>
 
-          <div className="bg-white p-5 rounded-2xl border border-[#D8D8D8]/70 space-y-3">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-[#3E4B8F]">
+          <div className="bg-white p-5 rounded-2xl border border-[#D8D8D8] space-y-3">
+            <h3 className="type-small font-bold uppercase tracking-wider text-[#3E4B8F]">
               Justificación y Memoria Técnica
-            </h4>
-            <p className="text-sm text-[#474747] leading-relaxed whitespace-pre-line">
-              {entrega.descripcion}
-            </p>
+            </h3>
+            <p className="type-body text-[#3D3D3D] whitespace-pre-line">{entrega.descripcion}</p>
             {entrega.enlaceRepositorio && (
               <div className="pt-2">
                 <a
                   href={entrega.enlaceRepositorio}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#3E4B8F] hover:underline"
+                  className="type-small inline-flex min-h-[44px] items-center gap-1.5 font-semibold text-[#3E4B8F] hover:underline"
                 >
-                  <ExternalLink className="h-3.5 w-3.5" />
+                  <ExternalLink className="h-4 w-4" aria-hidden="true" />
                   <span>{entrega.enlaceRepositorio}</span>
                 </a>
               </div>
@@ -168,7 +164,7 @@ export default function ProyectoFinalPage() {
           </div>
 
           {entrega.retroalimentacion && (
-            <div className="bg-emerald-50 border border-emerald-200 p-4 rounded-xl text-xs text-emerald-900 space-y-1">
+            <div className="type-small bg-emerald-50 border border-emerald-300 p-4 rounded-xl text-emerald-950 space-y-1">
               <strong>Dictamen de Aprobación: </strong>
               <span>{entrega.retroalimentacion}</span>
             </div>
@@ -176,9 +172,9 @@ export default function ProyectoFinalPage() {
 
           <div className="flex items-center justify-end gap-3 pt-2">
             <Link href="/examen-final">
-              <Boton size="lg" className="gap-2 bg-emerald-700 hover:bg-emerald-800">
+              <Boton size="lg" className="type-btn min-h-[48px] gap-2 bg-emerald-700 hover:bg-emerald-800">
                 <span>Presentar Examen Final</span>
-                <ArrowRight className="h-4 w-4" />
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Boton>
             </Link>
           </div>
@@ -194,17 +190,18 @@ export default function ProyectoFinalPage() {
             />
 
             <div className="space-y-1.5">
-              <label className="block text-sm font-semibold text-[#1E1E1E]">
+              <label htmlFor="proyecto-descripcion" className="type-label block text-[#1E1E1E]">
                 Memoria Técnica y Justificación Ética
               </label>
               <textarea
+                id="proyecto-descripcion"
                 rows={5}
                 placeholder="Describe el sistema auditado, los dilemas detectados (privacidad, sesgos, licencias o seguridad) y las salvaguardas implementadas..."
-                className="w-full rounded-2xl border border-[#D8D8D8] p-4 text-sm text-[#1E1E1E] focus:outline-none focus:ring-2 focus:ring-[#3E4B8F] placeholder:text-[#959595]"
+                className="type-body w-full rounded-2xl border border-[#767676] p-4 text-[#1E1E1E] placeholder:text-[#595959]"
                 {...register("descripcion")}
               />
               {errors.descripcion && (
-                <p className="text-xs font-medium text-[#FF5E19]">
+                <p className="type-small font-medium text-[#C83E00]">
                   {errors.descripcion.message}
                 </p>
               )}
@@ -218,12 +215,12 @@ export default function ProyectoFinalPage() {
             />
 
             <div className="space-y-1.5">
-              <label className="block text-sm font-semibold text-[#1E1E1E]">
+              <label htmlFor="file-upload" className="type-label block text-[#1E1E1E]">
                 Adjuntar Memoria o Archivo ZIP (Opcional si diste repo)
               </label>
-              <div className="border-2 border-dashed border-[#D8D8D8] hover:border-[#3E4B8F] rounded-2xl p-6 text-center bg-[#F4F8FD]/40 transition-colors">
-                <UploadCloud className="h-8 w-8 text-[#3E4B8F] mx-auto mb-2" />
-                <p className="text-xs text-[#474747]">
+              <div className="border-2 border-dashed border-[#767676] hover:border-[#3E4B8F] rounded-2xl p-6 text-center bg-[#F4F8FD]/40 transition-colors">
+                <UploadCloud className="h-8 w-8 text-[#3E4B8F] mx-auto mb-2" aria-hidden="true" />
+                <p className="type-small text-[#3D3D3D]">
                   {nombreArchivo ? (
                     <span className="font-bold text-emerald-700">Archivo: {nombreArchivo}</span>
                   ) : (
@@ -234,12 +231,12 @@ export default function ProyectoFinalPage() {
                   type="file"
                   accept=".pdf,.zip"
                   onChange={handleSimularArchivo}
-                  className="hidden"
+                  className="sr-only"
                   id="file-upload"
                 />
                 <label
                   htmlFor="file-upload"
-                  className="mt-3 inline-block rounded-full bg-white px-4 py-1.5 text-xs font-semibold text-[#3E4B8F] border border-[#3E4B8F] hover:bg-[#EAEAF1] cursor-pointer"
+                  className="type-small mt-3 inline-flex min-h-[44px] items-center rounded-full bg-white px-5 py-2 font-bold text-[#3E4B8F] border border-[#3E4B8F] hover:bg-[#EAEAF1] cursor-pointer"
                 >
                   Seleccionar archivo
                 </label>
@@ -250,9 +247,9 @@ export default function ProyectoFinalPage() {
               type="submit"
               cargando={cargando}
               size="lg"
-              className="w-full gap-2 shadow-md"
+              className="type-btn min-h-[52px] w-full gap-2 shadow-md"
             >
-              <UploadCloud className="h-4 w-4" />
+              <UploadCloud className="h-4 w-4" aria-hidden="true" />
               <span>Enviar Proyecto para Dictamen</span>
             </Boton>
           </form>

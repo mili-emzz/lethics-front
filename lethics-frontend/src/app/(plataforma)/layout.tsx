@@ -1,5 +1,5 @@
 import React from "react";
-import { PlataformaNav } from "@/components/layout/PlataformaNav";
+import { Navbar } from "@/components/layout/Navbar";
 import { BottomNav } from "@/components/layout/BottomNav";
 
 export default function PlataformaLayout({
@@ -9,8 +9,10 @@ export default function PlataformaLayout({
 }) {
   return (
     <div className="min-h-screen flex flex-col bg-[#FFF5EC]">
-      <PlataformaNav />
-      <main className="flex-1 pb-20 lg:pb-10">{children}</main>
+      <Navbar variant="plataforma" />
+      <main id="contenido-principal" className="flex-1 pb-24 lg:pb-10">
+        {children}
+      </main>
       <BottomNav />
     </div>
   );

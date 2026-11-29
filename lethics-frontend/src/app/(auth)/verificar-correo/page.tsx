@@ -70,32 +70,37 @@ function ContenidoVerificarCorreo() {
   };
 
   return (
-    <div className="w-full max-w-[582px] mx-auto flex flex-col items-center gap-10">
+    <main
+      id="contenido-principal"
+      className="w-full max-w-[540px] mx-auto flex flex-col items-center gap-10"
+    >
       <LethicsLogo href="/" size="lg" />
 
       <div className="w-full space-y-6">
         <div className="space-y-4">
-          <h1 className="text-3xl md:text-[44px] font-extrabold text-[#3E4B8F] text-center leading-tight">
-            Verifica tu correo
-          </h1>
+          <h1 className="type-h1 text-[#3E4B8F] text-center">Verifica tu correo</h1>
           <div className="h-[1px] w-full bg-[#B2B2B2]" />
         </div>
 
-        <p className="text-lg md:text-xl text-[#444] text-center leading-relaxed">
+        <p className="type-body-lectura text-[#3D3D3D] text-center">
           Ingresa el código de 6 dígitos enviado a{" "}
           <strong className="text-[#1E1E1E]">{correoParam}</strong>
         </p>
 
-        <div className="flex items-center justify-center gap-2 rounded-[48px] bg-white border border-[#D8D8D8] py-3 px-6 text-base font-bold">
+        <div
+          aria-live="polite"
+          className="type-body flex items-center justify-center gap-2 rounded-full bg-white border border-[#D8D8D8] py-3 px-6 font-bold"
+        >
           <Clock
+            aria-hidden="true"
             className={`h-5 w-5 ${
-              segundosRestantes < 60 ? "text-[#FF5E19] animate-pulse" : "text-[#FFB006]"
+              segundosRestantes < 60 ? "text-[#C83E00] animate-pulse" : "text-[#8A5300]"
             }`}
           />
-          <span className="text-[#6C6C63]">Vigencia restante (RN-01):</span>
+          <span className="text-[#595959]">Vigencia restante (RN-01):</span>
           <span
-            className={`font-mono text-lg ${
-              segundosRestantes < 60 ? "text-[#FF5E19]" : "text-[#3E4B8F]"
+            className={`font-mono ${
+              segundosRestantes < 60 ? "text-[#C83E00]" : "text-[#3E4B8F]"
             }`}
           >
             {formatearTiempoRestante(segundosRestantes)}
@@ -104,7 +109,7 @@ function ContenidoVerificarCorreo() {
 
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
           <div className="space-y-1.5">
-            <label htmlFor="ver-codigo" className="block text-lg text-[#1E1E1E]">
+            <label htmlFor="ver-codigo" className="type-label block text-[#1E1E1E]">
               Código de verificación
             </label>
             <input
@@ -113,39 +118,44 @@ function ContenidoVerificarCorreo() {
               maxLength={6}
               disabled={segundosRestantes <= 0}
               placeholder="123456"
-              className="h-14 md:h-[68px] w-full rounded-[48px] border border-[#B2B2B2] bg-white px-6 text-center text-2xl font-mono font-bold tracking-[0.4em] text-[#1E1E1E] focus:border-[#3E4B8F] focus:outline-none focus:ring-2 focus:ring-[#3E4B8F]/30 disabled:opacity-50"
+              className="min-h-[56px] w-full rounded-full border border-[#767676] bg-white px-6 text-center text-2xl font-mono font-bold tracking-[0.4em] text-[#1E1E1E] disabled:opacity-50"
               {...register("codigo")}
             />
             {errors.codigo && (
-              <p className="pl-4 text-xs font-medium text-[#FF5E19]">{errors.codigo.message}</p>
+              <p className="type-small pl-4 font-medium text-[#C83E00]">
+                {errors.codigo.message}
+              </p>
             )}
           </div>
 
           <button
             type="submit"
             disabled={cargando || segundosRestantes <= 0}
-            className="flex h-14 md:h-[74px] w-full items-center justify-center rounded-[48px] bg-[#3E4B8F] text-xl md:text-2xl font-bold text-white hover:bg-[#323D75] transition-colors disabled:opacity-50 cursor-pointer"
+            className="type-btn flex min-h-[52px] w-full items-center justify-center rounded-full bg-[#3E4B8F] text-white hover:bg-[#323D75] transition-colors disabled:opacity-50 cursor-pointer"
           >
             {cargando ? "Verificando..." : "Verificar y Comenzar"}
           </button>
         </form>
 
-        <div className="flex flex-col items-center gap-3 pt-2">
+        <div className="flex flex-col items-center gap-2 pt-2">
           <button
             type="button"
             onClick={handleReenviar}
             disabled={reenviando}
-            className="inline-flex items-center gap-2 text-base font-bold text-[#3E4B8F] underline underline-offset-4 hover:opacity-80 cursor-pointer"
+            className="type-btn inline-flex min-h-[44px] items-center gap-2 text-[#3E4B8F] underline underline-offset-4 hover:opacity-80 cursor-pointer"
           >
-            <RefreshCw className={`h-4 w-4 ${reenviando ? "animate-spin" : ""}`} />
+            <RefreshCw className={`h-4 w-4 ${reenviando ? "animate-spin" : ""}`} aria-hidden="true" />
             <span>Reenviar código</span>
           </button>
-          <Link href="/login" className="text-sm text-[#6C6C63] hover:text-[#1E1E1E]">
+          <Link
+            href="/login"
+            className="type-small inline-flex min-h-[44px] items-center text-[#595959] hover:text-[#1E1E1E]"
+          >
             Volver a Iniciar sesión
           </Link>
         </div>
       </div>
-    </div>
+    </main>
   );
 }
 
@@ -157,11 +167,15 @@ export default function VerificarCorreoPage() {
         aria-label="Volver al registro"
         className="fixed left-5 top-5 md:left-7 md:top-7 z-20 flex h-11 w-11 items-center justify-center rounded-full bg-[#3E4B8F] text-white shadow-[4px_4px_2px_rgba(0,0,0,0.25)] hover:bg-[#323D75] transition-colors"
       >
-        <ArrowLeft className="h-6 w-6" />
+        <ArrowLeft className="h-6 w-6" aria-hidden="true" />
       </Link>
       <Suspense
         fallback={
-          <div className="h-8 w-8 animate-spin rounded-full border-4 border-[#3E4B8F] border-t-transparent" />
+          <div
+            role="status"
+            aria-label="Cargando verificación"
+            className="h-8 w-8 animate-spin rounded-full border-4 border-[#3E4B8F] border-t-transparent"
+          />
         }
       >
         <ContenidoVerificarCorreo />

@@ -55,17 +55,18 @@ export default function LoginPage() {
 
   return (
     <div className="relative min-h-screen bg-[#FFF5EC] px-4 py-8 md:px-10 flex items-center justify-center">
-      {/* Botón circular flotante de regreso (Figma 105:2699) */}
       <Link
         href="/"
         aria-label="Volver al inicio"
         className="fixed left-5 top-5 md:left-7 md:top-7 z-20 flex h-11 w-11 items-center justify-center rounded-full bg-[#3E4B8F] text-white shadow-[4px_4px_2px_rgba(0,0,0,0.25)] hover:bg-[#323D75] transition-colors"
       >
-        <ArrowLeft className="h-6 w-6" />
+        <ArrowLeft className="h-6 w-6" aria-hidden="true" />
       </Link>
 
-      <div className="mx-auto w-full max-w-[1440px] grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-16 pt-10 lg:pt-0">
-        {/* Columna izquierda: Logo + Espacio en blanco para ilustración (Figma 74:1158) */}
+      <main
+        id="contenido-principal"
+        className="mx-auto w-full max-w-[1440px] grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-16 pt-10 lg:pt-0"
+      >
         <div className="lg:col-span-6 flex flex-col items-center justify-center gap-10">
           <LethicsLogo href="/" size="lg" />
           <div
@@ -74,76 +75,71 @@ export default function LoginPage() {
           />
         </div>
 
-        {/* Columna derecha: Formulario directo sobre canvas #FFF5EC (Figma 74:1131) */}
-        <div className="lg:col-span-6 w-full max-w-[540px] mx-auto space-y-8">
-          <h1 className="text-3xl md:text-[44px] font-extrabold text-[#3E4B8F] text-center">
-            Inicia sesión
-          </h1>
+        <div className="lg:col-span-6 w-full max-w-[520px] mx-auto space-y-7">
+          <h1 className="type-h1 text-[#3E4B8F] text-center">Inicia sesión</h1>
 
-          {/* Botón Google + Divisor O */}
           <div className="space-y-4">
             <button
               type="button"
               onClick={handleGoogleMock}
               disabled={cargando}
-              className="flex h-14 md:h-[68px] w-full items-center justify-center gap-4 rounded-[48px] border border-[#A6A6A6] bg-white px-6 text-lg md:text-2xl text-[#959595] hover:bg-gray-50 transition-colors cursor-pointer"
+              className="type-btn flex min-h-[52px] w-full items-center justify-center gap-3 rounded-full border border-[#767676] bg-white px-6 text-[#3D3D3D] hover:bg-gray-50 transition-colors cursor-pointer"
             >
-              <span className="flex h-8 w-8 items-center justify-center rounded-full border border-dashed border-[#D8D8D8] text-xs font-bold text-[#3E4B8F]">
+              <span
+                aria-hidden="true"
+                className="flex h-7 w-7 items-center justify-center rounded-full border border-dashed border-[#767676] text-xs font-bold text-[#3E4B8F]"
+              >
                 G
               </span>
               <span>Ingresa con Google</span>
             </button>
 
-            <div className="flex items-center gap-4 opacity-90">
+            <div className="flex items-center gap-4">
               <div className="h-[1px] flex-1 bg-[#B2B2B2]" />
-              <span className="text-xl md:text-2xl text-[#959595]">O</span>
+              <span className="type-small font-semibold text-[#595959]">O</span>
               <div className="h-[1px] flex-1 bg-[#B2B2B2]" />
             </div>
           </div>
 
-          <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+          <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
             <div className="space-y-1.5">
-              <label
-                htmlFor="login-correo"
-                className="block text-lg md:text-xl font-normal text-[#1E1E1E]"
-              >
+              <label htmlFor="login-correo" className="type-label block text-[#1E1E1E]">
                 Correo electrónico
               </label>
               <input
                 id="login-correo"
                 type="email"
                 placeholder="Inserte su correo electrónico"
-                className="h-14 md:h-[64px] w-full rounded-[48px] border border-[#B2B2B2] bg-white px-6 text-base md:text-lg text-[#1E1E1E] placeholder:font-bold placeholder:text-[#959595] focus:border-[#3E4B8F] focus:outline-none focus:ring-2 focus:ring-[#3E4B8F]/30"
+                className="type-body min-h-[52px] w-full rounded-full border border-[#767676] bg-white px-6 text-[#1E1E1E] placeholder:text-[#595959]"
                 {...register("correo")}
               />
               {errors.correo && (
-                <p className="pl-4 text-xs font-medium text-[#FF5E19]">{errors.correo.message}</p>
+                <p className="type-small pl-4 font-medium text-[#C83E00]">
+                  {errors.correo.message}
+                </p>
               )}
             </div>
 
             <div className="space-y-2">
-              <label
-                htmlFor="login-password"
-                className="block text-lg md:text-xl font-normal text-[#1E1E1E]"
-              >
+              <label htmlFor="login-password" className="type-label block text-[#1E1E1E]">
                 Contraseña
               </label>
               <input
                 id="login-password"
                 type="password"
                 placeholder="Ingrese su contraseña"
-                className="h-14 md:h-[64px] w-full rounded-[48px] border border-[#B2B2B2] bg-white px-6 text-base md:text-lg text-[#1E1E1E] placeholder:font-bold placeholder:text-[#959595] focus:border-[#3E4B8F] focus:outline-none focus:ring-2 focus:ring-[#3E4B8F]/30"
+                className="type-body min-h-[52px] w-full rounded-full border border-[#767676] bg-white px-6 text-[#1E1E1E] placeholder:text-[#595959]"
                 {...register("contrasena")}
               />
               {errors.contrasena && (
-                <p className="pl-4 text-xs font-medium text-[#FF5E19]">
+                <p className="type-small pl-4 font-medium text-[#C83E00]">
                   {errors.contrasena.message}
                 </p>
               )}
               <div className="pt-1">
                 <Link
                   href="/recuperar-contrasena"
-                  className="text-base md:text-lg text-[#3E4B8F] underline underline-offset-4 hover:opacity-80"
+                  className="type-small inline-flex min-h-[44px] items-center font-semibold text-[#3E4B8F] underline underline-offset-4 hover:opacity-80"
                 >
                   ¿Olvidaste tu contraseña?
                 </Link>
@@ -153,23 +149,23 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={cargando}
-              className="flex h-14 md:h-[70px] w-full items-center justify-center rounded-[48px] bg-[#3E4B8F] text-xl md:text-2xl font-bold text-white hover:bg-[#323D75] transition-colors disabled:opacity-50 cursor-pointer"
+              className="type-btn flex min-h-[52px] w-full items-center justify-center rounded-full bg-[#3E4B8F] text-white hover:bg-[#323D75] transition-colors disabled:opacity-50 cursor-pointer"
             >
               {cargando ? "Cargando..." : "Comenzar"}
             </button>
 
             <div className="text-center space-y-1 pt-2">
-              <p className="text-base md:text-lg text-[#1E1E1E]">¿Aún no tienes cuenta?</p>
+              <p className="type-body text-[#1E1E1E]">¿Aún no tienes cuenta?</p>
               <Link
                 href="/registro"
-                className="inline-block text-lg md:text-xl font-bold text-[#3E4B8F] underline underline-offset-4 hover:opacity-80"
+                className="type-btn inline-flex min-h-[44px] items-center text-[#3E4B8F] underline underline-offset-4 hover:opacity-80"
               >
-                Registrate aquí.
+                Regístrate aquí
               </Link>
             </div>
           </form>
         </div>
-      </div>
+      </main>
     </div>
   );
 }

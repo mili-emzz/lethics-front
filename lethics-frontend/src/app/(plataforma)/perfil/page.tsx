@@ -31,19 +31,13 @@ export default function PerfilPage() {
 
   return (
     <div className="mx-auto max-w-[1601px] px-4 py-6 md:px-8 md:py-8">
-      {/* Tarjeta blanca principal fiel a Figma (185:1672) */}
-      <section className="mx-auto flex min-h-[640px] flex-col items-center justify-center rounded-[24px] border border-[#808080] bg-white p-6 md:p-12">
-        <div className="w-full max-w-[450px] space-y-8">
-          <h1 className="text-center text-3xl md:text-[44px] font-extrabold text-[#3E4B8F]">
-            Editar Perfil
-          </h1>
+      <section className="mx-auto flex min-h-[600px] flex-col items-center justify-center rounded-[24px] border border-[#808080] bg-white p-6 md:p-12">
+        <div className="w-full max-w-[460px] space-y-8">
+          <h1 className="type-h1 text-center text-[#3E4B8F]">Editar Perfil</h1>
 
           <form onSubmit={handleGuardar} className="space-y-6">
             <div className="space-y-2">
-              <label
-                htmlFor="perfil-nombre"
-                className="block text-lg md:text-xl font-bold text-[#1E1E1E]"
-              >
+              <label htmlFor="perfil-nombre" className="type-label block text-[#1E1E1E]">
                 Nombre completo
               </label>
               <input
@@ -51,15 +45,12 @@ export default function PerfilPage() {
                 type="text"
                 value={nombre}
                 onChange={(e) => setNombre(e.target.value)}
-                className="h-14 md:h-[66px] w-full rounded-[48px] border border-[#B2B2B2] bg-white px-6 text-base md:text-lg text-black focus:border-[#3E4B8F] focus:outline-none focus:ring-2 focus:ring-[#3E4B8F]/30"
+                className="type-body min-h-[52px] w-full rounded-full border border-[#767676] bg-white px-6 text-[#1E1E1E] focus:border-[#3E4B8F]"
               />
             </div>
 
             <div className="space-y-2">
-              <label
-                htmlFor="perfil-correo"
-                className="block text-lg md:text-xl font-bold text-[#1E1E1E]"
-              >
+              <label htmlFor="perfil-correo" className="type-label block text-[#1E1E1E]">
                 Correo electrónico
               </label>
               <input
@@ -67,15 +58,12 @@ export default function PerfilPage() {
                 type="email"
                 value={correo}
                 onChange={(e) => setCorreo(e.target.value)}
-                className="h-14 md:h-[66px] w-full rounded-[48px] border border-[#B2B2B2] bg-white px-6 text-base md:text-lg text-black focus:border-[#3E4B8F] focus:outline-none focus:ring-2 focus:ring-[#3E4B8F]/30"
+                className="type-body min-h-[52px] w-full rounded-full border border-[#767676] bg-white px-6 text-[#1E1E1E] focus:border-[#3E4B8F]"
               />
             </div>
 
             <div className="space-y-2">
-              <label
-                htmlFor="perfil-pass"
-                className="block text-lg md:text-xl font-bold text-[#1E1E1E]"
-              >
+              <label htmlFor="perfil-pass" className="type-label block text-[#1E1E1E]">
                 Contraseña
               </label>
               <input
@@ -83,7 +71,7 @@ export default function PerfilPage() {
                 type="password"
                 value={contrasena}
                 onChange={(e) => setContrasena(e.target.value)}
-                className="h-14 md:h-[66px] w-full rounded-[48px] border border-[#B2B2B2] bg-white px-6 text-base md:text-lg text-[#1E1E1E] focus:border-[#3E4B8F] focus:outline-none focus:ring-2 focus:ring-[#3E4B8F]/30"
+                className="type-body min-h-[52px] w-full rounded-full border border-[#767676] bg-white px-6 text-[#1E1E1E] focus:border-[#3E4B8F]"
               />
             </div>
 
@@ -91,18 +79,18 @@ export default function PerfilPage() {
               <button
                 type="submit"
                 disabled={guardando}
-                className="flex h-14 md:h-[68px] w-full items-center justify-center gap-4 rounded-[48px] bg-[#3E4B8F] text-xl md:text-2xl font-bold text-white hover:bg-[#323D75] transition-colors disabled:opacity-50 cursor-pointer"
+                className="type-btn flex min-h-[52px] w-full items-center justify-center gap-3 rounded-full bg-[#3E4B8F] text-white hover:bg-[#323D75] transition-colors disabled:opacity-50 cursor-pointer"
               >
                 <span>{guardando ? "Guardando..." : "Guardar cambios"}</span>
-                <ArrowRight className="h-6 w-6" />
+                <ArrowRight className="h-5 w-5" aria-hidden="true" />
               </button>
 
               <button
                 type="button"
                 onClick={handleSalir}
-                className="flex w-full items-center justify-center gap-2 py-2 text-sm font-bold text-[#6C6C63] hover:text-[#FF5E19] transition-colors cursor-pointer"
+                className="type-small flex min-h-[44px] w-full items-center justify-center gap-2 font-bold text-[#595959] hover:text-[#C83E00] transition-colors cursor-pointer"
               >
-                <LogOut className="h-4 w-4" />
+                <LogOut className="h-4 w-4" aria-hidden="true" />
                 <span>Cerrar sesión</span>
               </button>
             </div>

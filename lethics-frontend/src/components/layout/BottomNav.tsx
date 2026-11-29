@@ -16,22 +16,32 @@ export function BottomNav() {
   ];
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-40 border-t border-black/20 bg-white px-2 py-2 lg:hidden shadow-lg">
+    <nav
+      aria-label="Navegación inferior móvil"
+      className="fixed bottom-0 left-0 right-0 z-40 border-t border-black/20 bg-white px-2 py-2 lg:hidden shadow-lg"
+    >
       <div className="flex items-center justify-around">
         {enlaces.map((enlace) => {
           const Icono = enlace.icono;
-          const activo = pathname.startsWith(enlace.href);
+          const activo =
+            enlace.href === "/proyecto-final"
+              ? pathname.startsWith("/proyecto-final") || pathname.startsWith("/examen-final")
+              : pathname.startsWith(enlace.href);
           return (
             <Link
               key={enlace.href}
               href={enlace.href}
-              className={`flex flex-col items-center gap-1 rounded-2xl px-3 py-1.5 text-xs font-bold transition-all min-h-[48px] justify-center ${
+              aria-current={activo ? "page" : undefined}
+              className={`type-small flex flex-col items-center gap-1 rounded-2xl px-3 py-1.5 font-bold transition-colors min-h-[48px] min-w-[64px] justify-center ${
                 activo
-                  ? "text-[#3E4B8F] bg-[#FFF5EC]"
-                  : "text-[#6C6C63] hover:text-[#1E1E1E]"
+                  ? "text-[#3E4B8F] bg-[#F4F8FD]"
+                  : "text-[#595959] hover:text-[#1E1E1E]"
               }`}
             >
-              <Icono className={`h-5 w-5 ${activo ? "stroke-[2.5]" : "stroke-2"}`} />
+              <Icono
+                className={`h-5 w-5 ${activo ? "stroke-[2.5]" : "stroke-2"}`}
+                aria-hidden="true"
+              />
               <span>{enlace.label}</span>
             </Link>
           );

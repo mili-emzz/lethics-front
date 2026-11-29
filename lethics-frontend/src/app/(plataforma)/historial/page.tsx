@@ -50,7 +50,7 @@ export default function HistorialPage() {
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 space-y-8">
       {/* CABECERA */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div className="space-y-1">
+        <div className="space-y-2">
           <div className="flex items-center gap-2">
             <Badge variant="indigo" size="md">
               Trazabilidad Continua
@@ -59,21 +59,25 @@ export default function HistorialPage() {
               Regla RN-04
             </Badge>
           </div>
-          <h1 className="text-3xl sm:text-4xl font-black text-[#1E1E1E]">
+          <h1 className="type-h1 text-[#1E1E1E]">
             Historial de Intentos y Curva de Aprendizaje
           </h1>
-          <p className="text-sm text-[#474747]">
+          <p className="type-body text-[#3D3D3D]">
             Consulta el registro histórico de todas tus evaluaciones y el progreso de tus calificaciones.
           </p>
         </div>
 
         {/* FILTRO POR MÓDULO */}
         <div className="flex items-center gap-2">
-          <Filter className="h-4 w-4 text-[#3E4B8F]" />
+          <Filter className="h-4 w-4 text-[#3E4B8F]" aria-hidden="true" />
+          <label htmlFor="filtro-modulo-historial" className="sr-only">
+            Filtrar por módulo
+          </label>
           <select
+            id="filtro-modulo-historial"
             value={filtroModulo}
             onChange={(e) => setFiltroModulo(e.target.value)}
-            className="rounded-full border border-[#D8D8D8] bg-white px-4 py-2 text-xs sm:text-sm font-semibold text-[#1E1E1E] focus:outline-none focus:ring-2 focus:ring-[#3E4B8F]"
+            className="type-small min-h-[44px] rounded-full border border-[#767676] bg-white px-4 py-2 font-semibold text-[#1E1E1E]"
           >
             <option value="todos">Todos los módulos</option>
             {modulos.map((m) => (
@@ -88,13 +92,13 @@ export default function HistorialPage() {
       {/* GRÁFICA DE CURVA DE APRENDIZAJE (RECHARTS) */}
       <Tarjeta className="p-6 sm:p-8 bg-white border border-[#D8D8D8] space-y-4">
         <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <div className="h-8 w-8 rounded-full bg-[#FFECC2] text-[#8c5e00] flex items-center justify-center">
-              <TrendingUp className="h-4 w-4" />
+          <div className="flex items-center gap-2.5">
+            <div className="h-9 w-9 rounded-full bg-[#FFECC2] text-[#8A5300] flex items-center justify-center">
+              <TrendingUp className="h-4 w-4" aria-hidden="true" />
             </div>
-            <h2 className="text-lg font-bold text-[#1E1E1E]">Curva de Desempeño</h2>
+            <h2 className="type-h3 text-[#1E1E1E]">Curva de Desempeño</h2>
           </div>
-          <span className="text-xs text-[#6C6C63]">Umbral mínimo: 70%</span>
+          <span className="type-small text-[#595959]">Umbral mínimo: 70%</span>
         </div>
 
         <div className="h-64 sm:h-72 w-full pt-4">
@@ -102,14 +106,14 @@ export default function HistorialPage() {
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={datosGrafica}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#EAEAF1" />
-                <XAxis dataKey="intento" stroke="#6C6C63" fontSize={12} />
-                <YAxis domain={[0, 100]} stroke="#6C6C63" fontSize={12} unit="%" />
+                <XAxis dataKey="intento" stroke="#595959" fontSize={12} />
+                <YAxis domain={[0, 100]} stroke="#595959" fontSize={12} unit="%" />
                 <Tooltip
                   contentStyle={{
                     backgroundColor: "#FFFFFF",
                     borderRadius: "0.75rem",
                     border: "1px solid #D8D8D8",
-                    fontSize: "12px",
+                    fontSize: "14px",
                     fontWeight: "600"
                   }}
                 />
@@ -124,7 +128,7 @@ export default function HistorialPage() {
               </LineChart>
             </ResponsiveContainer>
           ) : (
-            <div className="flex h-full items-center justify-center text-sm text-[#6C6C63]">
+            <div className="type-body flex h-full items-center justify-center text-[#595959]">
               No hay evaluaciones registradas con el filtro actual.
             </div>
           )}
@@ -133,17 +137,17 @@ export default function HistorialPage() {
 
       {/* TABLA CRONOLÓGICA / TARJETAS RESPONSIVAS EN MÓVIL */}
       <div className="space-y-4">
-        <h2 className="text-xl font-bold text-[#1E1E1E]">Registro Detallado</h2>
+        <h2 className="type-h2 text-[#1E1E1E]">Registro Detallado</h2>
 
         {intentosFiltrados.length === 0 ? (
-          <Tarjeta className="p-8 text-center text-sm text-[#6C6C63] bg-white">
+          <Tarjeta className="type-body p-8 text-center text-[#595959] bg-white">
             No se encontraron intentos para mostrar.
           </Tarjeta>
         ) : (
           <div className="overflow-hidden rounded-2xl border border-[#D8D8D8] bg-white shadow-sm">
             <div className="hidden md:block overflow-x-auto">
-              <table className="w-full text-left text-sm text-[#1E1E1E]">
-                <thead className="border-b border-[#D8D8D8] bg-[#F4F8FD] text-xs uppercase tracking-wider text-[#6C6C63]">
+              <table className="w-full text-left type-body text-[#1E1E1E]">
+                <thead className="border-b border-[#D8D8D8] bg-[#F4F8FD] type-small uppercase tracking-wider text-[#595959]">
                   <tr>
                     <th className="px-6 py-3.5">Módulo</th>
                     <th className="px-6 py-3.5">Fecha</th>
@@ -160,16 +164,16 @@ export default function HistorialPage() {
                         <td className="px-6 py-4 font-semibold text-[#1E1E1E]">
                           Módulo {mod ? mod.numero : "-"}: {mod?.titulo || "Evaluación"}
                         </td>
-                        <td className="px-6 py-4 text-xs text-[#6C6C63]">
+                        <td className="px-6 py-4 type-small text-[#595959]">
                           {formatearFechaCorta(intento.fecha)}
                         </td>
-                        <td className="px-6 py-4 text-xs font-medium">
+                        <td className="px-6 py-4 type-small font-medium">
                           {intento.aciertos} / {intento.totalPreguntas}
                         </td>
-                        <td className="px-6 py-4 font-black text-base">
+                        <td className="px-6 py-4 font-extrabold">
                           <span
                             className={
-                              intento.aprobado ? "text-emerald-700" : "text-[#FF5E19]"
+                              intento.aprobado ? "text-emerald-700" : "text-[#C83E00]"
                             }
                           >
                             {intento.calificacion}%
@@ -178,11 +182,11 @@ export default function HistorialPage() {
                         <td className="px-6 py-4">
                           {intento.aprobado ? (
                             <Badge variant="verde" size="sm">
-                              <CheckCircle2 className="h-3 w-3" /> Aprobado
+                              <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" /> Aprobado
                             </Badge>
                           ) : (
                             <Badge variant="rojo" size="sm">
-                              <XCircle className="h-3 w-3" /> No acreditado
+                              <XCircle className="h-3.5 w-3.5" aria-hidden="true" /> No acreditado
                             </Badge>
                           )}
                         </td>
@@ -199,24 +203,24 @@ export default function HistorialPage() {
                 return (
                   <div key={intento.id} className="p-4 space-y-2">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold text-[#3E4B8F]">
+                      <span className="type-small font-bold text-[#3E4B8F]">
                         Módulo {mod?.numero || "-"}
                       </span>
-                      <span className="text-xs text-[#6C6C63]">
+                      <span className="type-small text-[#595959]">
                         {formatearFechaCorta(intento.fecha)}
                       </span>
                     </div>
-                    <p className="font-semibold text-sm text-[#1E1E1E]">
+                    <p className="type-body font-semibold text-[#1E1E1E]">
                       {mod?.titulo || "Cuestionario"}
                     </p>
                     <div className="flex items-center justify-between pt-1">
-                      <span className="text-xs text-[#6C6C63]">
+                      <span className="type-small text-[#595959]">
                         Aciertos: {intento.aciertos}/{intento.totalPreguntas}
                       </span>
                       <div className="flex items-center gap-2">
                         <span
-                          className={`font-black text-base ${
-                            intento.aprobado ? "text-emerald-700" : "text-[#FF5E19]"
+                          className={`type-body font-extrabold ${
+                            intento.aprobado ? "text-emerald-700" : "text-[#C83E00]"
                           }`}
                         >
                           {intento.calificacion}%
