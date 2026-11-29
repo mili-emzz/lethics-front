@@ -9,6 +9,7 @@ interface AppContextType {
   modulos: Modulo[];
   progreso: ProgresoGlobal;
   cargando: boolean;
+  errorCurso: string | null;
   recargarProgreso: () => Promise<void>;
   iniciarSesionUsuario: (correo: string, contrasena: string) => Promise<Usuario>;
   cerrarSesionUsuario: () => Promise<void>;
@@ -34,27 +35,43 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [modulos, setModulos] = useState<Modulo[]>([]);
   const [progreso, setProgreso] = useState<ProgresoGlobal>(PROGRESO_DEFECTO);
   const [cargando, setCargando] = useState(true);
+  const [errorCurso, setErrorCurso] = useState<string | null>(null);
 
   const cargarDatosAutenticados = useCallback(async (u: Usuario | null) => {
     if (!u) {
       setUsuario(null);
       setModulos([]);
       setProgreso(PROGRESO_DEFECTO);
+      setErrorCurso(null);
       return;
     }
 
-    const [m, p] = await Promise.all([
-      modulosService.obtenerTodos(),
-      progresoService.obtenerProgresoGlobal(u.id)
-    ]);
+    // Guardar identidad autenticada primero para no expulsar al usuario si el catálogo aún está vacío
+    setUsuario(u);
+    setErrorCurso(null);
 
-    setUsuario({
-      ...u,
-      rachaDias: p.rachaDias,
-      mejorRacha: p.mejorRacha
-    });
-    setModulos(m);
-    setProgreso(p);
+    try {
+      const [m, p] = await Promise.all([
+        modulosService.obtenerTodos(),
+        progresoService.obtenerProgresoGlobal(u.id)
+      ]);
+
+      setUsuario({
+        ...u,
+        rachaDias: p.rachaDias,
+        mejorRacha: p.mejorRacha
+      });
+      setModulos(m);
+      setProgreso(p);
+    } catch (err: unknown) {
+      setModulos([]);
+      setProgreso(PROGRESO_DEFECTO);
+      setErrorCurso(
+        err instanceof Error
+          ? err.message
+          : "No fue posible cargar el contenido del curso en este momento."
+      );
+    }
   }, []);
 
   const recargarProgreso = useCallback(async () => {
@@ -78,27 +95,43 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
           setUsuario(null);
           setModulos([]);
           setProgreso(PROGRESO_DEFECTO);
+          setErrorCurso(null);
           return;
         }
 
-        const [m, p] = await Promise.all([
-          modulosService.obtenerTodos(),
-          progresoService.obtenerProgresoGlobal(u.id)
-        ]);
-        if (!activo) return;
+        setUsuario(u);
+        setErrorCurso(null);
 
-        setUsuario({
-          ...u,
-          rachaDias: p.rachaDias,
-          mejorRacha: p.mejorRacha
-        });
-        setModulos(m);
-        setProgreso(p);
+        try {
+          const [m, p] = await Promise.all([
+            modulosService.obtenerTodos(),
+            progresoService.obtenerProgresoGlobal(u.id)
+          ]);
+          if (!activo) return;
+
+          setUsuario({
+            ...u,
+            rachaDias: p.rachaDias,
+            mejorRacha: p.mejorRacha
+          });
+          setModulos(m);
+          setProgreso(p);
+        } catch (err: unknown) {
+          if (!activo) return;
+          setModulos([]);
+          setProgreso(PROGRESO_DEFECTO);
+          setErrorCurso(
+            err instanceof Error
+              ? err.message
+              : "No fue posible cargar el contenido del curso en este momento."
+          );
+        }
       } catch {
         if (activo) {
           setUsuario(null);
           setModulos([]);
           setProgreso(PROGRESO_DEFECTO);
+          setErrorCurso(null);
         }
       } finally {
         if (activo) setCargando(false);
@@ -121,6 +154,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     setUsuario(null);
     setModulos([]);
     setProgreso(PROGRESO_DEFECTO);
+    setErrorCurso(null);
   };
 
   const incrementarRacha = async () => {
@@ -137,6 +171,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         modulos,
         progreso,
         cargando,
+        errorCurso,
         recargarProgreso,
         iniciarSesionUsuario,
         cerrarSesionUsuario,

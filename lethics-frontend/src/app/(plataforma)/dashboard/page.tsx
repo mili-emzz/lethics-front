@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 
 export default function DashboardPage() {
-  const { modulos, progreso, cargando } = useApp();
+  const { modulos, progreso, cargando, errorCurso } = useApp();
   const [tabActiva, setTabActiva] = useState<"descripcion" | "plan">("descripcion");
   const [moduloSeleccionadoManual, setModuloSeleccionadoManual] = useState<string | undefined>(
     undefined
@@ -28,6 +28,21 @@ export default function DashboardPage() {
           aria-label="Cargando curso"
           className="h-9 w-9 animate-spin rounded-full border-4 border-[#3E4B8F] border-t-transparent"
         />
+      </div>
+    );
+  }
+
+  if (modulos.length === 0 && errorCurso) {
+    return (
+      <div className="mx-auto max-w-3xl px-4 py-12">
+        <section className="rounded-[32px] border border-[#D8D8D8] bg-white p-8 md:p-10 text-center space-y-4 shadow-[4px_4px_2px_#FFEBC2]">
+          <h1 className="type-h1 text-[#3E4B8F]">Catálogo de cursos pendiente</h1>
+          <p className="type-body-lectura text-[#3D3D3D]">{errorCurso}</p>
+          <p className="type-small text-[#595959]">
+            Tu sesión está activa. Cuando haya un curso publicado en la plataforma aparecerá aquí
+            automáticamente.
+          </p>
+        </section>
       </div>
     );
   }

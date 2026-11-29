@@ -100,6 +100,6 @@
       "Integración de componentes shadcn/Radix en src/components/ui/ (pending.tsx, button.tsx, label.tsx, switch.tsx e Input.tsx)",
       "Espacios en blanco limpios reservados para todas las ilustraciones e imágenes sin modificar public/"
     ],
-    "siguiente_paso_pendiente": "Ejecutar recorrido end-to-end en navegador contra la instancia local del backend (puerto 3000 + Mailpit) e integrar imágenes finales provistas por la usuaria."
+    "siguiente_paso_pendiente": "Cargar el contenido semilla de cursos/módulos/lecciones/evaluaciones en MongoDB del backend para completar las Fases 2 a 5 del plan de pruebas (lecciones, flashcards, simuladores IA, cuestionarios, proyecto y examen final) e integrar imágenes finales."
   }
 }
