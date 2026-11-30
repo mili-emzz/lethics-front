@@ -3,6 +3,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { Layers, Brain, ClipboardCheck, Folder } from "lucide-react";
 import { Navbar } from "@/components/layout/Navbar";
+import { FooterPublico } from "@/components/layout/FooterPublico";
+import { SeccionNosotros } from "@/components/layout/SeccionNosotros";
 
 export default function LandingPage() {
   return (
@@ -52,7 +54,6 @@ export default function LandingPage() {
 
         {/* SECCIÓN 2: DESARROLLA CON CONSCIENCIA (Figma 70:641) */}
         <section
-          id="nosotros"
           className="mx-auto max-w-[1554px] px-4 py-12 md:px-10 md:py-20 space-y-12"
         >
           <div className="max-w-3xl mx-auto text-center space-y-3">
@@ -187,79 +188,11 @@ export default function LandingPage() {
             </div>
           </div>
         </section>
+
+        <SeccionNosotros />
       </main>
 
-      {/* FOOTER (Figma 70:727) */}
-      <footer id="contacto" className="mx-auto max-w-[1421px] px-4 pt-12 pb-12 md:px-10">
-        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-10 border-l-2 border-[#D8D8D8] pl-6 md:pl-8 py-4">
-          <div className="max-w-lg space-y-3">
-            <span className="type-logo block text-lethics-brand">Lethics</span>
-            <p className="type-body text-[#595959]">
-              Plataforma educativa para el aprendizaje de ética en el desarrollo de software.
-            </p>
-          </div>
-
-          <div className="flex flex-col sm:flex-row gap-8 md:gap-16 type-body text-[#1E1E1E]">
-            <ul className="space-y-2">
-              <li>
-                <Link
-                  href="/manual"
-                  className="inline-flex min-h-[44px] items-center hover:text-[#3E4B8F] hover:underline underline-offset-4 transition-colors"
-                >
-                  Aviso de privacidad
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/manual"
-                  className="inline-flex min-h-[44px] items-center hover:text-[#3E4B8F] hover:underline underline-offset-4 transition-colors"
-                >
-                  Términos y condiciones de Uso
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/manual"
-                  className="inline-flex min-h-[44px] items-center hover:text-[#3E4B8F] hover:underline underline-offset-4 transition-colors"
-                >
-                  Manual de Usuario
-                </Link>
-              </li>
-            </ul>
-
-            <ul className="space-y-2">
-              <li>
-                <a
-                  href="#inicio"
-                  className="inline-flex min-h-[44px] items-center hover:text-[#3E4B8F] hover:underline underline-offset-4 transition-colors"
-                >
-                  Inicio
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#nosotros"
-                  className="inline-flex min-h-[44px] items-center hover:text-[#3E4B8F] hover:underline underline-offset-4 transition-colors"
-                >
-                  Nosotros
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#contacto"
-                  className="inline-flex min-h-[44px] items-center hover:text-[#3E4B8F] hover:underline underline-offset-4 transition-colors"
-                >
-                  Contacto
-                </a>
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <p className="type-small mt-10 text-center text-[#595959]">
-          © 2026 Lethics. Todos los derechos reservados.
-        </p>
-      </footer>
+      <FooterPublico />
     </div>
   );
 }

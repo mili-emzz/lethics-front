@@ -98,8 +98,10 @@
       "Escala tipográfica predeterminada oficial documentada en DESIGN.md y materializada como clases utilitarias en src/app/globals.css (.type-hero, .type-h1, .type-h2, .type-h3, .type-body-lectura, .type-body, .type-small, .type-label, .type-btn, .type-nav, .type-logo)",
       "Cumplimiento WCAG 2.1 AA en todas las vistas y respeto global a prefers-reduced-motion",
       "Integración de componentes shadcn/Radix en src/components/ui/ (pending.tsx, button.tsx, label.tsx, switch.tsx e Input.tsx)",
-      "Espacios en blanco limpios reservados para todas las ilustraciones e imágenes sin modificar public/"
+      "Espacios en blanco limpios reservados para todas las ilustraciones e imágenes sin modificar public/",
+      "Páginas públicas /aviso-de-privacidad y /terminos-y-condiciones renderizadas desde src/content/legal/*.md con parser puro (src/lib/utils/documentoLegal.ts), enlazadas desde el nuevo FooterPublico de la landing",
+      "Sección Nosotros en la landing (SeccionNosotros.tsx) con presentación de Lethics y tarjetas plantilla del equipo (nombre y rol pendientes de llenar en el arreglo INTEGRANTES)"
     ],
-    "siguiente_paso_pendiente": "Revisar en el repositorio del backend el verificador de lectura de archivos en Windows (PROJECT_FILES_LOCAL_DIR) que devuelve 503 en descarga de entrega y elegibilidad de examen final, e integrar imágenes finales provistas por la usuaria."
+    "siguiente_paso_pendiente": "Llenar nombres y roles del equipo en SeccionNosotros y unificar el correo de soporte entre el aviso (lethics.soporte@) y los términos (lethics-soporte@). Además: Revisar en el repositorio del backend el verificador de lectura de archivos en Windows (PROJECT_FILES_LOCAL_DIR) que devuelve 503 en descarga de entrega y elegibilidad de examen final, e integrar imágenes finales provistas por la usuaria."
   }
 }
