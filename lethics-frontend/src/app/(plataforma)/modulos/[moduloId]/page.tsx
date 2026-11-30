@@ -54,7 +54,7 @@ export default function ModuloInfoPage({
         <h1 className="type-h1 text-[#1E1E1E]">Módulo {modulo.numero} bloqueado</h1>
         <p className="type-body text-[#3D3D3D]">
           Completa el módulo anterior y aprueba su cuestionario con al menos 70% para desbloquear
-          este contenido (RN-02).
+          este contenido.
         </p>
         <Link
           href="/dashboard"

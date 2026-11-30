@@ -119,7 +119,7 @@ function ContenidoVerificarCorreo() {
               segundosRestantes < 60 ? "text-[#C83E00] animate-pulse" : "text-[#8A5300]"
             }`}
           />
-          <span className="text-[#595959]">Vigencia restante (RN-01):</span>
+          <span className="text-[#595959]">Vigencia restante:</span>
           <span
             className={`font-mono ${
               segundosRestantes < 60 ? "text-[#C83E00]" : "text-[#3E4B8F]"

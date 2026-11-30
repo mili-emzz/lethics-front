@@ -157,7 +157,7 @@ export default function CuestionarioPage({
         toast.success(`¡Aprobaste con ${intentoGuardado.calificacion}%!`);
       } else {
         toast.error(
-          `Obtuviste ${intentoGuardado.calificacion}%. Necesitas mínimo ${cuestionario.calificacionMinimaAprobatoria}% (RN-03).`
+          `Obtuviste ${intentoGuardado.calificacion}%. Necesitas mínimo ${cuestionario.calificacionMinimaAprobatoria}%.`
         );
       }
     } catch (err: unknown) {
@@ -220,7 +220,7 @@ export default function CuestionarioPage({
             <p className="type-body-lectura max-w-[680px] text-[#3D3D3D]">
               {resultado.aprobado
                 ? `¡Felicidades! Lograste ${resultado.aciertos} de ${resultado.totalPreguntas} aciertos y acreditaste esta evaluación.`
-                : `Obtuviste ${resultado.aciertos} de ${resultado.totalPreguntas} aciertos. Necesitas al menos ${cuestionario.calificacionMinimaAprobatoria}% para aprobar este módulo (RN-03).`}
+                : `Obtuviste ${resultado.aciertos} de ${resultado.totalPreguntas} aciertos. Necesitas al menos ${cuestionario.calificacionMinimaAprobatoria}% para aprobar este módulo.`}
             </p>
 
             <div className="flex flex-col items-center gap-4 pt-2 w-full max-w-[300px]">

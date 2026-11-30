@@ -294,7 +294,7 @@ export default function SimuladorPage({
               </div>
 
               <div className="rounded-[24px] border-2 border-[#3E4B8F] bg-[#F0F9FF] p-6 space-y-3">
-                <h2 className="type-h3 text-[#3E4B8F]">Análisis ético y sugerencias (RN-06)</h2>
+                <h2 className="type-h3 text-[#3E4B8F]">Análisis ético y sugerencias</h2>
                 {retroalimentacion.analisisTexto ? (
                   <p className="type-body text-[#1E1E1E] whitespace-pre-line">
                     {retroalimentacion.analisisTexto}

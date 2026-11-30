@@ -1,10 +1,5 @@
 import React from "react";
 import { TarjetaIntegrante } from "./TarjetaIntegrante";
-
-/**
- * Plantilla del equipo: reemplaza `nombre` y `rol` de cada integrante.
- * Para agregar o quitar personas basta con editar este arreglo.
- */
 const INTEGRANTES = [
   { nombre: "Héctor Isaac", rol: "Desarrollador Backend" },
   { nombre: "Nadia", rol: "Desarrolladora Backend" },

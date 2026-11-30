@@ -100,7 +100,8 @@
       "Integración de componentes shadcn/Radix en src/components/ui/ (pending.tsx, button.tsx, label.tsx, switch.tsx e Input.tsx)",
       "Espacios en blanco limpios reservados para todas las ilustraciones e imágenes sin modificar public/",
       "Páginas públicas /aviso-de-privacidad y /terminos-y-condiciones renderizadas desde src/content/legal/*.md con correo de soporte unificado (lethics.soporte@gmail.com) y enlazadas desde FooterPublico",
-      "Sección Nosotros en la landing (SeccionNosotros.tsx y TarjetaIntegrante.tsx) con 3 tarjetas amplias, transición suave con morphicons (user a sparkles) y botón de descarga del Manual de Usuario en PDF en /manual"
+      "Sección Nosotros en la landing (SeccionNosotros.tsx y TarjetaIntegrante.tsx) con 3 tarjetas amplias, transición suave con morphicons (user a sparkles) y botón de descarga del Manual de Usuario en PDF en /manual",
+      "Limpieza total de etiquetas técnicas internas (RN-01 a RN-06) en todos los textos, insignias y notificaciones visibles para el usuario final"
     ],
     "siguiente_paso_pendiente": "Completar nombres y roles de los 3 integrantes en SeccionNosotros.tsx, desplegar el frontend y compartir el dominio HTTPS exacto (sin barra final) con el equipo de backend para actualizar AUTH_BROWSER_ORIGIN."
   }
