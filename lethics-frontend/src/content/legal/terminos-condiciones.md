@@ -103,7 +103,7 @@ Para crear una cuenta en Lethics, el Usuario debe tener al menos 18 años cumpli
 
 ### **5.2. Personas menores de edad**
 
-Lethics está dirigida exclusivamente a personas mayores de 18 años, por lo que no se permite la creación de cuentas a menores de edad. Como Lethics no puede comprobar que la fecha de nacimiento proporcionada sea real, no se hace responsable de la veracidad de ese dato. Si se detecta que una persona menor de edad creó una cuenta, esta será eliminada junto con sus datos personales. Si eres madre, padre o tutor legal y crees que un menor a tu cargo se registró, puedes escribir a lethics-soporte@gmail.com para atender tu solicitud.
+Lethics está dirigida exclusivamente a personas mayores de 18 años, por lo que no se permite la creación de cuentas a menores de edad. Como Lethics no puede comprobar que la fecha de nacimiento proporcionada sea real, no se hace responsable de la veracidad de ese dato. Si se detecta que una persona menor de edad creó una cuenta, esta será eliminada junto con sus datos personales. Si eres madre, padre o tutor legal y crees que un menor a tu cargo se registró, puedes escribir a lethics.soporte@gmail.com para atender tu solicitud.
 
 ### **5.3. Verificación de correo electrónico**
 
@@ -119,7 +119,7 @@ El Usuario es responsable de mantener la confidencialidad de su contraseña y de
 
 ### **5.6. Notificación de uso no autorizado**
 
-Si el Usuario sospecha que otra persona accedió a su cuenta, deberá notificarlo de inmediato a Lethics a través del correo de contacto indicado en el Aviso de Privacidad (lethics-soporte@gmail.com).
+Si el Usuario sospecha que otra persona accedió a su cuenta, deberá notificarlo de inmediato a Lethics a través del correo de contacto indicado en el Aviso de Privacidad (lethics.soporte@gmail.com).
 
 ### **5.7. Suspensión y cancelación**
 
@@ -164,7 +164,7 @@ Aplicamos medidas técnicas y administrativas para proteger la información, com
 
 ### **6.6. Derechos del Usuario**
 
-El Usuario puede ejercer sus derechos de Acceso, Rectificación, Cancelación y Oposición (ARCO) conforme al procedimiento descrito en nuestro Aviso de Privacidad, escribiendo a lethics-soporte@gmail.com desde el correo con el que se registró.
+El Usuario puede ejercer sus derechos de Acceso, Rectificación, Cancelación y Oposición (ARCO) conforme al procedimiento descrito en nuestro Aviso de Privacidad, escribiendo a lethics.soporte@gmail.com desde el correo con el que se registró.
 
 ### **6.7. Aviso de Privacidad**
 

@@ -1,5 +1,5 @@
 import React from "react";
-import { UserRound } from "lucide-react";
+import { TarjetaIntegrante } from "./TarjetaIntegrante";
 
 /**
  * Plantilla del equipo: reemplaza `nombre` y `rol` de cada integrante.
@@ -31,22 +31,7 @@ export function SeccionNosotros() {
 
       <ul className="mt-5 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {INTEGRANTES.map((integrante, i) => (
-          <li
-            key={i}
-            className="group flex min-h-[300px] flex-col justify-between rounded-[29px] border border-[#D8D8D8] bg-white p-6 shadow-[4px_4px_2px_#FFEBC2] transition-all duration-200 ease-out hover:-translate-y-1 hover:border-[#3E4B8F]/35 hover:shadow-[6px_8px_14px_#FFEBC2] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
-          >
-            <div
-              aria-hidden="true"
-              className="flex h-14 w-14 items-center justify-center rounded-full bg-[#FFECC2] text-[#8A5300]"
-            >
-              <UserRound className="h-7 w-7" />
-            </div>
-
-            <div className="space-y-2">
-              <p className="type-h3 text-[#3E4B8F]">{integrante.nombre}</p>
-              <p className="type-body text-[#595959]">{integrante.rol}</p>
-            </div>
-          </li>
+          <TarjetaIntegrante key={i} nombre={integrante.nombre} rol={integrante.rol} />
         ))}
       </ul>
     </section>
