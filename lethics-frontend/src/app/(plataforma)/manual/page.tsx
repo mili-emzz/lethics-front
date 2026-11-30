@@ -27,19 +27,19 @@ export default function ManualPage() {
     },
     {
       icono: Cpu,
-      titulo: "3. Simulador de Casos Éticos e IA (RN-06)",
+      titulo: "3. Simulador de Casos Éticos e IA",
       contenido:
         "Enfrentarás dilemas reales de la industria. Redacta tu propuesta fundada en códigos éticos. La IA evaluará cualitativamente tus argumentos destacando fortalezas y áreas de mejora sin otorgar notas numéricas sesgadas."
     },
     {
       icono: CheckCircle2,
-      titulo: "4. Cuestionarios y Candados Secuenciales (RN-02, RN-03)",
+      titulo: "4. Cuestionarios y Avance Secuencial",
       contenido:
         "Para desbloquear el siguiente módulo se requiere aprobar el cuestionario con al menos 70% de aciertos y haber resuelto el simulador previo. Tienes intentos ilimitados y cada intento queda registrado en tu historial."
     },
     {
       icono: Award,
-      titulo: "5. Proyecto Final y Examen de Acreditación (RN-05)",
+      titulo: "5. Proyecto Final y Examen de Acreditación",
       contenido:
         "Al completar el 100% de los 5 módulos formativos se desbloquea la entrega del Proyecto Final. Una vez entregada la memoria o repositorio, podrás presentar el Examen Final Integrador para obtener tu acreditación."
     }
@@ -53,8 +53,8 @@ export default function ManualPage() {
         </Badge>
         <h1 className="type-h1 text-[#1E1E1E]">Manual de Usuario de Lethics</h1>
         <p className="type-body text-[#3D3D3D]">
-          Conoce el flujo pedagógico, las reglas de negocio y los componentes interactivos
-          diseñados para tu formación ética.
+          Conoce el flujo del curso y las herramientas interactivas diseñadas para tu formación
+          ética.
         </p>
         <a
           href="/Manual%20de%20Usuario.pdf"

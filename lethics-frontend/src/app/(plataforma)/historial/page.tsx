@@ -77,9 +77,6 @@ export default function HistorialPage() {
             <Badge variant="indigo" size="md">
               Trazabilidad Continua
             </Badge>
-            <Badge variant="dorado" size="md">
-              Regla RN-04
-            </Badge>
           </div>
           <h1 className="type-h1 text-[#1E1E1E]">
             Historial de Intentos y Curva de Aprendizaje

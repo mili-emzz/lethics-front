@@ -348,7 +348,7 @@ export default function DashboardPage() {
               </div>
               <p className="type-body text-[#3D3D3D]">
                 Al completar el 100% de los 5 módulos podrás entregar tu Proyecto Final y desbloquear
-                el Examen Final Integrador (RN-05).
+                el Examen Final Integrador.
               </p>
               <div className="flex flex-col sm:flex-row gap-3 pt-2">
                 <Link

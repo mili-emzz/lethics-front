@@ -79,7 +79,7 @@ export default function ExamenFinalPage() {
           <h1 className="type-h1 text-[#1E1E1E]">Examen Final Bloqueado</h1>
           <p className="type-body text-[#3D3D3D] max-w-md mx-auto">
             Para presentar la evaluación integradora final, debes haber completado los 5 módulos
-            formativos y entregado el Proyecto Final (Regla RN-05).
+            formativos y entregado el Proyecto Final.
           </p>
           <div className="pt-2">
             <Link href="/proyecto-final">
@@ -198,7 +198,7 @@ export default function ExamenFinalPage() {
         toast.success(`¡Enhorabuena! Has acreditado el Examen Final con ${intento.calificacion}%.`);
       } else {
         toast.error(
-          `Obtuviste ${intento.calificacion}%. Requiere mínimo ${examen.calificacionMinimaAprobatoria}% (RN-03).`
+          `Obtuviste ${intento.calificacion}%. Requiere mínimo ${examen.calificacionMinimaAprobatoria}%.`
         );
       }
     } catch (err: unknown) {

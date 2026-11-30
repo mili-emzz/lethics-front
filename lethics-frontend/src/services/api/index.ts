@@ -698,7 +698,7 @@ export class ApiModulosService implements IModulosService {
         moduloId: ev.moduloId || moduloId,
         version: ev.version,
         titulo: "Cuestionario de Evaluación del Módulo",
-        descripcion: `Responde todas las preguntas. Requiere mínimo ${ev.minimoAprobatorio}% de aciertos para acreditar (RN-03).`,
+        descripcion: `Responde todas las preguntas. Requiere mínimo ${ev.minimoAprobatorio}% de aciertos para acreditar.`,
         calificacionMinimaAprobatoria: ev.minimoAprobatorio || UMBRAL_CALIFICACION_APROBATORIA,
         preguntas: ev.preguntas.map((p) => ({
           id: p.id,

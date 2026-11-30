@@ -147,7 +147,7 @@ export default function ProyectoFinalPage() {
       reset();
       setSolicitudId(generarSolicitudId());
       await recargarProgreso();
-      toast.success("¡Proyecto entregado con éxito! El Examen Final está habilitado (RN-05).");
+      toast.success("¡Proyecto entregado con éxito! El Examen Final está habilitado.");
     } catch (err: unknown) {
       const mensaje = err instanceof Error ? err.message : "Error al procesar la entrega.";
       toast.error(mensaje);
@@ -198,7 +198,7 @@ export default function ProyectoFinalPage() {
             Cierre Práctico
           </Badge>
           <Badge variant="dorado" size="md">
-            Regla RN-05 · Entregas: {historialEntregas.length}/{maxEntregas}
+            Entregas: {historialEntregas.length}/{maxEntregas}
           </Badge>
         </div>
         <h1 className="type-h1 text-[#1E1E1E]">Proyecto Final Integrador</h1>
@@ -215,7 +215,7 @@ export default function ProyectoFinalPage() {
         )}
       </div>
 
-      {/* BLOQUEO SI NO ESTÁN LOS 5 MÓDULOS (RN-05) */}
+      {/* BLOQUEO SI NO ESTÁN LOS 5 MÓDULOS */}
       {!puedeAcceder ? (
         <Tarjeta fondoSuave="rosa" className="p-8 text-center space-y-4 border-2 border-[#FF5E19]/40">
           <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-white text-[#C83E00] shadow-sm">
@@ -226,8 +226,8 @@ export default function ProyectoFinalPage() {
               Proyecto Bloqueado por Requisitos Previos
             </h2>
             <p className="type-body text-[#3D3D3D] max-w-md mx-auto">
-              Por regla de acreditación (RN-05), debes haber completado y aprobado los 5 módulos
-              formativos antes de enviar tu entrega final.
+              Debes haber completado y aprobado los 5 módulos formativos antes de enviar tu entrega
+              final.
             </p>
           </div>
           <div className="pt-2">
