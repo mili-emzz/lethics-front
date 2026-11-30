@@ -7,7 +7,8 @@ import {
   Cpu,
   Award,
   CheckCircle2,
-  ArrowRight
+  ArrowRight,
+  Download
 } from "lucide-react";
 
 export default function ManualPage() {
@@ -55,6 +56,14 @@ export default function ManualPage() {
           Conoce el flujo pedagógico, las reglas de negocio y los componentes interactivos
           diseñados para tu formación ética.
         </p>
+        <a
+          href="/Manual%20de%20Usuario.pdf"
+          download="Manual de Usuario - Lethics.pdf"
+          className="type-btn inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border-2 border-[#3E4B8F] bg-white px-6 text-[#3E4B8F] transition-colors hover:bg-[#EAEAF1] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3E4B8F]"
+        >
+          <Download className="h-5 w-5" aria-hidden="true" />
+          Descargar manual en PDF
+        </a>
       </div>
 
       <div className="space-y-4">
