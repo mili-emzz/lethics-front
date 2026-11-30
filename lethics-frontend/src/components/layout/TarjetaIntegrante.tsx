@@ -36,7 +36,7 @@ export function TarjetaIntegrante({ nombre, rol }: TarjetaIntegranteProps) {
       onMouseEnter={() => setActiva(true)}
       onMouseLeave={() => setActiva(false)}
       onClick={() => setActiva((valor) => !valor)}
-      className="flex min-h-[300px] flex-col justify-between rounded-[29px] border border-[#D8D8D8] bg-white p-6 shadow-[4px_4px_2px_#FFEBC2] transition-all duration-200 ease-out hover:-translate-y-1 hover:border-[#3E4B8F]/35 hover:shadow-[6px_8px_14px_#FFEBC2] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+      className="flex min-h-[320px] md:min-h-[360px] flex-col justify-between rounded-[29px] border border-[#D8D8D8] bg-white p-6 shadow-[4px_4px_2px_#FFEBC2] transition-all duration-200 ease-out hover:-translate-y-1 hover:border-[#3E4B8F]/35 hover:shadow-[6px_8px_14px_#FFEBC2] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
     >
       <div
         className={`flex h-14 w-14 items-center justify-center rounded-full transition-colors duration-200 ${
@@ -47,7 +47,7 @@ export function TarjetaIntegrante({ nombre, rol }: TarjetaIntegranteProps) {
           icon={activa ? ICONO_DESTELLOS : ICONO_USUARIO}
           size={28}
           strokeWidth={2}
-          spring="bouncy"
+          spring={{ stiffness: 90, damping: 20 }}
           reducedMotion="user"
         />
       </div>
