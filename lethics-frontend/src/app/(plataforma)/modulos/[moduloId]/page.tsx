@@ -2,6 +2,7 @@
 
 import React, { use } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { useApp } from "@/context/AppContext";
 import { CursoShell } from "@/components/layout/CursoShell";
 import { BookOpen, Layers, Cpu, HelpCircle, CheckCircle2, ArrowRight, Lock, AlertTriangle } from "lucide-react";
@@ -93,11 +94,14 @@ export default function ModuloInfoPage({
             </div>
           </div>
 
-          {/* Espacio en blanco reservado para ilustración */}
+          {/* Ilustración del módulo */}
           <div className="lg:col-span-5 flex items-center justify-center">
-            <div
-              aria-hidden="true"
-              className="w-full max-w-[440px] aspect-[504/362] rounded-[24px] bg-white border-2 border-dashed border-[#D8D8D8]"
+            <Image
+              src="/lumi-modulo.png"
+              alt="Lumi acompañando el estudio del módulo"
+              width={504}
+              height={362}
+              className="w-full max-w-[440px] h-auto object-contain"
             />
           </div>
         </div>
