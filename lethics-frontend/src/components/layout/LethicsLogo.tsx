@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 
 interface LethicsLogoProps {
   href?: string;
@@ -25,10 +26,13 @@ export function LethicsLogo({ href = "/", size = "md" }: LethicsLogoProps) {
       aria-label="Lethics, ir al inicio"
       className="inline-flex min-h-[44px] items-center gap-2.5 group select-none rounded-full pr-1"
     >
-      {/* Espacio en blanco reservado para el isotipo (imagen de logo) */}
-      <div
-        aria-hidden="true"
-        className={`${iconSizes[size]} shrink-0 rounded-full bg-white border border-dashed border-[#767676]`}
+      <Image
+        src="/logo-letics.png"
+        alt=""
+        width={1024}
+        height={1024}
+        priority
+        className={`${iconSizes[size]} shrink-0 rounded-full object-contain`}
       />
       <span
         className={`text-lethics-brand ${textSizes[size]} group-hover:opacity-90 transition-opacity`}

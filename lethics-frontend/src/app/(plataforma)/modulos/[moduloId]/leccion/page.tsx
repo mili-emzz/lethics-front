@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef, useCallback, Suspense, use } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useApp } from "@/context/AppContext";
 import { modulosService } from "@/services";
@@ -464,11 +465,14 @@ function ContenidoLeccion({ moduloId }: { moduloId: string }) {
           </div>
         </div>
 
-        {/* Espacio en blanco reservado para ilustración */}
+        {/* Ilustración de la lección */}
         <div className="lg:col-span-4 flex items-center justify-center lg:sticky lg:top-8">
-          <div
-            aria-hidden="true"
-            className="w-full max-w-[420px] aspect-[504/362] rounded-[24px] bg-white border-2 border-dashed border-[#D8D8D8]"
+          <Image
+            src="/lumi-modulo.png"
+            alt="Lumi acompañando la lectura de la lección"
+            width={504}
+            height={362}
+            className="w-full max-w-[420px] h-auto object-contain"
           />
         </div>
       </div>

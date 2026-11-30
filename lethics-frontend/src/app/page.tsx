@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Layers, Brain, ClipboardCheck, Folder } from "lucide-react";
 import { Navbar } from "@/components/layout/Navbar";
 
@@ -28,18 +29,22 @@ export default function LandingPage() {
               <div className="pt-2">
                 <Link
                   href="/registro"
-                  className="type-btn inline-flex min-h-[52px] w-full sm:w-[260px] items-center justify-center rounded-full bg-[#3E4B8F] px-8 text-white shadow-[0_4px_2px_rgba(0,0,0,0.2)] hover:bg-[#323D75] transition-colors"
+                  className="type-btn inline-flex min-h-[52px] w-full sm:w-[260px] items-center justify-center rounded-full bg-[#3E4B8F] px-8 text-white shadow-[0_4px_2px_rgba(0,0,0,0.2)] hover:bg-[#323D75] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 motion-reduce:hover:translate-y-0"
                 >
                   Comenzar
                 </Link>
               </div>
             </div>
 
-            {/* Espacio reservado en blanco para la ilustración principal de Lumi */}
+            {/* Ilustración principal de Lumi */}
             <div className="lg:col-span-5 flex items-center justify-center">
-              <div
-                aria-hidden="true"
-                className="w-full max-w-[540px] aspect-[4/3] rounded-[36px] bg-white/40 border-2 border-dashed border-[#D8D8D8]"
+              <Image
+                src="/lumi-hero.png"
+                alt="Lumi, la mascota de Lethics, dando la bienvenida al curso"
+                width={904}
+                height={650}
+                priority
+                className="w-full max-w-[540px] h-auto object-contain"
               />
             </div>
           </div>
@@ -59,20 +64,22 @@ export default function LandingPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10">
             {/* Card 1: Aprende */}
-            <article className="flex flex-col justify-between rounded-[36px] border border-[#D8D8D8] bg-white p-6 md:p-8 shadow-[4px_4px_2px_#FFEBC2]">
+            <article className="group flex flex-col justify-between rounded-[36px] border border-[#D8D8D8] bg-white p-6 md:p-8 shadow-[4px_4px_2px_#FFEBC2] transition-all duration-200 ease-out hover:-translate-y-1 hover:border-[#3E4B8F]/35 hover:shadow-[6px_8px_14px_#FFEBC2] motion-reduce:hover:translate-y-0">
               <div className="space-y-4">
                 <div
                   aria-hidden="true"
-                  className="h-52 md:h-60 w-full rounded-[21px] border border-[#D8D8D8] bg-white"
+                  className="h-52 md:h-60 w-full rounded-[21px] border border-[#D8D8D8] bg-white transition-colors duration-200 group-hover:border-[#3E4B8F]/25 group-hover:bg-[#FFFDF9]"
                 />
                 <div className="flex justify-end">
-                  <span className="type-small inline-flex min-w-[120px] items-center justify-center rounded-full bg-[#FFECC2] px-5 py-1.5 font-bold text-[#8A5300]">
+                  <span className="type-small inline-flex min-w-[120px] items-center justify-center rounded-full bg-[#FFECC2] px-5 py-1.5 font-bold text-[#8A5300] transition-transform duration-200 group-hover:scale-[1.03] motion-reduce:group-hover:scale-100">
                     Aprende
                   </span>
                 </div>
               </div>
               <div className="mt-6 space-y-2.5">
-                <h3 className="type-h3 text-[#3E4B8F]">Ética digital</h3>
+                <h3 className="type-h3 text-[#3E4B8F] transition-colors duration-200 group-hover:text-[#323D75]">
+                  Ética digital
+                </h3>
                 <p className="type-body text-[#595959]">
                   Comprende los principios y responsabilidades que orientan la creación de tecnología.
                 </p>
@@ -80,20 +87,22 @@ export default function LandingPage() {
             </article>
 
             {/* Card 2: Descubre */}
-            <article className="flex flex-col justify-between rounded-[36px] border border-[#D8D8D8] bg-white p-6 md:p-8 shadow-[4px_4px_2px_#AED5F6]">
+            <article className="group flex flex-col justify-between rounded-[36px] border border-[#D8D8D8] bg-white p-6 md:p-8 shadow-[4px_4px_2px_#AED5F6] transition-all duration-200 ease-out hover:-translate-y-1 hover:border-[#3E4B8F]/35 hover:shadow-[6px_8px_14px_#AED5F6] motion-reduce:hover:translate-y-0">
               <div className="space-y-4">
                 <div
                   aria-hidden="true"
-                  className="h-52 md:h-60 w-full rounded-[21px] border border-[#D8D8D8] bg-white"
+                  className="h-52 md:h-60 w-full rounded-[21px] border border-[#D8D8D8] bg-white transition-colors duration-200 group-hover:border-[#3E4B8F]/25 group-hover:bg-[#F4F8FD]/60"
                 />
                 <div className="flex justify-end">
-                  <span className="type-small inline-flex min-w-[120px] items-center justify-center rounded-full bg-[#FFECC2] px-5 py-1.5 font-bold text-[#8A5300]">
+                  <span className="type-small inline-flex min-w-[120px] items-center justify-center rounded-full bg-[#FFECC2] px-5 py-1.5 font-bold text-[#8A5300] transition-transform duration-200 group-hover:scale-[1.03] motion-reduce:group-hover:scale-100">
                     Descubre
                   </span>
                 </div>
               </div>
               <div className="mt-6 space-y-2.5">
-                <h3 className="type-h3 text-[#3E4B8F]">Leyes y normativas</h3>
+                <h3 className="type-h3 text-[#3E4B8F] transition-colors duration-200 group-hover:text-[#323D75]">
+                  Leyes y normativas
+                </h3>
                 <p className="type-body text-[#595959]">
                   Descubre las reglas que regulan el desarrollo de software y el uso responsable de la tecnología.
                 </p>
@@ -101,20 +110,22 @@ export default function LandingPage() {
             </article>
 
             {/* Card 3: Aplica */}
-            <article className="flex flex-col justify-between rounded-[36px] border border-[#D8D8D8] bg-white p-6 md:p-8 shadow-[4px_4px_2px_#FFEBC2]">
+            <article className="group flex flex-col justify-between rounded-[36px] border border-[#D8D8D8] bg-white p-6 md:p-8 shadow-[4px_4px_2px_#FFEBC2] transition-all duration-200 ease-out hover:-translate-y-1 hover:border-[#3E4B8F]/35 hover:shadow-[6px_8px_14px_#FFEBC2] motion-reduce:hover:translate-y-0">
               <div className="space-y-4">
                 <div
                   aria-hidden="true"
-                  className="h-52 md:h-60 w-full rounded-[21px] border border-[#D8D8D8] bg-white"
+                  className="h-52 md:h-60 w-full rounded-[21px] border border-[#D8D8D8] bg-white transition-colors duration-200 group-hover:border-[#3E4B8F]/25 group-hover:bg-[#FFFDF9]"
                 />
                 <div className="flex justify-end">
-                  <span className="type-small inline-flex min-w-[120px] items-center justify-center rounded-full bg-[#FFECC2] px-5 py-1.5 font-bold text-[#8A5300]">
+                  <span className="type-small inline-flex min-w-[120px] items-center justify-center rounded-full bg-[#FFECC2] px-5 py-1.5 font-bold text-[#8A5300] transition-transform duration-200 group-hover:scale-[1.03] motion-reduce:group-hover:scale-100">
                     Aplica
                   </span>
                 </div>
               </div>
               <div className="mt-6 space-y-2.5">
-                <h3 className="type-h3 text-[#3E4B8F]">Desarrollo responsable</h3>
+                <h3 className="type-h3 text-[#3E4B8F] transition-colors duration-200 group-hover:text-[#323D75]">
+                  Desarrollo responsable
+                </h3>
                 <p className="type-body text-[#595959]">
                   Aprende a reconocer los dilemas y las consecuencias de las decisiones tecnológicas.
                 </p>
@@ -128,8 +139,8 @@ export default function LandingPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-12">
             <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6 md:gap-8">
               {/* Flashcards (#3A4A88) */}
-              <div className="flex min-h-[220px] flex-col items-center justify-center gap-3 rounded-[29px] border border-[#D8D8D8] bg-[#3A4A88] p-7 text-center text-white shadow-[3px_3px_2px_#838FCC]">
-                <Layers className="h-12 w-12 text-white stroke-[1.75]" aria-hidden="true" />
+              <div className="group flex min-h-[220px] flex-col items-center justify-center gap-3 rounded-[29px] border border-[#D8D8D8] bg-[#3A4A88] p-7 text-center text-white shadow-[3px_3px_2px_#838FCC] transition-all duration-200 ease-out hover:-translate-y-1 hover:bg-[#323D75] hover:border-[#838FCC] hover:shadow-[5px_8px_14px_rgba(58,74,136,0.35)] motion-reduce:hover:translate-y-0">
+                <Layers className="h-12 w-12 text-white stroke-[1.75] transition-transform duration-200 group-hover:scale-110 group-hover:-translate-y-0.5 motion-reduce:group-hover:scale-100 motion-reduce:group-hover:translate-y-0" aria-hidden="true" />
                 <h3 className="type-h2 text-white">Flashcards</h3>
                 <p className="type-body text-white/95">
                   Repasa conceptos clave con tarjetas interactivas.
@@ -137,8 +148,8 @@ export default function LandingPage() {
               </div>
 
               {/* Simuladores (#FFDE97 con contraste WCAG AA: #3E4B8F y #1E1E1E) */}
-              <div className="flex min-h-[220px] flex-col items-center justify-center gap-3 rounded-[29px] border border-[#D8D8D8] bg-[#FFDE97] p-7 text-center shadow-[3px_3px_2px_#FFEBBF]">
-                <Brain className="h-12 w-12 text-[#3E4B8F] stroke-[1.75]" aria-hidden="true" />
+              <div className="group flex min-h-[220px] flex-col items-center justify-center gap-3 rounded-[29px] border border-[#D8D8D8] bg-[#FFDE97] p-7 text-center shadow-[3px_3px_2px_#FFEBBF] transition-all duration-200 ease-out hover:-translate-y-1 hover:bg-[#FFD475] hover:border-[#8A5300]/30 hover:shadow-[5px_8px_14px_#FFE3A3] motion-reduce:hover:translate-y-0">
+                <Brain className="h-12 w-12 text-[#3E4B8F] stroke-[1.75] transition-transform duration-200 group-hover:scale-110 group-hover:-translate-y-0.5 motion-reduce:group-hover:scale-100 motion-reduce:group-hover:translate-y-0" aria-hidden="true" />
                 <h3 className="type-h2 text-[#3E4B8F]">Simuladores</h3>
                 <p className="type-body text-[#1E1E1E]">
                   Analiza tus decisiones con ayuda de la IA.
@@ -146,8 +157,8 @@ export default function LandingPage() {
               </div>
 
               {/* Cuestionarios (#FFDE97 con contraste WCAG AA: #3E4B8F y #1E1E1E) */}
-              <div className="flex min-h-[220px] flex-col items-center justify-center gap-3 rounded-[29px] border border-[#D8D8D8] bg-[#FFDE97] p-7 text-center shadow-[3px_3px_2px_#FFEBBF]">
-                <ClipboardCheck className="h-12 w-12 text-[#3E4B8F] stroke-[1.75]" aria-hidden="true" />
+              <div className="group flex min-h-[220px] flex-col items-center justify-center gap-3 rounded-[29px] border border-[#D8D8D8] bg-[#FFDE97] p-7 text-center shadow-[3px_3px_2px_#FFEBBF] transition-all duration-200 ease-out hover:-translate-y-1 hover:bg-[#FFD475] hover:border-[#8A5300]/30 hover:shadow-[5px_8px_14px_#FFE3A3] motion-reduce:hover:translate-y-0">
+                <ClipboardCheck className="h-12 w-12 text-[#3E4B8F] stroke-[1.75] transition-transform duration-200 group-hover:scale-110 group-hover:-translate-y-0.5 motion-reduce:group-hover:scale-100 motion-reduce:group-hover:translate-y-0" aria-hidden="true" />
                 <h3 className="type-h2 text-[#3E4B8F]">Cuestionarios</h3>
                 <p className="type-body text-[#1E1E1E]">
                   Pon a prueba tus conocimientos con preguntas clave.
@@ -155,8 +166,8 @@ export default function LandingPage() {
               </div>
 
               {/* Proyecto final (#3A4A88) */}
-              <div className="flex min-h-[220px] flex-col items-center justify-center gap-3 rounded-[29px] border border-[#D8D8D8] bg-[#3A4A88] p-7 text-center text-white shadow-[3px_3px_2px_#838FCC]">
-                <Folder className="h-12 w-12 text-white stroke-[1.75]" aria-hidden="true" />
+              <div className="group flex min-h-[220px] flex-col items-center justify-center gap-3 rounded-[29px] border border-[#D8D8D8] bg-[#3A4A88] p-7 text-center text-white shadow-[3px_3px_2px_#838FCC] transition-all duration-200 ease-out hover:-translate-y-1 hover:bg-[#323D75] hover:border-[#838FCC] hover:shadow-[5px_8px_14px_rgba(58,74,136,0.35)] motion-reduce:hover:translate-y-0">
+                <Folder className="h-12 w-12 text-white stroke-[1.75] transition-transform duration-200 group-hover:scale-110 group-hover:-translate-y-0.5 motion-reduce:group-hover:scale-100 motion-reduce:group-hover:translate-y-0" aria-hidden="true" />
                 <h3 className="type-h2 text-white">Proyecto final</h3>
                 <p className="type-body text-white/95">
                   Aplica lo aprendido para resolver una problemática.
@@ -164,11 +175,14 @@ export default function LandingPage() {
               </div>
             </div>
 
-            {/* Espacio en blanco para ilustración secundaria de Lumi */}
+            {/* Ilustración secundaria de Lumi */}
             <div className="lg:col-span-5 flex items-center justify-center">
-              <div
-                aria-hidden="true"
-                className="w-full max-w-[500px] aspect-[4/3] rounded-[36px] bg-white/40 border-2 border-dashed border-[#D8D8D8]"
+              <Image
+                src="/lumi-hero-secundaria.png"
+                alt="Lumi acompañando el recorrido de aprendizaje"
+                width={705}
+                height={507}
+                className="w-full max-w-[500px] h-auto object-contain"
               />
             </div>
           </div>

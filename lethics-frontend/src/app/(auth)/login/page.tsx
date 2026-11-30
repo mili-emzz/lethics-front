@@ -2,6 +2,7 @@
 
 import React, { useState, Suspense } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -74,9 +75,13 @@ function ContenidoLogin() {
     >
       <div className="lg:col-span-6 flex flex-col items-center justify-center gap-10">
         <LethicsLogo href="/" size="lg" />
-        <div
-          aria-hidden="true"
-          className="hidden lg:block w-full max-w-[540px] aspect-[4/3] rounded-[36px] bg-white/40 border-2 border-dashed border-[#D8D8D8]"
+        <Image
+          src="/lumi-login.png"
+          alt="Lumi dándote la bienvenida al inicio de sesión"
+          width={742}
+          height={534}
+          priority
+          className="hidden lg:block w-full max-w-[540px] h-auto object-contain"
         />
       </div>
 

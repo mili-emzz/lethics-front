@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -80,9 +81,13 @@ export default function RegistroPage() {
       >
         <div className="lg:col-span-6 flex flex-col items-center justify-center gap-10">
           <LethicsLogo href="/" size="lg" />
-          <div
-            aria-hidden="true"
-            className="hidden lg:block w-full max-w-[540px] aspect-[4/3] rounded-[36px] bg-white/40 border-2 border-dashed border-[#D8D8D8]"
+          <Image
+            src="/lumi-registro.png"
+            alt="Lumi invitándote a crear tu cuenta en Lethics"
+            width={753}
+            height={541}
+            priority
+            className="hidden lg:block w-full max-w-[540px] h-auto object-contain"
           />
         </div>
 

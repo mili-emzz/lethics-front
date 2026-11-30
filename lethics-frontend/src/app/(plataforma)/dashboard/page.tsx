@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { useApp } from "@/context/AppContext";
 import {
   ArrowRight,
@@ -68,9 +69,13 @@ export default function DashboardPage() {
 
         <div className="grid grid-cols-1 lg:grid-cols-2 items-center gap-10 px-2 md:px-8 py-2">
           <div className="flex flex-col items-center justify-center gap-6">
-            <div
-              aria-hidden="true"
-              className="h-56 w-56 md:h-[280px] md:w-[280px] rounded-[32px] bg-white border-2 border-dashed border-[#D8D8D8]"
+            <Image
+              src="/imagen-computadora-dashboard.png"
+              alt="Ilustración del curso Introducción a la Ética de Software"
+              width={353}
+              height={353}
+              priority
+              className="h-56 w-56 md:h-[280px] md:w-[280px] object-contain"
             />
 
             {moduloActivo && (
