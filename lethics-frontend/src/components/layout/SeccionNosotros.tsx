@@ -6,10 +6,9 @@ import { TarjetaIntegrante } from "./TarjetaIntegrante";
  * Para agregar o quitar personas basta con editar este arreglo.
  */
 const INTEGRANTES = [
-  { nombre: "Nombre del integrante", rol: "Rol que tomó en el proyecto" },
-  { nombre: "Nombre del integrante", rol: "Rol que tomó en el proyecto" },
-  { nombre: "Nombre del integrante", rol: "Rol que tomó en el proyecto" },
-  { nombre: "Nombre del integrante", rol: "Rol que tomó en el proyecto" }
+  { nombre: "Héctor Isaac", rol: "Desarrollador Backend" },
+  { nombre: "Nadia", rol: "Desarrolladora Backend" },
+  { nombre: "Emilia", rol: "Desarrolladora Frontend" }
 ];
 
 export function SeccionNosotros() {
@@ -29,7 +28,7 @@ export function SeccionNosotros() {
 
       <h3 className="type-h3 mt-14 text-[#8A5300]">Nuestro equipo</h3>
 
-      <ul className="mt-5 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <ul className="mt-5 grid grid-cols-1 gap-6 md:grid-cols-3">
         {INTEGRANTES.map((integrante, i) => (
           <TarjetaIntegrante key={i} nombre={integrante.nombre} rol={integrante.rol} />
         ))}
