@@ -39,7 +39,7 @@ La Plataforma no solicita ni procesa pagos.
 
 Usamos tus datos para las finalidades necesarias para que el servicio funcione: registrar tu cuenta, verificar tu correo y tu mayoría de edad y autenticarte; gestionar tu progreso, tu historial de calificaciones y tu racha; generar retroalimentación cualitativa con inteligencia artificial sobre tus respuestas en los simuladores; recibir la entrega de tu proyecto final; y brindar soporte técnico, resolver fallas y mantener la seguridad del sistema.
 
-Además, tenemos una finalidad opcional: invitarte a responder una encuesta de satisfacción para mejorar el curso. Si no deseas que tus datos se usen para esta finalidad, puedes desmarcar la casilla correspondiente al registrarte o escribirnos a lethics-soporte@gmail.com. Esto no afecta tu acceso al curso.
+Además, tenemos una finalidad opcional: invitarte a responder una encuesta de satisfacción para mejorar el curso. Si no deseas que tus datos se usen para esta finalidad, puedes desmarcar la casilla correspondiente al registrarte o escribirnos a lethics.soporte@gmail.com. Esto no afecta tu acceso al curso.
 
 ## **Con quién compartimos tus datos**
 
@@ -59,7 +59,7 @@ Conservamos tus datos mientras tu cuenta esté activa. Cuando solicitas la cance
 
 Tú decides qué pasa con tu información personal. Estos derechos se conocen como derechos ARCO. Con el **acceso** puedes pedirnos que te informemos qué datos personales tuyos tenemos guardados. Con la **rectificación** puedes pedir que corrijamos tus datos si están incompletos o son incorrectos. Con la **cancelación** puedes pedir que eliminemos tu cuenta y tus datos personales. Y con la **oposición** puedes pedir que dejemos de usar tus datos para un fin específico, por ejemplo, para las estadísticas de uso de la Plataforma.
 
-Para solicitarlo, envía un correo a lethics-soporte@gmail.com desde el mismo correo electrónico con el que te registraste en Lethics. En el asunto escribe “Solicitud de derechos ARCO”, y en el mensaje indica qué derecho quieres ejercer y a qué datos se refiere tu solicitud.
+Para solicitarlo, envía un correo a lethics.soporte@gmail.com desde el mismo correo electrónico con el que te registraste en Lethics. En el asunto escribe “Solicitud de derechos ARCO”, y en el mensaje indica qué derecho quieres ejercer y a qué datos se refiere tu solicitud.
 
 Para comprobar que eres tú, verificamos que la solicitud llegue desde el correo registrado en tu cuenta. Si llega desde otro correo, no podremos procesarla, porque no podremos confirmar que eres el titular. Te daremos respuesta en un máximo de 15 días hábiles, contados a partir de que recibamos tu solicitud.
 
@@ -85,7 +85,7 @@ Al registrarte te enviamos un enlace de confirmación que solo puede usarse una 
 
 Lethics está dirigida exclusivamente a personas mayores de 18 años, edad en la que la ley permite otorgar el consentimiento para el tratamiento de datos personales. Por eso pedimos la fecha de nacimiento al registrarte y no permitimos crear cuentas a quienes sean menores de edad. Como Lethics no puede comprobar que la fecha proporcionada sea real, no nos hacemos responsables de la veracidad de ese dato.
 
-Si nos enteramos de que una persona menor de edad creó una cuenta, la eliminaremos junto con sus datos personales. Si eres madre, padre o tutor legal y crees que un menor a tu cargo se registró, escríbenos a lethics-soporte@gmail.com para atender tu solicitud.
+Si nos enteramos de que una persona menor de edad creó una cuenta, la eliminaremos junto con sus datos personales. Si eres madre, padre o tutor legal y crees que un menor a tu cargo se registró, escríbenos a lethics.soporte@gmail.com para atender tu solicitud.
 
 ## **Cambios a este aviso**
 
