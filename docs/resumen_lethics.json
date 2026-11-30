@@ -103,7 +103,8 @@
       "Sección Nosotros en la landing (SeccionNosotros.tsx y TarjetaIntegrante.tsx) con 3 tarjetas amplias, transición suave con morphicons (user a sparkles) y botón de descarga del Manual de Usuario en PDF en /manual",
       "Limpieza total de etiquetas técnicas internas (RN-01 a RN-06) en todos los textos, insignias y notificaciones visibles para el usuario final",
       "Eliminación del botón de acceso/registro con Google en /login y /registro",
-      "Configuración de logo-letics.png como icono oficial de la aplicación en layout.tsx (eliminando favicon.ico por defecto)"
+      "Configuración de logo-letics.png como icono oficial de la aplicación en layout.tsx (eliminando favicon.ico por defecto)",
+      "Validación de fecha de nacimiento en /registro con 3 inputs numéricos separados (DD / MM / AAAA), auto-avance, soporte de pegado, validación de calendario real/bisiestos y edad mínima de 17 años en frontend (manteniendo el payload estricto del OpenAPI)"
     ],
     "siguiente_paso_pendiente": "Completar nombres y roles de los 3 integrantes en SeccionNosotros.tsx, desplegar el frontend y compartir el dominio HTTPS exacto (sin barra final) con el equipo de backend para actualizar AUTH_BROWSER_ORIGIN."
   }
