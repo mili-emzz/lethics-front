@@ -21,7 +21,12 @@ const plusJakarta = Plus_Jakarta_Sans({
 export const metadata: Metadata = {
   title: "Lethics | Plataforma Educativa de Ética y Legislación en Software",
   description:
-    "Aprende sobre deontología, privacidad, sesgos algorítmicos, ciberseguridad y propiedad intelectual con simuladores interactivos y casos éticos reales."
+    "Aprende sobre deontología, privacidad, sesgos algorítmicos, ciberseguridad y propiedad intelectual con simuladores interactivos y casos éticos reales.",
+  icons: {
+    icon: "/logo-letics.png",
+    shortcut: "/logo-letics.png",
+    apple: "/logo-letics.png"
+  }
 };
 
 export default function RootLayout({
