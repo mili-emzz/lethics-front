@@ -67,10 +67,15 @@ export default function LandingPage() {
             {/* Card 1: Aprende */}
             <article className="group flex flex-col justify-between rounded-[36px] border border-[#D8D8D8] bg-white p-6 md:p-8 shadow-[4px_4px_2px_#FFEBC2] transition-all duration-200 ease-out hover:-translate-y-1 hover:border-[#3E4B8F]/35 hover:shadow-[6px_8px_14px_#FFEBC2] motion-reduce:hover:translate-y-0">
               <div className="space-y-4">
-                <div
-                  aria-hidden="true"
-                  className="h-52 md:h-60 w-full rounded-[21px] border border-[#D8D8D8] bg-white transition-colors duration-200 group-hover:border-[#3E4B8F]/25 group-hover:bg-[#FFFDF9]"
-                />
+                <div className="flex h-52 md:h-60 w-full items-center justify-center overflow-hidden rounded-[21px] bg-white">
+                  <Image
+                    src="/card-1-landing.png"
+                    alt="Ilustración de una balanza ética equilibrando responsabilidad social y decisiones tecnológicas"
+                    width={400}
+                    height={316}
+                    className="h-full w-full object-contain transition-transform duration-200 group-hover:scale-[1.02] motion-reduce:group-hover:scale-100"
+                  />
+                </div>
                 <div className="flex justify-end">
                   <span className="type-small inline-flex min-w-[120px] items-center justify-center rounded-full bg-[#FFECC2] px-5 py-1.5 font-bold text-[#8A5300] transition-transform duration-200 group-hover:scale-[1.03] motion-reduce:group-hover:scale-100">
                     Aprende
@@ -90,10 +95,15 @@ export default function LandingPage() {
             {/* Card 2: Descubre */}
             <article className="group flex flex-col justify-between rounded-[36px] border border-[#D8D8D8] bg-white p-6 md:p-8 shadow-[4px_4px_2px_#AED5F6] transition-all duration-200 ease-out hover:-translate-y-1 hover:border-[#3E4B8F]/35 hover:shadow-[6px_8px_14px_#AED5F6] motion-reduce:hover:translate-y-0">
               <div className="space-y-4">
-                <div
-                  aria-hidden="true"
-                  className="h-52 md:h-60 w-full rounded-[21px] border border-[#D8D8D8] bg-white transition-colors duration-200 group-hover:border-[#3E4B8F]/25 group-hover:bg-[#F4F8FD]/60"
-                />
+                <div className="flex h-52 md:h-60 w-full items-center justify-center overflow-hidden rounded-[21px] bg-white">
+                  <Image
+                    src="/card-2-landing.png"
+                    alt="Ilustración de una estudiante explorando libros abiertos sobre leyes y normativas"
+                    width={400}
+                    height={316}
+                    className="h-full w-full object-contain transition-transform duration-200 group-hover:scale-[1.02] motion-reduce:group-hover:scale-100"
+                  />
+                </div>
                 <div className="flex justify-end">
                   <span className="type-small inline-flex min-w-[120px] items-center justify-center rounded-full bg-[#FFECC2] px-5 py-1.5 font-bold text-[#8A5300] transition-transform duration-200 group-hover:scale-[1.03] motion-reduce:group-hover:scale-100">
                     Descubre
@@ -113,10 +123,15 @@ export default function LandingPage() {
             {/* Card 3: Aplica */}
             <article className="group flex flex-col justify-between rounded-[36px] border border-[#D8D8D8] bg-white p-6 md:p-8 shadow-[4px_4px_2px_#FFEBC2] transition-all duration-200 ease-out hover:-translate-y-1 hover:border-[#3E4B8F]/35 hover:shadow-[6px_8px_14px_#FFEBC2] motion-reduce:hover:translate-y-0">
               <div className="space-y-4">
-                <div
-                  aria-hidden="true"
-                  className="h-52 md:h-60 w-full rounded-[21px] border border-[#D8D8D8] bg-white transition-colors duration-200 group-hover:border-[#3E4B8F]/25 group-hover:bg-[#FFFDF9]"
-                />
+                <div className="flex h-52 md:h-60 w-full items-center justify-center overflow-hidden rounded-[21px] bg-white">
+                  <Image
+                    src="/card-3-landing.png"
+                    alt="Ilustración de una laptop con código y métricas representando desarrollo de software responsable"
+                    width={400}
+                    height={316}
+                    className="h-full w-full object-contain transition-transform duration-200 group-hover:scale-[1.02] motion-reduce:group-hover:scale-100"
+                  />
+                </div>
                 <div className="flex justify-end">
                   <span className="type-small inline-flex min-w-[120px] items-center justify-center rounded-full bg-[#FFECC2] px-5 py-1.5 font-bold text-[#8A5300] transition-transform duration-200 group-hover:scale-[1.03] motion-reduce:group-hover:scale-100">
                     Aplica
