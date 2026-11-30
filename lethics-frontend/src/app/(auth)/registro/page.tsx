@@ -7,7 +7,7 @@ import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { RegistroCompletoSchema, RegistroCompletoFormData } from "@/lib/validations";
-import { authService, esModoMock } from "@/services";
+import { authService } from "@/services";
 import { LethicsLogo } from "@/components/layout/LethicsLogo";
 import { Pending } from "@/components/ui/pending";
 import { toast } from "sonner";
@@ -55,16 +55,6 @@ export default function RegistroPage() {
     }
   };
 
-  const handleGoogleRegistro = () => {
-    if (!esModoMock) {
-      toast.info(
-        "El registro con Google aún no está habilitado. Completa el formulario con tu correo electrónico."
-      );
-      return;
-    }
-    router.push("/dashboard");
-  };
-
   return (
     <div className="relative min-h-screen bg-[#FFF5EC] px-4 py-8 md:px-10 flex items-center justify-center">
       <Link
@@ -93,28 +83,6 @@ export default function RegistroPage() {
 
         <div className="lg:col-span-6 w-full max-w-[520px] mx-auto space-y-5">
           <h1 className="type-h1 text-[#3E4B8F] text-center">Regístrate a Lethics</h1>
-
-          <div className="space-y-3">
-            <button
-              type="button"
-              onClick={handleGoogleRegistro}
-              className="type-btn flex min-h-[52px] w-full items-center justify-center gap-3 rounded-full border border-[#767676] bg-white px-6 text-[#3D3D3D] hover:bg-gray-50 transition-colors cursor-pointer"
-            >
-              <span
-                aria-hidden="true"
-                className="flex h-7 w-7 items-center justify-center rounded-full border border-dashed border-[#767676] text-xs font-bold text-[#3E4B8F]"
-              >
-                G
-              </span>
-              <span>Regístrate con Google</span>
-            </button>
-
-            <div className="flex items-center gap-4">
-              <div className="h-[1px] flex-1 bg-[#B2B2B2]" />
-              <span className="type-small font-semibold text-[#595959]">O</span>
-              <div className="h-[1px] flex-1 bg-[#B2B2B2]" />
-            </div>
-          </div>
 
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
             {errorServidor && (
