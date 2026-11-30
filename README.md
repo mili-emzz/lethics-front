@@ -7,7 +7,8 @@ El curso está organizado en 5 módulos secuenciales. En cada módulo recorres l
 ## Despliegue
 
 - **Aplicación en producción:** `[Pendiente: agregar aquí el link del despliegue]`
-- **Entorno local (desarrollo):** `http://localhost:3001` (con proxy `/api/v1/*` hacia el backend en `http://localhost:3000`)
+- **API desplegada (demo):** `https://54-208-149-235.sslip.io/api/v1` (Swagger: `https://54-208-149-235.sslip.io/docs`)
+- **Entorno local (desarrollo):** `http://localhost:3001` (con proxy `/api/v1/*` en Next.js hacia `https://54-208-149-235.sslip.io/api/v1/*` mediante `BACKEND_URL`)
 
 ## Stack tecnológico
 
