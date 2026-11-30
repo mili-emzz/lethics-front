@@ -17,6 +17,7 @@ export default function ExamenFinalPage() {
   const [examen, setExamen] = useState<ExamenFinal | null>(null);
   const [historialExamen, setHistorialExamen] = useState<IntentoExamenFinal[]>([]);
   const [cargandoInicial, setCargandoInicial] = useState(true);
+  const [errorCarga, setErrorCarga] = useState<string | null>(null);
 
   const [respuestas, setRespuestas] = useState<Record<string, string>>({});
   const [solicitudId, setSolicitudId] = useState<string>(() => generarSolicitudId());
@@ -31,9 +32,15 @@ export default function ExamenFinalPage() {
     async function cargar() {
       if (!usuario) return;
       setCargandoInicial(true);
+      setErrorCarga(null);
       try {
         const [ex, hist] = await Promise.all([
-          cierreService.obtenerExamenFinal().catch(() => null),
+          cierreService.obtenerExamenFinal().catch((err: unknown) => {
+            setErrorCarga(
+              err instanceof Error ? err.message : "No fue posible consultar el examen final."
+            );
+            return null;
+          }),
           cierreService.obtenerHistorialExamenFinal(usuario.id).catch(() => [])
         ]);
         if (!activo) return;
@@ -112,6 +119,9 @@ export default function ExamenFinalPage() {
               ? "Has agotado los 3 intentos del Examen Final"
               : "Examen Final no disponible"}
           </h1>
+          {errorCarga && !cuposAgotados && (
+            <p className="type-body text-[#C83E00] max-w-md mx-auto">{errorCarga}</p>
+          )}
           {mejorIntento && (
             <p className="type-body text-[#3D3D3D]">
               Mejor calificación registrada: <strong>{mejorIntento.calificacion}%</strong> (

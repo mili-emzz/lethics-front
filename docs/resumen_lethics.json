@@ -83,7 +83,7 @@
   },
   "ultima_implementacion": {
     "fecha_actualizacion": "2026-11-29",
-    "estado_actual": "Conexión integral al backend real implementada en rama feature/conexion-backend sobre /api/v1 con rewrites en puerto 3001, JWT en memoria single-flight, 50 lecciones estructuradas, simuladores con IA sanitizada, evaluaciones y entregas PDF/DOCX.",
+    "estado_actual": "Integración con backend /api/v1 verificada E2E en Chrome (registro, Mailpit, refresh single-flight, reset por token, 5 módulos / 50 lecciones al 100%, flashcards, simuladores, cuestionarios M1-M5 al 100%, historial y entrega de proyecto PDF 201).",
     "implementado_hasta_ahora": [
       "Creación de la rama de trabajo implementacion-vistas y posteriormente feature/conexion-backend",
       "Tipos de dominio completos en TypeScript estricto en src/types/ (sin 'any')",
@@ -100,6 +100,6 @@
       "Integración de componentes shadcn/Radix en src/components/ui/ (pending.tsx, button.tsx, label.tsx, switch.tsx e Input.tsx)",
       "Espacios en blanco limpios reservados para todas las ilustraciones e imágenes sin modificar public/"
     ],
-    "siguiente_paso_pendiente": "Cargar el contenido semilla de cursos/módulos/lecciones/evaluaciones en MongoDB del backend para completar las Fases 2 a 5 del plan de pruebas (lecciones, flashcards, simuladores IA, cuestionarios, proyecto y examen final) e integrar imágenes finales."
+    "siguiente_paso_pendiente": "Revisar en el repositorio del backend el verificador de lectura de archivos en Windows (PROJECT_FILES_LOCAL_DIR) que devuelve 503 en descarga de entrega y elegibilidad de examen final, e integrar imágenes finales provistas por la usuaria."
   }
 }
