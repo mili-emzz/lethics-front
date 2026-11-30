@@ -74,7 +74,7 @@
   "decisiones_tomadas": {
     "metodologia_verificacion": "Arquitectura validada aplicando Self-Consistency y CoVe contra requerimientosLethics.md y Next.js 16.",
     "desacoplamiento_backend": "Arquitectura por contratos en src/services/contracts/ con implementación real API REST en src/services/api/, punto único en src/services/index.ts y respaldo mock seleccionable por NEXT_PUBLIC_API_MODE.",
-    "topologia_desarrollo": "Frontend en puerto 3001 con rewrites de Next.js 16 (/api/v1/:path* hacia BACKEND_URL en puerto 3000) para preservar mismo origen, cookie HttpOnly lethics_refresh (SameSite=Strict) y accessToken exclusivamente en memoria con rotación single-flight entre pestañas.",
+    "topologia_desarrollo": "Frontend en puerto 3001 con rewrites de Next.js 16 (/api/v1/:path* hacia BACKEND_URL en https://54-208-149-235.sslip.io con proxyTimeout de 60s) para preservar mismo origen, cookie HttpOnly lethics_refresh (SameSite=Strict, Secure) y accessToken exclusivamente en memoria con rotación single-flight entre pestañas.",
     "aislamiento_reglas": "Reglas de negocio puras (RN-01 a RN-07) implementadas en src/lib/rules/.",
     "diseno_figma": {
       "fileKey": "bu0YqNIbyAIZb3OY7jbAYY",
@@ -83,7 +83,7 @@
   },
   "ultima_implementacion": {
     "fecha_actualizacion": "2026-11-29",
-    "estado_actual": "Integración con backend /api/v1 verificada E2E en Chrome (registro, Mailpit, refresh single-flight, reset por token, 5 módulos / 50 lecciones al 100%, flashcards, simuladores, cuestionarios M1-M5 al 100%, historial y entrega de proyecto PDF 201).",
+    "estado_actual": "Proxy de Next.js conectado a la API desplegada en https://54-208-149-235.sslip.io/api/v1 (salud verificada 200 OK), sección Nosotros con 3 tarjetas y morph suave, descarga de Manual de Usuario en PDF y páginas legales publicadas.",
     "implementado_hasta_ahora": [
       "Creación de la rama de trabajo implementacion-vistas y posteriormente feature/conexion-backend",
       "Tipos de dominio completos en TypeScript estricto en src/types/ (sin 'any')",
@@ -91,7 +91,7 @@
       "Reglas de negocio puras en src/lib/rules/ (RN-01 a RN-07, cooldown de reenvío de 60s y límites de 3 intentos/entregas)",
       "Esquemas de validación Zod en src/lib/validations/ (política oficial de PDF/DOCX hasta 10 MB y lista blanca de dominios HTTPS)",
       "Cliente HTTP y servicios reales en src/services/api/ con accessToken solo en memoria, coordinación single-flight entre pestañas (Web Locks + BroadcastChannel), reintentos idempotentes con solicitudId y sanitización XSS de salidas de IA",
-      "Configuración de puerto 3001 y rewrites /api/v1/:path* en next.config.ts hacia http://localhost:3000, además de .env.example sin secretos",
+      "Configuración de puerto 3001 y rewrites /api/v1/:path* en next.config.ts hacia https://54-208-149-235.sslip.io (con proxyTimeout de 60s), además de .env.example sin secretos",
       "Adaptación de AppContext, PlataformaGuard (RN-01) y todas las vistas (auth con reset por token, 50 lecciones por bloques estructurados con autoguardado y respaldo local, flashcards, simuladores con resiliencia ante fallas de IA, cuestionarios, proyecto final multipart y examen final)",
       "Inspección directa con Figma MCP (get_metadata y get_design_context) de todas las vistas de escritorio y móviles",
       "Plantilla única de Navbar reutilizable (src/components/layout/Navbar.tsx) con variantes publica y plataforma, altura uniforme (64px móvil / 84px escritorio), enlaces y botones en 16px (.type-nav), menú móvil accesible y enlace de salto al contenido (WCAG 2.4.1)",
@@ -99,9 +99,9 @@
       "Cumplimiento WCAG 2.1 AA en todas las vistas y respeto global a prefers-reduced-motion",
       "Integración de componentes shadcn/Radix en src/components/ui/ (pending.tsx, button.tsx, label.tsx, switch.tsx e Input.tsx)",
       "Espacios en blanco limpios reservados para todas las ilustraciones e imágenes sin modificar public/",
-      "Páginas públicas /aviso-de-privacidad y /terminos-y-condiciones renderizadas desde src/content/legal/*.md con parser puro (src/lib/utils/documentoLegal.ts), enlazadas desde el nuevo FooterPublico de la landing",
-      "Sección Nosotros en la landing (SeccionNosotros.tsx) con presentación de Lethics y tarjetas plantilla del equipo (nombre y rol pendientes de llenar en el arreglo INTEGRANTES)"
+      "Páginas públicas /aviso-de-privacidad y /terminos-y-condiciones renderizadas desde src/content/legal/*.md con correo de soporte unificado (lethics.soporte@gmail.com) y enlazadas desde FooterPublico",
+      "Sección Nosotros en la landing (SeccionNosotros.tsx y TarjetaIntegrante.tsx) con 3 tarjetas amplias, transición suave con morphicons (user a sparkles) y botón de descarga del Manual de Usuario en PDF en /manual"
     ],
-    "siguiente_paso_pendiente": "Llenar nombres y roles del equipo en SeccionNosotros y unificar el correo de soporte entre el aviso (lethics.soporte@) y los términos (lethics-soporte@). Además: Revisar en el repositorio del backend el verificador de lectura de archivos en Windows (PROJECT_FILES_LOCAL_DIR) que devuelve 503 en descarga de entrega y elegibilidad de examen final, e integrar imágenes finales provistas por la usuaria."
+    "siguiente_paso_pendiente": "Completar nombres y roles de los 3 integrantes en SeccionNosotros.tsx, desplegar el frontend y compartir el dominio HTTPS exacto (sin barra final) con el equipo de backend para actualizar AUTH_BROWSER_ORIGIN."
   }
 }
