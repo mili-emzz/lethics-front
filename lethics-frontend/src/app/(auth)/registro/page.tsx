@@ -8,6 +8,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { RegistroCompletoSchema, RegistroCompletoFormData } from "@/lib/validations";
 import { authService } from "@/services";
+import { CampoFechaNacimiento } from "@/components/auth/CampoFechaNacimiento";
 import { LethicsLogo } from "@/components/layout/LethicsLogo";
 import { Pending } from "@/components/ui/pending";
 import { toast } from "sonner";
@@ -17,10 +18,10 @@ export default function RegistroPage() {
   const router = useRouter();
   const [cargando, setCargando] = useState(false);
   const [errorServidor, setErrorServidor] = useState<string | null>(null);
-  const [fechaNacimiento, setFechaNacimiento] = useState("");
 
   const {
     register,
+    setValue,
     handleSubmit,
     formState: { errors }
   } = useForm<RegistroCompletoFormData>({
@@ -28,6 +29,9 @@ export default function RegistroPage() {
     defaultValues: {
       nombreCompleto: "",
       correo: "",
+      diaNacimiento: "",
+      mesNacimiento: "",
+      anioNacimiento: "",
       contrasena: "",
       confirmarContrasena: "",
       rol: "estudiante"
@@ -131,19 +135,12 @@ export default function RegistroPage() {
               )}
             </div>
 
-            <div className="space-y-1">
-              <label htmlFor="reg-fecha" className="type-label block text-[#1E1E1E]">
-                Fecha de nacimiento
-              </label>
-              <input
-                id="reg-fecha"
-                type="text"
-                value={fechaNacimiento}
-                onChange={(e) => setFechaNacimiento(e.target.value)}
-                placeholder="DD / MM / AAAA"
-                className="type-body min-h-[50px] w-full rounded-full border border-[#767676] bg-white px-6 text-[#1E1E1E] placeholder:text-[#595959]"
-              />
-            </div>
+            <CampoFechaNacimiento
+              register={register}
+              setValue={setValue}
+              errors={errors}
+              disabled={cargando}
+            />
 
             <div className="space-y-1">
               <label htmlFor="reg-pass" className="type-label block text-[#1E1E1E]">

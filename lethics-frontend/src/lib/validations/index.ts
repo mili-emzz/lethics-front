@@ -46,6 +46,139 @@ export const RegistroPaso3Schema = z
     path: ["confirmarContrasena"]
   });
 
+export const EDAD_MINIMA_REGISTRO = 17;
+export const EDAD_MAXIMA_REGISTRO = 120;
+export const ANIO_MINIMO_NACIMIENTO = 1900;
+
+export interface ResultadoValidacionFecha {
+  valida: boolean;
+  campo?: "diaNacimiento" | "mesNacimiento" | "anioNacimiento";
+  motivo?: string;
+}
+
+export function formatearFechaNacimientoISO(
+  dia: string,
+  mes: string,
+  anio: string
+): string {
+  const d = dia.trim().padStart(2, "0");
+  const m = mes.trim().padStart(2, "0");
+  const a = anio.trim();
+  return `${a}-${m}-${d}`;
+}
+
+export function validarFechaNacimientoPartes(
+  dia: string,
+  mes: string,
+  anio: string,
+  hoy: Date = new Date()
+): ResultadoValidacionFecha {
+  const diaLimpio = dia.trim();
+  const mesLimpio = mes.trim();
+  const anioLimpio = anio.trim();
+
+  if (!diaLimpio && !mesLimpio && !anioLimpio) {
+    return {
+      valida: false,
+      campo: "diaNacimiento",
+      motivo: "Ingresa tu fecha de nacimiento (DD / MM / AAAA)."
+    };
+  }
+
+  if (!diaLimpio) {
+    return { valida: false, campo: "diaNacimiento", motivo: "Ingresa el día de nacimiento." };
+  }
+  if (!mesLimpio) {
+    return { valida: false, campo: "mesNacimiento", motivo: "Ingresa el mes de nacimiento." };
+  }
+  if (!anioLimpio) {
+    return { valida: false, campo: "anioNacimiento", motivo: "Ingresa el año de nacimiento." };
+  }
+
+  if (!/^\d{1,2}$/.test(diaLimpio)) {
+    return { valida: false, campo: "diaNacimiento", motivo: "El día debe contener solo números." };
+  }
+  if (!/^\d{1,2}$/.test(mesLimpio)) {
+    return { valida: false, campo: "mesNacimiento", motivo: "El mes debe contener solo números." };
+  }
+  if (!/^\d{4}$/.test(anioLimpio)) {
+    return {
+      valida: false,
+      campo: "anioNacimiento",
+      motivo: "El año debe tener exactamente 4 dígitos (ej. 2004)."
+    };
+  }
+
+  const diaNum = Number(diaLimpio);
+  const mesNum = Number(mesLimpio);
+  const anioNum = Number(anioLimpio);
+  const anioActual = hoy.getFullYear();
+
+  if (mesNum < 1 || mesNum > 12) {
+    return { valida: false, campo: "mesNacimiento", motivo: "El mes debe estar entre 01 y 12." };
+  }
+
+  if (diaNum < 1 || diaNum > 31) {
+    return { valida: false, campo: "diaNacimiento", motivo: "El día debe estar entre 01 y 31." };
+  }
+
+  if (anioNum < ANIO_MINIMO_NACIMIENTO || anioNum > anioActual) {
+    return {
+      valida: false,
+      campo: "anioNacimiento",
+      motivo: `El año debe estar entre ${ANIO_MINIMO_NACIMIENTO} y ${anioActual}.`
+    };
+  }
+
+  const fechaCalendario = new Date(Date.UTC(anioNum, mesNum - 1, diaNum));
+  const fechaReal =
+    fechaCalendario.getUTCFullYear() === anioNum &&
+    fechaCalendario.getUTCMonth() === mesNum - 1 &&
+    fechaCalendario.getUTCDate() === diaNum;
+
+  if (!fechaReal) {
+    return {
+      valida: false,
+      campo: "diaNacimiento",
+      motivo: "La fecha ingresada no existe en el calendario. Verifica el día y el mes."
+    };
+  }
+
+  const hoySinHora = new Date(Date.UTC(hoy.getFullYear(), hoy.getMonth(), hoy.getDate()));
+  if (fechaCalendario > hoySinHora) {
+    return {
+      valida: false,
+      campo: "anioNacimiento",
+      motivo: "La fecha de nacimiento no puede ser futura."
+    };
+  }
+
+  let edad = hoy.getFullYear() - anioNum;
+  const mesActual = hoy.getMonth() + 1;
+  const diaActual = hoy.getDate();
+  if (mesActual < mesNum || (mesActual === mesNum && diaActual < diaNum)) {
+    edad -= 1;
+  }
+
+  if (edad < EDAD_MINIMA_REGISTRO) {
+    return {
+      valida: false,
+      campo: "anioNacimiento",
+      motivo: `Debes tener al menos ${EDAD_MINIMA_REGISTRO} años para registrarte en Lethics.`
+    };
+  }
+
+  if (edad > EDAD_MAXIMA_REGISTRO) {
+    return {
+      valida: false,
+      campo: "anioNacimiento",
+      motivo: "Ingresa una fecha de nacimiento válida."
+    };
+  }
+
+  return { valida: true };
+}
+
 export const RegistroCompletoSchema = z
   .object({
     nombreCompleto: z
@@ -59,6 +192,9 @@ export const RegistroCompletoSchema = z
       .min(1, "El correo electrónico es requerido.")
       .max(254, "El correo no puede exceder 254 caracteres.")
       .email("Ingresa un correo electrónico válido."),
+    diaNacimiento: z.string(),
+    mesNacimiento: z.string(),
+    anioNacimiento: z.string(),
     contrasena: z
       .string()
       .min(8, "La contraseña debe tener al menos 8 caracteres.")
@@ -68,9 +204,27 @@ export const RegistroCompletoSchema = z
     confirmarContrasena: z.string().min(1, "Confirma tu contraseña."),
     rol: z.enum(["estudiante", "profesionista", "casual"]).optional()
   })
-  .refine((data) => data.contrasena === data.confirmarContrasena, {
-    message: "Las contraseñas no coinciden.",
-    path: ["confirmarContrasena"]
+  .superRefine((data, ctx) => {
+    const resultadoFecha = validarFechaNacimientoPartes(
+      data.diaNacimiento,
+      data.mesNacimiento,
+      data.anioNacimiento
+    );
+    if (!resultadoFecha.valida) {
+      ctx.addIssue({
+        code: "custom",
+        message: resultadoFecha.motivo || "Ingresa una fecha de nacimiento válida.",
+        path: [resultadoFecha.campo || "diaNacimiento"]
+      });
+    }
+
+    if (data.contrasena !== data.confirmarContrasena) {
+      ctx.addIssue({
+        code: "custom",
+        message: "Las contraseñas no coinciden.",
+        path: ["confirmarContrasena"]
+      });
+    }
   });
 
 export type RegistroCompletoFormData = z.infer<typeof RegistroCompletoSchema>;
