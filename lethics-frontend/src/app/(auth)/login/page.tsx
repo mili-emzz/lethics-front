@@ -51,23 +51,6 @@ function ContenidoLogin() {
     }
   };
 
-  const handleGoogleLogin = async () => {
-    if (!esModoMock) {
-      toast.info(
-        "El inicio de sesión con Google aún no está habilitado. Ingresa con tu correo y contraseña."
-      );
-      return;
-    }
-    setCargando(true);
-    try {
-      await iniciarSesionUsuario("alex.rivas@lethics.edu", "Password123");
-      toast.success("Sesión iniciada con Google.");
-      router.push("/dashboard");
-    } finally {
-      setCargando(false);
-    }
-  };
-
   return (
     <main
       id="contenido-principal"
@@ -87,29 +70,6 @@ function ContenidoLogin() {
 
       <div className="lg:col-span-6 w-full max-w-[520px] mx-auto space-y-7">
         <h1 className="type-h1 text-[#3E4B8F] text-center">Inicia sesión</h1>
-
-        <div className="space-y-4">
-          <button
-            type="button"
-            onClick={handleGoogleLogin}
-            disabled={cargando}
-            className="type-btn flex min-h-[52px] w-full items-center justify-center gap-3 rounded-full border border-[#767676] bg-white px-6 text-[#3D3D3D] hover:bg-gray-50 transition-colors cursor-pointer"
-          >
-            <span
-              aria-hidden="true"
-              className="flex h-7 w-7 items-center justify-center rounded-full border border-dashed border-[#767676] text-xs font-bold text-[#3E4B8F]"
-            >
-              G
-            </span>
-            <span>Ingresa con Google</span>
-          </button>
-
-          <div className="flex items-center gap-4">
-            <div className="h-[1px] flex-1 bg-[#B2B2B2]" />
-            <span className="type-small font-semibold text-[#595959]">O</span>
-            <div className="h-[1px] flex-1 bg-[#B2B2B2]" />
-          </div>
-        </div>
 
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
           {errorServidor && (
