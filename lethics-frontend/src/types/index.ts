@@ -1,5 +1,7 @@
 export type RolUsuario = "estudiante" | "profesionista" | "casual" | "administrador";
 
+export type TamanoLetra = "pequeno" | "normal" | "grande" | "extra";
+
 export interface Usuario {
   id: string;
   nombreCompleto: string;

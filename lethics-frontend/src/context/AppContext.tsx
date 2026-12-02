@@ -1,8 +1,15 @@
 "use client";
 
 import React, { createContext, useContext, useState, useEffect, useCallback } from "react";
-import { Usuario, Modulo, ProgresoGlobal } from "@/types";
+import { Usuario, Modulo, ProgresoGlobal, TamanoLetra } from "@/types";
 import { authService, modulosService, progresoService } from "@/services";
+
+const CLAVE_TAMANO_LETRA = "lethics_tamano_letra";
+const TAMANOS_VALIDOS: readonly TamanoLetra[] = ["pequeno", "normal", "grande", "extra"];
+
+function esTamanoLetraValido(valor: string | null): valor is TamanoLetra {
+  return valor !== null && (TAMANOS_VALIDOS as readonly string[]).includes(valor);
+}
 
 interface AppContextType {
   usuario: Usuario | null;
@@ -10,6 +17,8 @@ interface AppContextType {
   progreso: ProgresoGlobal;
   cargando: boolean;
   errorCurso: string | null;
+  tamanoLetra: TamanoLetra;
+  cambiarTamanoLetra: (nuevo: TamanoLetra) => void;
   recargarProgreso: () => Promise<void>;
   iniciarSesionUsuario: (correo: string, contrasena: string) => Promise<Usuario>;
   cerrarSesionUsuario: () => Promise<void>;
@@ -36,6 +45,35 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [progreso, setProgreso] = useState<ProgresoGlobal>(PROGRESO_DEFECTO);
   const [cargando, setCargando] = useState(true);
   const [errorCurso, setErrorCurso] = useState<string | null>(null);
+  const [tamanoLetra, setTamanoLetra] = useState<TamanoLetra>(() => {
+    if (typeof window === "undefined") return "normal";
+    try {
+      const guardado = window.localStorage.getItem(CLAVE_TAMANO_LETRA);
+      return esTamanoLetraValido(guardado) ? guardado : "normal";
+    } catch {
+      return "normal";
+    }
+  });
+
+  useEffect(() => {
+    if (typeof document !== "undefined") {
+      document.documentElement.dataset.tamanoLetra = tamanoLetra;
+    }
+  }, [tamanoLetra]);
+
+  const cambiarTamanoLetra = useCallback((nuevo: TamanoLetra) => {
+    setTamanoLetra(nuevo);
+    if (typeof document !== "undefined") {
+      document.documentElement.dataset.tamanoLetra = nuevo;
+    }
+    if (typeof window !== "undefined") {
+      try {
+        window.localStorage.setItem(CLAVE_TAMANO_LETRA, nuevo);
+      } catch {
+        // Ignorar si el almacenamiento local está restringido
+      }
+    }
+  }, []);
 
   const cargarDatosAutenticados = useCallback(async (u: Usuario | null) => {
     if (!u) {
@@ -172,6 +210,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         progreso,
         cargando,
         errorCurso,
+        tamanoLetra,
+        cambiarTamanoLetra,
         recargarProgreso,
         iniciarSesionUsuario,
         cerrarSesionUsuario,

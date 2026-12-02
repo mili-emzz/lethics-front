@@ -37,8 +37,16 @@ export default function RootLayout({
   return (
     <html
       lang="es"
+      suppressHydrationWarning
       className={`${inter.variable} ${plusJakarta.variable} h-full antialiased`}
     >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem("lethics_tamano_letra");if(t==="pequeno"||t==="normal"||t==="grande"||t==="extra"){document.documentElement.dataset.tamanoLetra=t;}}catch(e){}})();`
+          }}
+        />
+      </head>
       <body className="min-h-full flex flex-col bg-[#FFF5EC] text-[#1E1E1E] font-display antialiased selection:bg-[#FFECC2] selection:text-[#1E1E1E]">
         <AppProvider>
           <Suspense

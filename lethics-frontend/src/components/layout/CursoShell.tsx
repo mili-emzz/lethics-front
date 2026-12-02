@@ -106,7 +106,7 @@ export function CursoShell({
                 key={item.href}
                 href={item.href}
                 title={item.label}
-                className={`flex flex-1 flex-col items-center justify-center gap-0.5 rounded-xl py-2 text-[11px] font-bold transition-colors ${
+                className={`flex flex-1 flex-col items-center justify-center gap-0.5 rounded-xl py-2 text-[calc(0.6875rem*var(--escala-letra,1))] font-bold transition-colors ${
                   activo ? "bg-[#3E4B8F] text-white" : "text-[#3E4B8F]"
                 }`}
               >

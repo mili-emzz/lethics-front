@@ -48,7 +48,7 @@ export function Navbar({ variant }: NavbarProps) {
         Saltar al contenido principal
       </a>
 
-      <div className="mx-auto flex h-16 md:h-[84px] max-w-[1601px] items-center justify-between gap-4 rounded-full border border-black/40 bg-white px-4 sm:px-6 md:px-10 shadow-[0_4px_4px_#FFEBC2]">
+      <div className="mx-auto flex min-h-16 md:min-h-[84px] py-2 max-w-[1601px] items-center justify-between gap-4 rounded-full border border-black/40 bg-white px-4 sm:px-6 md:px-10 shadow-[0_4px_4px_#FFEBC2]">
         <LethicsLogo href={esPublica ? "/" : "/dashboard"} size="md" />
 
         {esPublica ? (
