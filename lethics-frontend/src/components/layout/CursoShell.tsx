@@ -126,9 +126,9 @@ export function CursoShell({
                 type="button"
                 onClick={irAnterior}
                 aria-label="Paso anterior"
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#FFB006] text-white shadow-xs hover:brightness-95 transition cursor-pointer"
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#FFB006] text-[#1E1E1E] shadow-xs hover:brightness-95 transition cursor-pointer"
               >
-                <ChevronLeft className="h-5 w-5 stroke-[3]" />
+                <ChevronLeft className="h-5 w-5 stroke-[3]" aria-hidden="true" />
               </button>
 
               <div className="flex flex-1 items-center justify-between max-w-4xl mx-auto">
@@ -158,9 +158,9 @@ export function CursoShell({
                 onClick={irSiguiente}
                 disabled={pasoActivo >= 4 && !onSiguiente}
                 aria-label="Siguiente paso"
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#FFB006] text-white shadow-xs hover:brightness-95 transition disabled:opacity-40 cursor-pointer"
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#FFB006] text-[#1E1E1E] shadow-xs hover:brightness-95 transition disabled:opacity-40 cursor-pointer"
               >
-                <ChevronRight className="h-5 w-5 stroke-[3]" />
+                <ChevronRight className="h-5 w-5 stroke-[3]" aria-hidden="true" />
               </button>
             </div>
           )}

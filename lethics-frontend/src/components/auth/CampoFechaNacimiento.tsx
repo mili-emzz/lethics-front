@@ -121,7 +121,7 @@ export function CampoFechaNacimiento({
   const anioReg = register("anioNacimiento");
 
   const claseBaseInput =
-    "type-body min-h-[50px] w-full rounded-full border bg-white px-3 text-center text-[#1E1E1E] placeholder:text-[#595959] focus:outline-none focus:ring-2 focus:ring-[#3E4B8F]/30 disabled:opacity-60";
+    "type-body min-h-[50px] w-full rounded-full border bg-white px-3 text-center text-[#1E1E1E] placeholder:text-[#595959] disabled:opacity-60";
 
   return (
     <fieldset className="space-y-1 border-0 p-0 m-0">
@@ -168,7 +168,7 @@ export function CampoFechaNacimiento({
             aria-describedby={tieneError ? errorId : undefined}
             disabled={disabled}
             defaultValue=""
-            className={`type-body min-h-[50px] w-full appearance-none rounded-full border bg-white pl-4 pr-9 text-[#1E1E1E] has-[option:checked[value=""]]:text-[#595959] focus:outline-none focus:ring-2 focus:ring-[#3E4B8F]/30 disabled:opacity-60 cursor-pointer ${
+            className={`type-body min-h-[50px] w-full appearance-none rounded-full border bg-white pl-4 pr-9 text-[#1E1E1E] has-[option:checked[value=""]]:text-[#595959] disabled:opacity-60 cursor-pointer ${
               errors.mesNacimiento ? "border-[#C83E00]" : "border-[#767676]"
             }`}
             {...mesReg}

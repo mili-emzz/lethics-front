@@ -107,7 +107,8 @@
       "Validación de fecha de nacimiento en /registro con 3 inputs numéricos separados (DD / MM / AAAA), auto-avance, soporte de pegado, validación de calendario real/bisiestos y edad mínima de 17 años en frontend (manteniendo el payload estricto del OpenAPI)",
       "Integración de las 3 ilustraciones (card-1-landing.png, card-2-landing.png y card-3-landing.png) en las tarjetas de la sección Desarrolla con consciencia en la landing page",
       "Actualización del campo de mes en CampoFechaNacimiento.tsx a un selector con nombres de mes (Enero a Diciembre) manteniendo la validación de edad mínima de 17 años y calendario real",
-      "Indicador en tiempo real de requisitos de contraseña (IndicadorRequisitosContrasena.tsx) y validación progresiva onTouched/onChange en /registro y /recuperar-contrasena con aria-invalid y bordes de error"
+      "Indicador en tiempo real de requisitos de contraseña (IndicadorRequisitosContrasena.tsx) y validación progresiva onTouched/onChange en /registro y /recuperar-contrasena con aria-invalid y bordes de error",
+      "Corrección de contraste AA, tamaño táctil (44px) y aria-hidden en botones del stepper de CursoShell.tsx, y restauración de foco visible sólido en CampoFechaNacimiento.tsx"
     ],
     "siguiente_paso_pendiente": "Completar nombres y roles de los 3 integrantes en SeccionNosotros.tsx, desplegar el frontend y compartir el dominio HTTPS exacto (sin barra final) con el equipo de backend para actualizar AUTH_BROWSER_ORIGIN."
   }
