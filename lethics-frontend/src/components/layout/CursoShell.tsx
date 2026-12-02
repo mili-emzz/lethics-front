@@ -87,7 +87,7 @@ export function CursoShell({
                     : "text-[#3E4B8F]/70 hover:bg-[#FFF5EC] hover:text-[#3E4B8F]"
                 }`}
               >
-                <Icono className="h-6 w-6" />
+                <Icono className="h-6 w-6" aria-hidden="true" />
               </Link>
             );
           })}
@@ -110,7 +110,7 @@ export function CursoShell({
                   activo ? "bg-[#3E4B8F] text-white" : "text-[#3E4B8F]"
                 }`}
               >
-                <Icono className="h-4 w-4" />
+                <Icono className="h-4 w-4" aria-hidden="true" />
                 <span className="truncate">{item.label}</span>
               </Link>
             );

@@ -358,7 +358,7 @@ export default function SimuladorPage({
         <div className="lg:col-span-5 flex items-center justify-center">
           <Image
             src="/lumi-modulo.png"
-            alt="Lumi acompañando el caso práctico del simulador"
+            alt="Lumi, la luciérnaga de Lethics, sosteniendo una tableta de código y pensando sobre el dilema ético junto a íconos de escudo, corazón y engrane"
             width={504}
             height={362}
             className="w-full max-w-[460px] h-auto object-contain"

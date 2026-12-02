@@ -71,7 +71,7 @@ export default function DashboardPage() {
           <div className="flex flex-col items-center justify-center gap-6">
             <Image
               src="/imagen-computadora-dashboard.png"
-              alt="Ilustración del curso Introducción a la Ética de Software"
+              alt="Computadora portátil abierta mostrando líneas de código fuente, un globo con símbolo de programación y engranes alrededor"
               width={353}
               height={353}
               priority

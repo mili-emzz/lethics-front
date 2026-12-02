@@ -42,7 +42,7 @@ export default function LandingPage() {
             <div className="lg:col-span-5 flex items-center justify-center">
               <Image
                 src="/lumi-hero.png"
-                alt="Lumi, la mascota de Lethics, dando la bienvenida al curso"
+                alt="Lumi, la luciérnaga mascota de Lethics, leyendo un libro abierto de ética y leyes rodeada de fragmentos de código responsable"
                 width={904}
                 height={650}
                 priority
@@ -70,7 +70,7 @@ export default function LandingPage() {
                 <div className="flex h-52 md:h-60 w-full items-center justify-center overflow-hidden rounded-[21px] bg-white">
                   <Image
                     src="/card-1-landing.png"
-                    alt="Ilustración de una balanza ética equilibrando responsabilidad social y decisiones tecnológicas"
+                    alt="Balanza dorada sobre una ciudad equilibrando el bienestar global y social frente a intereses económicos y acuerdos"
                     width={400}
                     height={316}
                     className="h-full w-full object-contain transition-transform duration-200 group-hover:scale-[1.02] motion-reduce:group-hover:scale-100"
@@ -98,7 +98,7 @@ export default function LandingPage() {
                 <div className="flex h-52 md:h-60 w-full items-center justify-center overflow-hidden rounded-[21px] bg-white">
                   <Image
                     src="/card-2-landing.png"
-                    alt="Ilustración de una estudiante explorando libros abiertos sobre leyes y normativas"
+                    alt="Estudiante viajando sobre un gran libro abierto entre nubes y estrellas mientras explora leyes y normativas"
                     width={400}
                     height={316}
                     className="h-full w-full object-contain transition-transform duration-200 group-hover:scale-[1.02] motion-reduce:group-hover:scale-100"
@@ -126,7 +126,7 @@ export default function LandingPage() {
                 <div className="flex h-52 md:h-60 w-full items-center justify-center overflow-hidden rounded-[21px] bg-white">
                   <Image
                     src="/card-3-landing.png"
-                    alt="Ilustración de una laptop con código y métricas representando desarrollo de software responsable"
+                    alt="Computadora portátil abierta mostrando gráficas de barras, paneles de interfaz y etiquetas de código junto a engranes"
                     width={400}
                     height={316}
                     className="h-full w-full object-contain transition-transform duration-200 group-hover:scale-[1.02] motion-reduce:group-hover:scale-100"
@@ -195,7 +195,7 @@ export default function LandingPage() {
             <div className="lg:col-span-5 flex items-center justify-center">
               <Image
                 src="/lumi-hero-secundaria.png"
-                alt="Lumi acompañando el recorrido de aprendizaje"
+                alt="Lumi, la luciérnaga de Lethics, volando con un libro abierto de ética y señalando las actividades interactivas del curso"
                 width={705}
                 height={507}
                 className="w-full max-w-[500px] h-auto object-contain"

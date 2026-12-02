@@ -99,7 +99,7 @@ export default function RegistroPage() {
           <LethicsLogo href="/" size="lg" />
           <Image
             src="/lumi-registro.png"
-            alt="Lumi invitándote a crear tu cuenta en Lethics"
+            alt="Lumi, la luciérnaga mascota de Lethics, con los brazos abiertos junto a una pila de libros invitándote a registrarte"
             width={753}
             height={541}
             priority

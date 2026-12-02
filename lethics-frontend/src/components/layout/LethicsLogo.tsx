@@ -23,12 +23,11 @@ export function LethicsLogo({ href = "/", size = "md" }: LethicsLogoProps) {
   return (
     <Link
       href={href}
-      aria-label="Lethics, ir al inicio"
       className="inline-flex min-h-[44px] items-center gap-2.5 group select-none rounded-full pr-1"
     >
       <Image
         src="/logo-letics.png"
-        alt=""
+        alt="Logotipo circular de Lethics en tonos dorados y azul índigo"
         width={1024}
         height={1024}
         priority

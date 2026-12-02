@@ -70,7 +70,7 @@ export function Modal({
             className="rounded-full p-1.5 text-[#6C6C63] hover:bg-[#EAEAF1] hover:text-[#1E1E1E] transition-colors"
             aria-label="Cerrar modal"
           >
-            <X className="h-5 w-5" />
+            <X className="h-5 w-5" aria-hidden="true" />
           </button>
         </div>
         <div>{children}</div>

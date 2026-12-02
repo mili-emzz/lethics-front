@@ -62,7 +62,7 @@ function ContenidoLogin() {
         <LethicsLogo href="/" size="lg" />
         <Image
           src="/lumi-login.png"
-          alt="Lumi dándote la bienvenida al inicio de sesión"
+          alt="Lumi, la luciérnaga mascota de Lethics, volando y saludando con la mano para darte la bienvenida al inicio de sesión"
           width={742}
           height={534}
           priority

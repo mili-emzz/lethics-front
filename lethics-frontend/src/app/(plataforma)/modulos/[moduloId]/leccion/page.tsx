@@ -469,7 +469,7 @@ function ContenidoLeccion({ moduloId }: { moduloId: string }) {
         <div className="lg:col-span-4 flex items-center justify-center lg:sticky lg:top-8">
           <Image
             src="/lumi-modulo.png"
-            alt="Lumi acompañando la lectura de la lección"
+            alt="Lumi, la luciérnaga de Lethics, sosteniendo una tableta con llaves de código en postura reflexiva mientras acompaña la lectura de la lección"
             width={504}
             height={362}
             className="w-full max-w-[420px] h-auto object-contain"

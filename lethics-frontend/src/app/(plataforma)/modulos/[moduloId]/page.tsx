@@ -98,7 +98,7 @@ export default function ModuloInfoPage({
           <div className="lg:col-span-5 flex items-center justify-center">
             <Image
               src="/lumi-modulo.png"
-              alt="Lumi acompañando el estudio del módulo"
+              alt={`Lumi, la luciérnaga de Lethics, reflexionando con una tableta de código rodeada de símbolos de seguridad, empatía y tecnología en el módulo ${modulo.numero}`}
               width={504}
               height={362}
               className="w-full max-w-[440px] h-auto object-contain"
