@@ -39,6 +39,7 @@ function ContenidoVerificarCorreo() {
   const {
     register,
     handleSubmit,
+    reset,
     formState: { errors }
   } = useForm<VerificarCorreoFormData>({
     resolver: zodResolver(VerificarCorreoSchema),
@@ -55,6 +56,7 @@ function ContenidoVerificarCorreo() {
       return;
     }
     setCargando(true);
+    reset({ codigo: "" });
     try {
       await authService.verificarCodigoCorreo(correoParam, data.codigo);
       if (esModoMock) {

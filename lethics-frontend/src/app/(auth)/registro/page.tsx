@@ -25,6 +25,7 @@ export default function RegistroPage() {
     control,
     setValue,
     handleSubmit,
+    reset,
     formState: { errors }
   } = useForm<RegistroCompletoFormData>({
     resolver: zodResolver(RegistroCompletoSchema),
@@ -52,6 +53,16 @@ export default function RegistroPage() {
   const onSubmit = async (data: RegistroCompletoFormData) => {
     setCargando(true);
     setErrorServidor(null);
+    reset({
+      nombreCompleto: "",
+      correo: "",
+      diaNacimiento: "",
+      mesNacimiento: "",
+      anioNacimiento: "",
+      contrasena: "",
+      confirmarContrasena: "",
+      rol: "estudiante"
+    });
     try {
       await authService.registrarse({
         nombreCompleto: data.nombreCompleto,

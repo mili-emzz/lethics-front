@@ -26,6 +26,7 @@ function ContenidoLogin() {
   const {
     register,
     handleSubmit,
+    reset,
     formState: { errors }
   } = useForm<LoginFormData>({
     resolver: zodResolver(LoginSchema),
@@ -38,6 +39,7 @@ function ContenidoLogin() {
   const onSubmit = async (data: LoginFormData) => {
     setCargando(true);
     setErrorServidor(null);
+    reset({ correo: "", contrasena: "" });
     try {
       await iniciarSesionUsuario(data.correo, data.contrasena);
       toast.success("¡Bienvenido de vuelta a Lethics!");
