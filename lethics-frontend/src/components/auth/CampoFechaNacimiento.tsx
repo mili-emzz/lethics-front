@@ -2,9 +2,25 @@
 
 import React, { useRef } from "react";
 import { FieldErrors, UseFormRegister, UseFormSetValue } from "react-hook-form";
+import { ChevronDown } from "lucide-react";
 import { RegistroCompletoFormData } from "@/lib/validations";
 
 type CampoParteFecha = "diaNacimiento" | "mesNacimiento" | "anioNacimiento";
+
+const MESES_NACIMIENTO = [
+  { valor: "01", nombre: "Enero" },
+  { valor: "02", nombre: "Febrero" },
+  { valor: "03", nombre: "Marzo" },
+  { valor: "04", nombre: "Abril" },
+  { valor: "05", nombre: "Mayo" },
+  { valor: "06", nombre: "Junio" },
+  { valor: "07", nombre: "Julio" },
+  { valor: "08", nombre: "Agosto" },
+  { valor: "09", nombre: "Septiembre" },
+  { valor: "10", nombre: "Octubre" },
+  { valor: "11", nombre: "Noviembre" },
+  { valor: "12", nombre: "Diciembre" }
+] as const;
 
 interface CampoFechaNacimientoProps {
   register: UseFormRegister<RegistroCompletoFormData>;
@@ -20,7 +36,7 @@ export function CampoFechaNacimiento({
   disabled = false
 }: CampoFechaNacimientoProps) {
   const diaInputRef = useRef<HTMLInputElement | null>(null);
-  const mesInputRef = useRef<HTMLInputElement | null>(null);
+  const mesSelectRef = useRef<HTMLSelectElement | null>(null);
   const anioInputRef = useRef<HTMLInputElement | null>(null);
 
   const errorFecha =
@@ -35,7 +51,7 @@ export function CampoFechaNacimiento({
     campo: CampoParteFecha,
     valorBruto: string,
     maxLen: number,
-    siguienteRef?: React.RefObject<HTMLInputElement | null>
+    siguienteRef?: React.RefObject<HTMLInputElement | HTMLSelectElement | null>
   ) => {
     const soloDigitos = valorBruto.replace(/\D/g, "").slice(0, maxLen);
     setValue(campo, soloDigitos, {
@@ -46,11 +62,13 @@ export function CampoFechaNacimiento({
 
     if (soloDigitos.length === maxLen && siguienteRef?.current) {
       siguienteRef.current.focus();
-      siguienteRef.current.select();
+      if ("select" in siguienteRef.current && typeof siguienteRef.current.select === "function") {
+        siguienteRef.current.select();
+      }
     }
   };
 
-  const manejarBlurConCero = (campo: "diaNacimiento" | "mesNacimiento", valor: string) => {
+  const manejarBlurConCero = (campo: "diaNacimiento", valor: string) => {
     const limpio = valor.replace(/\D/g, "");
     if (limpio.length === 1 && limpio !== "0") {
       setValue(campo, limpio.padStart(2, "0"), {
@@ -63,7 +81,7 @@ export function CampoFechaNacimiento({
 
   const manejarKeyDownRetroceso = (
     e: React.KeyboardEvent<HTMLInputElement>,
-    anteriorRef?: React.RefObject<HTMLInputElement | null>
+    anteriorRef?: React.RefObject<HTMLInputElement | HTMLSelectElement | null>
   ) => {
     if (e.key === "Backspace" && e.currentTarget.value === "" && anteriorRef?.current) {
       anteriorRef.current.focus();
@@ -108,7 +126,7 @@ export function CampoFechaNacimiento({
   return (
     <fieldset className="space-y-1 border-0 p-0 m-0">
       <legend className="type-label block text-[#1E1E1E] mb-1">Fecha de nacimiento</legend>
-      <div className="grid grid-cols-[1fr_auto_1fr_auto_1.45fr] items-center gap-2">
+      <div className="grid grid-cols-[0.75fr_auto_1.5fr_auto_1fr] items-center gap-2">
         <input
           id="reg-fecha-dia"
           type="text"
@@ -129,7 +147,7 @@ export function CampoFechaNacimiento({
             diaReg.ref(el);
             diaInputRef.current = el;
           }}
-          onChange={(e) => manejarCambioNumerico("diaNacimiento", e.target.value, 2, mesInputRef)}
+          onChange={(e) => manejarCambioNumerico("diaNacimiento", e.target.value, 2, mesSelectRef)}
           onBlur={(e) => {
             diaReg.onBlur(e);
             manejarBlurConCero("diaNacimiento", e.target.value);
@@ -141,34 +159,43 @@ export function CampoFechaNacimiento({
           /
         </span>
 
-        <input
-          id="reg-fecha-mes"
-          type="text"
-          inputMode="numeric"
-          pattern="[0-9]*"
-          maxLength={2}
-          autoComplete="bday-month"
-          placeholder="MM"
-          aria-label="Mes de nacimiento"
-          aria-invalid={Boolean(errors.mesNacimiento)}
-          aria-describedby={tieneError ? errorId : undefined}
-          disabled={disabled}
-          className={`${claseBaseInput} ${
-            errors.mesNacimiento ? "border-[#C83E00]" : "border-[#767676]"
-          }`}
-          {...mesReg}
-          ref={(el) => {
-            mesReg.ref(el);
-            mesInputRef.current = el;
-          }}
-          onChange={(e) => manejarCambioNumerico("mesNacimiento", e.target.value, 2, anioInputRef)}
-          onBlur={(e) => {
-            mesReg.onBlur(e);
-            manejarBlurConCero("mesNacimiento", e.target.value);
-          }}
-          onKeyDown={(e) => manejarKeyDownRetroceso(e, diaInputRef)}
-          onPaste={manejarPegadoFecha}
-        />
+        <div className="relative">
+          <select
+            id="reg-fecha-mes"
+            autoComplete="bday-month"
+            aria-label="Mes de nacimiento"
+            aria-invalid={Boolean(errors.mesNacimiento)}
+            aria-describedby={tieneError ? errorId : undefined}
+            disabled={disabled}
+            defaultValue=""
+            className={`type-body min-h-[50px] w-full appearance-none rounded-full border bg-white pl-4 pr-9 text-[#1E1E1E] has-[option:checked[value=""]]:text-[#595959] focus:outline-none focus:ring-2 focus:ring-[#3E4B8F]/30 disabled:opacity-60 cursor-pointer ${
+              errors.mesNacimiento ? "border-[#C83E00]" : "border-[#767676]"
+            }`}
+            {...mesReg}
+            ref={(el) => {
+              mesReg.ref(el);
+              mesSelectRef.current = el;
+            }}
+            onChange={(e) => {
+              setValue("mesNacimiento", e.target.value, {
+                shouldDirty: true,
+                shouldTouch: true,
+                shouldValidate: tieneError
+              });
+            }}
+          >
+            <option value="">Mes</option>
+            {MESES_NACIMIENTO.map((mes) => (
+              <option key={mes.valor} value={mes.valor} className="text-[#1E1E1E]">
+                {mes.nombre}
+              </option>
+            ))}
+          </select>
+          <ChevronDown
+            className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#595959]"
+            aria-hidden="true"
+          />
+        </div>
 
         <span aria-hidden="true" className="type-body font-semibold text-[#595959] select-none">
           /
@@ -195,7 +222,7 @@ export function CampoFechaNacimiento({
             anioInputRef.current = el;
           }}
           onChange={(e) => manejarCambioNumerico("anioNacimiento", e.target.value, 4)}
-          onKeyDown={(e) => manejarKeyDownRetroceso(e, mesInputRef)}
+          onKeyDown={(e) => manejarKeyDownRetroceso(e, mesSelectRef)}
           onPaste={manejarPegadoFecha}
         />
       </div>

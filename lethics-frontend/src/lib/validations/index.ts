@@ -81,7 +81,7 @@ export function validarFechaNacimientoPartes(
     return {
       valida: false,
       campo: "diaNacimiento",
-      motivo: "Ingresa tu fecha de nacimiento (DD / MM / AAAA)."
+      motivo: "Ingresa tu fecha de nacimiento (día, mes y año)."
     };
   }
 
@@ -89,7 +89,7 @@ export function validarFechaNacimientoPartes(
     return { valida: false, campo: "diaNacimiento", motivo: "Ingresa el día de nacimiento." };
   }
   if (!mesLimpio) {
-    return { valida: false, campo: "mesNacimiento", motivo: "Ingresa el mes de nacimiento." };
+    return { valida: false, campo: "mesNacimiento", motivo: "Selecciona el mes de nacimiento." };
   }
   if (!anioLimpio) {
     return { valida: false, campo: "anioNacimiento", motivo: "Ingresa el año de nacimiento." };
