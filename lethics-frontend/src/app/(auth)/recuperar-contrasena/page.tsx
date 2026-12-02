@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
   RecuperarContrasenaSchema,
@@ -12,6 +12,7 @@ import {
   RestablecerContrasenaFormData
 } from "@/lib/validations";
 import { authService } from "@/services";
+import { IndicadorRequisitosContrasena } from "@/components/auth/IndicadorRequisitosContrasena";
 import { LethicsLogo } from "@/components/layout/LethicsLogo";
 import { Pending } from "@/components/ui/pending";
 import { toast } from "sonner";
@@ -28,7 +29,25 @@ export default function RecuperarContrasenaPage() {
   });
 
   const formReset = useForm<RestablecerContrasenaFormData>({
-    resolver: zodResolver(RestablecerContrasenaSchema)
+    resolver: zodResolver(RestablecerContrasenaSchema),
+    mode: "onTouched",
+    reValidateMode: "onChange",
+    defaultValues: {
+      token: "",
+      nuevaContrasena: "",
+      confirmarContrasena: ""
+    }
+  });
+
+  const nuevaContrasenaActual = useWatch({
+    control: formReset.control,
+    name: "nuevaContrasena",
+    defaultValue: ""
+  });
+  const confirmarNuevaActual = useWatch({
+    control: formReset.control,
+    name: "confirmarContrasena",
+    defaultValue: ""
   });
 
   const onSolicitar = async (data: RecuperarContrasenaFormData) => {
@@ -174,11 +193,21 @@ export default function RecuperarContrasenaPage() {
                     type="password"
                     autoComplete="new-password"
                     placeholder="Mínimo 8 caracteres, 1 mayúscula y 1 número"
-                    className="type-body min-h-[52px] w-full rounded-full border border-[#767676] bg-white px-6 text-[#1E1E1E] placeholder:text-[#595959]"
+                    aria-invalid={Boolean(formReset.formState.errors.nuevaContrasena)}
+                    className={`type-body min-h-[52px] w-full rounded-full border bg-white px-6 text-[#1E1E1E] placeholder:text-[#595959] ${
+                      formReset.formState.errors.nuevaContrasena
+                        ? "border-[#C83E00]"
+                        : "border-[#767676]"
+                    }`}
                     {...formReset.register("nuevaContrasena")}
                   />
+                  <IndicadorRequisitosContrasena
+                    contrasena={nuevaContrasenaActual}
+                    confirmarContrasena={confirmarNuevaActual}
+                    mostrarConfirmacion
+                  />
                   {formReset.formState.errors.nuevaContrasena && (
-                    <p className="type-small pl-4 font-medium text-[#C83E00]">
+                    <p role="alert" className="type-small pl-4 font-medium text-[#C83E00]">
                       {formReset.formState.errors.nuevaContrasena.message}
                     </p>
                   )}
@@ -193,11 +222,16 @@ export default function RecuperarContrasenaPage() {
                     type="password"
                     autoComplete="new-password"
                     placeholder="Repite tu nueva contraseña"
-                    className="type-body min-h-[52px] w-full rounded-full border border-[#767676] bg-white px-6 text-[#1E1E1E] placeholder:text-[#595959]"
+                    aria-invalid={Boolean(formReset.formState.errors.confirmarContrasena)}
+                    className={`type-body min-h-[52px] w-full rounded-full border bg-white px-6 text-[#1E1E1E] placeholder:text-[#595959] ${
+                      formReset.formState.errors.confirmarContrasena
+                        ? "border-[#C83E00]"
+                        : "border-[#767676]"
+                    }`}
                     {...formReset.register("confirmarContrasena")}
                   />
                   {formReset.formState.errors.confirmarContrasena && (
-                    <p className="type-small pl-4 font-medium text-[#C83E00]">
+                    <p role="alert" className="type-small pl-4 font-medium text-[#C83E00]">
                       {formReset.formState.errors.confirmarContrasena.message}
                     </p>
                   )}

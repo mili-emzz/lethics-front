@@ -4,11 +4,12 @@ import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { RegistroCompletoSchema, RegistroCompletoFormData } from "@/lib/validations";
 import { authService } from "@/services";
 import { CampoFechaNacimiento } from "@/components/auth/CampoFechaNacimiento";
+import { IndicadorRequisitosContrasena } from "@/components/auth/IndicadorRequisitosContrasena";
 import { LethicsLogo } from "@/components/layout/LethicsLogo";
 import { Pending } from "@/components/ui/pending";
 import { toast } from "sonner";
@@ -21,11 +22,14 @@ export default function RegistroPage() {
 
   const {
     register,
+    control,
     setValue,
     handleSubmit,
     formState: { errors }
   } = useForm<RegistroCompletoFormData>({
     resolver: zodResolver(RegistroCompletoSchema),
+    mode: "onTouched",
+    reValidateMode: "onChange",
     defaultValues: {
       nombreCompleto: "",
       correo: "",
@@ -36,6 +40,13 @@ export default function RegistroPage() {
       confirmarContrasena: "",
       rol: "estudiante"
     }
+  });
+
+  const contrasenaActual = useWatch({ control, name: "contrasena", defaultValue: "" });
+  const confirmarContrasenaActual = useWatch({
+    control,
+    name: "confirmarContrasena",
+    defaultValue: ""
   });
 
   const onSubmit = async (data: RegistroCompletoFormData) => {
@@ -106,11 +117,14 @@ export default function RegistroPage() {
                 type="text"
                 autoComplete="name"
                 placeholder="Ingrese su nombre completo"
-                className="type-body min-h-[50px] w-full rounded-full border border-[#767676] bg-white px-6 text-[#1E1E1E] placeholder:text-[#595959]"
+                aria-invalid={Boolean(errors.nombreCompleto)}
+                className={`type-body min-h-[50px] w-full rounded-full border bg-white px-6 text-[#1E1E1E] placeholder:text-[#595959] ${
+                  errors.nombreCompleto ? "border-[#C83E00]" : "border-[#767676]"
+                }`}
                 {...register("nombreCompleto")}
               />
               {errors.nombreCompleto && (
-                <p className="type-small pl-4 font-medium text-[#C83E00]">
+                <p role="alert" className="type-small pl-4 font-medium text-[#C83E00]">
                   {errors.nombreCompleto.message}
                 </p>
               )}
@@ -125,11 +139,14 @@ export default function RegistroPage() {
                 type="email"
                 autoComplete="email"
                 placeholder="Inserte su correo electrónico"
-                className="type-body min-h-[50px] w-full rounded-full border border-[#767676] bg-white px-6 text-[#1E1E1E] placeholder:text-[#595959]"
+                aria-invalid={Boolean(errors.correo)}
+                className={`type-body min-h-[50px] w-full rounded-full border bg-white px-6 text-[#1E1E1E] placeholder:text-[#595959] ${
+                  errors.correo ? "border-[#C83E00]" : "border-[#767676]"
+                }`}
                 {...register("correo")}
               />
               {errors.correo && (
-                <p className="type-small pl-4 font-medium text-[#C83E00]">
+                <p role="alert" className="type-small pl-4 font-medium text-[#C83E00]">
                   {errors.correo.message}
                 </p>
               )}
@@ -151,11 +168,19 @@ export default function RegistroPage() {
                 type="password"
                 autoComplete="new-password"
                 placeholder="Ingrese su contraseña"
-                className="type-body min-h-[50px] w-full rounded-full border border-[#767676] bg-white px-6 text-[#1E1E1E] placeholder:text-[#595959]"
+                aria-invalid={Boolean(errors.contrasena)}
+                className={`type-body min-h-[50px] w-full rounded-full border bg-white px-6 text-[#1E1E1E] placeholder:text-[#595959] ${
+                  errors.contrasena ? "border-[#C83E00]" : "border-[#767676]"
+                }`}
                 {...register("contrasena")}
               />
+              <IndicadorRequisitosContrasena
+                contrasena={contrasenaActual}
+                confirmarContrasena={confirmarContrasenaActual}
+                mostrarConfirmacion
+              />
               {errors.contrasena && (
-                <p className="type-small pl-4 font-medium text-[#C83E00]">
+                <p role="alert" className="type-small pl-4 font-medium text-[#C83E00]">
                   {errors.contrasena.message}
                 </p>
               )}
@@ -170,11 +195,14 @@ export default function RegistroPage() {
                 type="password"
                 autoComplete="new-password"
                 placeholder="Ingrese su contraseña"
-                className="type-body min-h-[50px] w-full rounded-full border border-[#767676] bg-white px-6 text-[#1E1E1E] placeholder:text-[#595959]"
+                aria-invalid={Boolean(errors.confirmarContrasena)}
+                className={`type-body min-h-[50px] w-full rounded-full border bg-white px-6 text-[#1E1E1E] placeholder:text-[#595959] ${
+                  errors.confirmarContrasena ? "border-[#C83E00]" : "border-[#767676]"
+                }`}
                 {...register("confirmarContrasena")}
               />
               {errors.confirmarContrasena && (
-                <p className="type-small pl-4 font-medium text-[#C83E00]">
+                <p role="alert" className="type-small pl-4 font-medium text-[#C83E00]">
                   {errors.confirmarContrasena.message}
                 </p>
               )}
