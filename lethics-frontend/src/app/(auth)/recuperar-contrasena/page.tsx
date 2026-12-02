@@ -25,7 +25,10 @@ export default function RecuperarContrasenaPage() {
   const [cargandoReset, setCargandoReset] = useState(false);
 
   const formSolicitud = useForm<RecuperarContrasenaFormData>({
-    resolver: zodResolver(RecuperarContrasenaSchema)
+    resolver: zodResolver(RecuperarContrasenaSchema),
+    defaultValues: {
+      correo: ""
+    }
   });
 
   const formReset = useForm<RestablecerContrasenaFormData>({
@@ -52,6 +55,7 @@ export default function RecuperarContrasenaPage() {
 
   const onSolicitar = async (data: RecuperarContrasenaFormData) => {
     setCargandoSolicitud(true);
+    formSolicitud.reset({ correo: "" });
     try {
       await authService.recuperarContrasena(data.correo);
       setPasoRestablecer(true);
@@ -67,6 +71,11 @@ export default function RecuperarContrasenaPage() {
 
   const onRestablecer = async (data: RestablecerContrasenaFormData) => {
     setCargandoReset(true);
+    formReset.reset({
+      token: "",
+      nuevaContrasena: "",
+      confirmarContrasena: ""
+    });
     try {
       await authService.restablecerContrasena(data.token, data.nuevaContrasena);
       toast.success("Contraseña actualizada correctamente. Inicia sesión con tu nueva clave.");
@@ -144,7 +153,10 @@ export default function RecuperarContrasenaPage() {
               <div className="text-center">
                 <button
                   type="button"
-                  onClick={() => setPasoRestablecer(true)}
+                  onClick={() => {
+                    formSolicitud.reset({ correo: "" });
+                    setPasoRestablecer(true);
+                  }}
                   className="type-small inline-flex min-h-[44px] items-center font-semibold text-[#3E4B8F] underline underline-offset-4 hover:opacity-80 cursor-pointer"
                 >
                   Ya tengo un token de recuperación
@@ -250,7 +262,14 @@ export default function RecuperarContrasenaPage() {
               <div className="text-center">
                 <button
                   type="button"
-                  onClick={() => setPasoRestablecer(false)}
+                  onClick={() => {
+                    formReset.reset({
+                      token: "",
+                      nuevaContrasena: "",
+                      confirmarContrasena: ""
+                    });
+                    setPasoRestablecer(false);
+                  }}
                   className="type-small inline-flex min-h-[44px] items-center text-[#595959] hover:text-[#1E1E1E] cursor-pointer"
                 >
                   Solicitar otro correo

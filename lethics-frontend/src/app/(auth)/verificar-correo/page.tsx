@@ -80,6 +80,7 @@ function ContenidoVerificarCorreo() {
       return;
     }
     setReenviando(true);
+    reset({ codigo: "" });
     try {
       const nuevosSegundos = await authService.reenviarCodigoCorreo(correoParam);
       setSegundosRestantes(nuevosSegundos);

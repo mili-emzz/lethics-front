@@ -109,7 +109,8 @@
       "Actualización del campo de mes en CampoFechaNacimiento.tsx a un selector con nombres de mes (Enero a Diciembre) manteniendo la validación de edad mínima de 17 años y calendario real",
       "Indicador en tiempo real de requisitos de contraseña (IndicadorRequisitosContrasena.tsx) y validación progresiva onTouched/onChange en /registro y /recuperar-contrasena con aria-invalid y bordes de error",
       "Corrección de contraste AA, tamaño táctil (44px) y aria-hidden en botones del stepper de CursoShell.tsx, y restauración de foco visible sólido en CampoFechaNacimiento.tsx",
-      "Limpieza automática de inputs al enviar formularios de /registro, /login y /verificar-correo"
+      "Limpieza automática de inputs al enviar formularios en toda la aplicación (/registro, /login, /verificar-correo, /recuperar-contrasena, /simulador, /proyecto-final y filtros de /historial)",
+      "Botón y panel de accesibilidad en /perfil para cambiar el tamaño de la letra en toda la interfaz (90%, 100%, 115% y 130%) con persistencia local sin depender del zoom"
     ],
     "siguiente_paso_pendiente": "Completar nombres y roles de los 3 integrantes en SeccionNosotros.tsx, desplegar el frontend y compartir el dominio HTTPS exacto (sin barra final) con el equipo de backend para actualizar AUTH_BROWSER_ORIGIN."
   }

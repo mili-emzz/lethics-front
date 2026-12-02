@@ -16,7 +16,7 @@ import {
   Tooltip,
   CartesianGrid
 } from "recharts";
-import { CheckCircle2, XCircle, TrendingUp, Filter, ArrowUpDown } from "lucide-react";
+import { CheckCircle2, XCircle, TrendingUp, Filter, ArrowUpDown, RotateCcw } from "lucide-react";
 
 export default function HistorialPage() {
   const { usuario, modulos } = useApp();
@@ -126,6 +126,20 @@ export default function HistorialPage() {
               <option value="porcentaje_asc">Menor calificación</option>
             </select>
           </div>
+
+          {(filtroModulo !== "todos" || orden !== "fecha_desc") && (
+            <button
+              type="button"
+              onClick={() => {
+                setFiltroModulo("todos");
+                setOrden("fecha_desc");
+              }}
+              className="type-small inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[#3E4B8F] bg-white px-4 py-2 font-bold text-[#3E4B8F] hover:bg-[#F4F8FD] transition-colors cursor-pointer"
+            >
+              <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Limpiar filtros</span>
+            </button>
+          )}
         </div>
       </div>
 

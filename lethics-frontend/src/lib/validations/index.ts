@@ -264,6 +264,7 @@ export type RestablecerContrasenaFormData = z.infer<typeof RestablecerContrasena
 export const VerificarCorreoSchema = z.object({
   codigo: z
     .string()
+    .trim()
     .length(6, "El código de verificación consta de exactamente 6 dígitos.")
     .regex(/^[0-9]{6}$/, "El código solo debe contener números.")
 });
@@ -273,6 +274,7 @@ export type VerificarCorreoFormData = z.infer<typeof VerificarCorreoSchema>;
 export const SimuladorRespuestaSchema = z.object({
   textoRespuesta: z
     .string()
+    .trim()
     .min(40, "Tu análisis reflexivo debe tener al menos 40 caracteres para una evaluación significativa.")
     .max(5000, "Tu respuesta no debe exceder los 5000 caracteres.")
 });

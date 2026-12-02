@@ -38,11 +38,22 @@ export default function SimuladorPage({
     register,
     handleSubmit,
     setValue,
+    reset,
     formState: { errors }
   } = useForm<SimuladorRespuestaFormData>({
     resolver: zodResolver(SimuladorRespuestaSchema),
     defaultValues: { textoRespuesta: "" }
   });
+
+  const limpiarBorradorSimulador = () => {
+    reset({ textoRespuesta: "" });
+    if (typeof window === "undefined") return;
+    try {
+      window.localStorage.removeItem(`lethics_borrador_sim_${moduloId}`);
+    } catch {
+      // Ignorar
+    }
+  };
 
   const guardarBorradorLocal = (valor: string) => {
     if (typeof window === "undefined") return;
@@ -66,9 +77,12 @@ export default function SimuladorPage({
         if (datos.ultimaRespuesta) {
           setRespuestaEnviada(datos.ultimaRespuesta.textoRespuesta);
           setRespuestaIdGuardada(datos.ultimaRespuesta.id || null);
-          setValue("textoRespuesta", datos.ultimaRespuesta.textoRespuesta);
           if (datos.ultimaRespuesta.retroalimentacionIA) {
             setRetroalimentacion(datos.ultimaRespuesta.retroalimentacionIA);
+            reset({ textoRespuesta: "" });
+          } else {
+            // RF 7.5: conservar respuesta si quedó pendiente de retroalimentación de IA
+            setValue("textoRespuesta", datos.ultimaRespuesta.textoRespuesta);
           }
         } else if (typeof window !== "undefined") {
           const borrador = window.localStorage.getItem(`lethics_borrador_sim_${moduloId}`);
@@ -90,7 +104,7 @@ export default function SimuladorPage({
     return () => {
       activo = false;
     };
-  }, [moduloId, setValue]);
+  }, [moduloId, reset, setValue]);
 
   const onSubmit = async (data: SimuladorRespuestaFormData) => {
     if (!caso) return;
@@ -109,9 +123,7 @@ export default function SimuladorPage({
 
       if (resultado.retroalimentacionIA) {
         setRetroalimentacion(resultado.retroalimentacionIA);
-        if (typeof window !== "undefined") {
-          window.localStorage.removeItem(`lethics_borrador_sim_${moduloId}`);
-        }
+        limpiarBorradorSimulador();
         toast.success("Análisis completado. Revisa la retroalimentación cualitativa de IA.");
       } else if (resultado.errorIA) {
         // RF 7.5 y Regla 02: conservar respuesta intacta e informar incidente con opción de reintento
@@ -145,6 +157,7 @@ export default function SimuladorPage({
     try {
       const retro = await modulosService.solicitarRetroalimentacionSimulador(respuestaIdGuardada);
       setRetroalimentacion(retro);
+      limpiarBorradorSimulador();
       toast.success("Retroalimentación cualitativa generada con éxito.");
     } catch (err: unknown) {
       const mensaje =
@@ -327,6 +340,7 @@ export default function SimuladorPage({
                 <button
                   type="button"
                   onClick={() => {
+                    limpiarBorradorSimulador();
                     setRetroalimentacion(null);
                     setIncidenteIA(null);
                   }}

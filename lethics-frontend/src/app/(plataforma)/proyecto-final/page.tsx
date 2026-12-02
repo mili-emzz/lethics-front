@@ -37,6 +37,7 @@ export default function ProyectoFinalPage() {
 
   const [archivoSeleccionado, setArchivoSeleccionado] = useState<File | null>(null);
   const [errorArchivo, setErrorArchivo] = useState<string | null>(null);
+  const [claveInputArchivo, setClaveInputArchivo] = useState(0);
   const [solicitudId, setSolicitudId] = useState<string>(() => generarSolicitudId());
   const [ultimaHuellaEnvio, setUltimaHuellaEnvio] = useState<string>("");
 
@@ -89,6 +90,17 @@ export default function ProyectoFinalPage() {
   const entregaReciente = historialEntregas[0] || null;
   const cuposRestantes = Math.max(0, maxEntregas - historialEntregas.length);
 
+  const limpiarFormularioProyecto = () => {
+    reset({
+      enlace1: "",
+      enlace2: "",
+      enlace3: ""
+    });
+    setArchivoSeleccionado(null);
+    setErrorArchivo(null);
+    setClaveInputArchivo((prev) => prev + 1);
+  };
+
   const handleSeleccionarArchivo = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0] || null;
     if (!file) return;
@@ -96,6 +108,7 @@ export default function ProyectoFinalPage() {
     const validacion = validarArchivoProyecto(file, maxBytes);
     if (!validacion.valido) {
       setArchivoSeleccionado(null);
+      e.target.value = "";
       setErrorArchivo(validacion.motivo || "Archivo no válido.");
       toast.error(validacion.motivo || "Archivo no válido.");
       return;
@@ -116,11 +129,12 @@ export default function ProyectoFinalPage() {
       return;
     }
 
+    const documentoAEnviar = archivoSeleccionado;
     const enlaces = [data.enlace1, data.enlace2, data.enlace3]
       .map((e) => (e || "").trim())
       .filter((e) => e.length > 0);
 
-    const huellaActual = `${archivoSeleccionado.name}:${archivoSeleccionado.size}:${enlaces.join("|")}`;
+    const huellaActual = `${documentoAEnviar.name}:${documentoAEnviar.size}:${enlaces.join("|")}`;
     const solicitudActual =
       ultimaHuellaEnvio && ultimaHuellaEnvio !== huellaActual
         ? generarSolicitudId()
@@ -132,19 +146,18 @@ export default function ProyectoFinalPage() {
     setUltimaHuellaEnvio(huellaActual);
 
     setEnviando(true);
+    limpiarFormularioProyecto();
     try {
       const nueva = await cierreService.entregarProyecto({
         usuarioId: usuario.id,
         solicitudId: solicitudActual,
-        documento: archivoSeleccionado,
+        documento: documentoAEnviar,
         enlaces
       });
 
       setHistorialEntregas((prev) => [nueva, ...prev.filter((item) => item.id !== nueva.id)]);
       setMostrarFormularioNueva(false);
-      setArchivoSeleccionado(null);
       setUltimaHuellaEnvio("");
-      reset();
       setSolicitudId(generarSolicitudId());
       await recargarProgreso();
       toast.success("¡Proyecto entregado con éxito! El Examen Final está habilitado.");
@@ -309,7 +322,10 @@ export default function ProyectoFinalPage() {
             {cuposRestantes > 0 ? (
               <button
                 type="button"
-                onClick={() => setMostrarFormularioNueva(true)}
+                onClick={() => {
+                  limpiarFormularioProyecto();
+                  setMostrarFormularioNueva(true);
+                }}
                 className="type-btn inline-flex min-h-[48px] items-center gap-2 rounded-full border-2 border-[#3E4B8F] bg-white px-6 text-[#3E4B8F] hover:bg-[#EAEAF1] cursor-pointer"
               >
                 <RefreshCw className="h-4 w-4" aria-hidden="true" />
@@ -361,6 +377,7 @@ export default function ProyectoFinalPage() {
                   )}
                 </p>
                 <input
+                  key={claveInputArchivo}
                   type="file"
                   accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
                   onChange={handleSeleccionarArchivo}
@@ -410,7 +427,10 @@ export default function ProyectoFinalPage() {
               {entregaReciente && (
                 <button
                   type="button"
-                  onClick={() => setMostrarFormularioNueva(false)}
+                  onClick={() => {
+                    limpiarFormularioProyecto();
+                    setMostrarFormularioNueva(false);
+                  }}
                   className="type-btn min-h-[52px] rounded-full border-2 border-[#3E4B8F] bg-white px-6 text-[#3E4B8F] hover:bg-[#EAEAF1] cursor-pointer"
                 >
                   Cancelar
